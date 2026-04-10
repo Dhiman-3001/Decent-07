@@ -1,7 +1,6 @@
 import { Metadata } from "next"
 import { ContactHero } from "@/components/contact/contact-hero"
 import { ContactInfo } from "@/components/contact/contact-info"
-import { ContactForm } from "@/components/contact/contact-form"
 import { MapSection } from "@/components/contact/map-section"
 
 export const metadata: Metadata = {
@@ -15,7 +14,6 @@ export default function ContactPage() {
     <>
       <ContactHero />
       <ContactInfo />
-      <ContactForm />
       <MapSection />
     </>
   )

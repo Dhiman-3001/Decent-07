@@ -71,9 +71,7 @@ export function ContactInfo() {
       icon: Phone,
       title: "Call Us",
       details: contact.phone,
-      textClass: "text-green-400",
-      bgClass: "bg-green-900/20",
-      borderClass: "border-green-500/20",
+      btnClass: "bg-green-600 text-white hover:bg-green-700 hover:shadow-lg hover:shadow-green-500/30 border-none font-medium",
       action: { label: "Call Now", href: `tel:${contact.phone[0]?.replace(/\s/g, '')}` },
       field: "phone" as const
     },
@@ -84,6 +82,7 @@ export function ContactInfo() {
       textClass: "text-indigo-400",
       bgClass: "bg-indigo-900/20",
       borderClass: "border-indigo-500/20",
+      btnClass: "bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/30 border-none font-medium",
       action: { label: "Send Email", href: `mailto:${contact.email}` },
       field: "email" as const
     },
@@ -155,7 +154,11 @@ export function ContactInfo() {
               </div>
               {item.action && (
                 <a href={item.action.href}>
-                  <Button variant="outline" size="sm" className="w-full border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-white">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className={`w-full transition-all duration-300 ${(item as any).btnClass || "border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-white"}`}
+                  >
                     {item.action.label}
                   </Button>
                 </a>
@@ -164,31 +167,6 @@ export function ContactInfo() {
           ))}
         </div>
 
-        {/* WhatsApp CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-12 bg-green-50 dark:bg-green-900/20 rounded-2xl p-8 text-center"
-        >
-          <MessageCircle className="w-12 h-12 mx-auto text-green-600 mb-4" />
-          <h3 className="font-serif text-2xl font-semibold text-blue-900 dark:text-white mb-2">
-            Quick Response on WhatsApp
-          </h3>
-          <p className="text-muted-foreground mb-6">
-            Get instant answers to your queries. Chat with us on WhatsApp for quick assistance.
-          </p>
-          <a
-            href={`https://wa.me/${contact.whatsapp}?text=Hello! I would like to inquire about admissions at Decent Public School.`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button className="bg-green-600 hover:bg-green-700">
-              <MessageCircle className="w-5 h-5" />
-              Chat on WhatsApp
-            </Button>
-          </a>
-        </motion.div>
       </div>
     </section>
   )

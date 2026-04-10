@@ -1,85 +1,123 @@
 "use client"
-
 import { motion } from "framer-motion"
-import { MapPin, Navigation } from "lucide-react"
+import { MapPin, Navigation, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function MapSection() {
+  const whatsappNumber = "916002717101"
+
   return (
-    <section className="py-24">
+    <section className="py-24 bg-slate-50/50 dark:bg-slate-950/40">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Map */}
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+
+          {/* WhatsApp Support Card */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-2 h-full min-h-[400px]"
+            className="group bg-green-600 dark:bg-green-700 rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col justify-between text-white overflow-hidden relative"
           >
-            <div className="w-full h-full rounded-2xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.8876!2d91.7898!3d26.1445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a58e32621c005:0x4926e18abc284a10!2sDecent%20Public%20School!5e0!3m2!1sen!2sin!4v1234567890"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Decent Public School Location"
-                className="w-full h-full"
-              />
-            </div>
-          </motion.div>
-
-          {/* Location Details */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] border border-slate-100 h-full flex flex-col"
-          >
-            <div className="w-14 h-14 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mb-6">
-              <MapPin className="w-7 h-7 text-blue-600" />
+            {/* Background Pattern */}
+            <div className="absolute inset-0 opacity-10 pointer-events-none">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl -mr-32 -mt-32" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-black rounded-full blur-3xl -ml-32 -mb-32" />
             </div>
 
-            <h3 className="font-serif text-2xl font-semibold text-blue-900 mb-4">
-              Our Location
-            </h3>
+            <div className="relative z-10">
+              <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mb-6">
+                <MessageCircle className="w-6 h-6 text-white" />
+              </div>
 
-            <div className="space-y-4 text-muted-foreground mb-8">
-              <p className="font-medium text-orange-500">Decent Public School</p>
-              <p>Bikrampur Path, Krishna Nagar</p>
-              <p>Japorigog, Guwahati</p>
-              <p>Assam - 781005</p>
-              <p>India</p>
+              <h3 className="font-serif text-2xl font-bold mb-4">
+                Quick Response on WhatsApp
+              </h3>
+
+              <p className="text-green-50/90 text-lg leading-relaxed mb-8 max-w-sm">
+                Get instant answers regarding admissions, school timings, or any other queries directly from our helpdesk.
+              </p>
+
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 border border-white/30">
+                    <MessageCircle className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-green-200 font-medium uppercase tracking-wider">Available Now</div>
+                    <div className="font-bold text-white">+91 60027 17101</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="relative z-10 mt-10">
               <a
-                href="https://www.google.com/maps/dir/Decent+Public+School,+CBSE/Guwahati,+Assam,+5Q6H%2BHFQ,+Sree+Nagar,+Guwahati,+Assam+781005/@26.1580453,91.7929874,18.67z/data=!4m13!4m12!1m5!1m1!1s0x375a58e32621c005:0x4926e18abc284a10!2m2!1d91.7933514!2d26.1582!1m5!1m1!1s0x375a59d3c3f437a1:0x616a2cc8f24f7020!2m2!1d91.7787436!2d26.1614645?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+                href={`https://wa.me/${whatsappNumber}?text=Hello! I would like to inquire about admissions at Decent Public School.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block"
               >
-                <Button variant="gradient" className="w-full">
-                  <Navigation className="w-5 h-5" />
-                  Get Directions
+                <Button className="w-full h-12 rounded-xl text-base bg-white text-green-600 hover:bg-green-50 shadow-xl">
+                  <MessageCircle className="w-5 h-5" />
+                  Start Conversation
                 </Button>
               </a>
-              <p className="text-xs text-center text-muted-foreground">
-                Opens in Google Maps
+              <p className="mt-4 text-center text-xs text-green-100/70">
+                Typically responds within minutes
               </p>
             </div>
+          </motion.div>
 
-            <div className="mt-8 pt-6 border-t">
-              <h4 className="font-medium text-foreground mb-3">Landmarks</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>• Near Krishna Nagar Main Road</li>
-                <li>• 5 mins from Japorigog Chariali</li>
-                <li>• Opposite to Community Hall</li>
-              </ul>
+          {/* Our Location Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="group bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between"
+          >
+            <div>
+              <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mb-6">
+                <MapPin className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+              </div>
+
+              <h3 className="font-serif text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                Our Location
+              </h3>
+
+              <div className="space-y-4 text-slate-600 dark:text-slate-400 mb-8">
+                <p className="font-semibold text-orange-600 dark:text-orange-400">Decent Public School</p>
+                <div className="space-y-1">
+                  <p>Bikrampur Path, Krishna Nagar</p>
+                  <p>Japorigog, Guwahati</p>
+                  <p>Assam - 781005</p>
+                </div>
+
+                <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                  <h4 className="font-semibold text-slate-900 dark:text-slate-200 mb-3">Key Landmarks</h4>
+                  <ul className="space-y-2 text-sm">
+                    <li>• Near Krishna Nagar Main Road</li>
+                    <li>• 5 mins from Japorigog Chariali</li>
+                    <li>• Opposite to Community Hall</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-3 mt-6">
+              <a
+                href="https://www.google.com/maps/dir/Decent+Public+School,+CBSE/Guwahati,+Assam,+5Q6H%2BHFQ,+Sree+Nagar,+Guwahati,+Assam+781005/@26.1580453,91.7929874,18.67z"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <Button variant="gradient" className="w-full h-12 rounded-xl text-base shadow-lg shadow-blue-500/20">
+                  <Navigation className="w-5 h-5" />
+                  Get Navigation Directions
+                </Button>
+              </a>
             </div>
           </motion.div>
+
         </div>
       </div>
     </section>
