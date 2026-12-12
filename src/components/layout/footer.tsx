@@ -183,8 +183,8 @@ export function Footer() {
               <li className="flex gap-3">
                 <Clock className="w-5 h-5 text-primary flex-shrink-0" />
                 <div className="text-sm text-slate-400 space-y-1">
-                  <p>Mon - Fri: 8:30 AM - 2:30 PM</p>
-                  <p>Sat: 8:30 AM - 12:30 PM</p>
+                  <p>Mon - Fri: 8:30 AM - 2:00 PM</p>
+                  <p>Sat: 8:30 AM - 12:00 PM</p>
                   <p>Sun: Closed</p>
                 </div>
               </li>

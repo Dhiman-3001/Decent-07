@@ -101,7 +101,7 @@ export function MapSection() {
               type="button"
               onClick={() => openModal("socials")}
               aria-label="Edit Social Media Links"
-              className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute top-0 right-4 lg:right-8 p-2.5 rounded-xl bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white transition-all shadow-sm cursor-pointer"
+              className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-0 right-4 lg:right-8 p-2.5 rounded-xl bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white transition-all shadow-sm cursor-pointer"
             >
               <Pencil className="w-4 h-4" />
             </button>
@@ -173,7 +173,7 @@ export function MapSection() {
                   type="button"
                   onClick={() => openModal("whatsapp")}
                   aria-label="Edit WhatsApp Contacts"
-                  className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute top-4 right-4 p-2 rounded-lg bg-white/20 hover:bg-white text-white hover:text-green-700 transition-all cursor-pointer"
+                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-4 right-4 p-2 rounded-lg bg-white/20 hover:bg-white text-white hover:text-green-700 transition-all cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>
@@ -235,7 +235,7 @@ export function MapSection() {
                   type="button"
                   onClick={() => openModal("location")}
                   aria-label="Edit Campus Location"
-                  className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute top-4 right-4 p-2 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all cursor-pointer"
+                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-4 right-4 p-2 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>

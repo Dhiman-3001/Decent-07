@@ -139,7 +139,7 @@ export function ContactInfo() {
                   type="button"
                   onClick={() => openEditor(item.field)}
                   aria-label={`Edit ${item.title}`}
-                  className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute top-3 right-3 p-2 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all cursor-pointer"
+                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-3 right-3 p-2 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                 </button>

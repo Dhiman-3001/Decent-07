@@ -157,7 +157,7 @@ export function FacultySection() {
                                 setEditItem(null)
                                 setShowAddModal(true)
                             }}
-                            className="gap-2 bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 cursor-pointer shadow-lg"
+                            className="w-full sm:w-auto min-h-[44px] px-6 shrink-0 gap-2 bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 cursor-pointer shadow-lg"
                         >
                             <Plus className="w-5 h-5" />
                             Add Faculty
@@ -254,7 +254,7 @@ export function FacultySection() {
                         >
                             {/* Admin Controls for Each Faculty */}
                             {isAdmin && (
-                                <div className="absolute -top-2 -right-2 z-30 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div className="absolute -top-2 -right-2 z-30 flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                                     <button
                                         onClick={() => handleEdit(member)}
                                         className="w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 flex items-center justify-center text-white transition-colors cursor-pointer shadow-lg"

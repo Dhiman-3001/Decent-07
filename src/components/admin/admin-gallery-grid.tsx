@@ -318,8 +318,29 @@ export function AdminGalleryGrid({ credentials }: AdminGalleryGridProps) {
                                     </div>
                                 )}
 
-                                {/* Hover Overlay with Admin Actions */}
-                                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3">
+                                {/* Mobile Always-Visible Actions (1-tap) */}
+                                <div className="md:hidden absolute top-3 right-3 z-20 flex items-center gap-1.5">
+                                    <button
+                                        onClick={(e) => handleEdit(item, e)}
+                                        aria-label={`Edit ${item.title}`}
+                                        className="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md cursor-pointer"
+                                    >
+                                        <Edit2 className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                        onClick={(e) => {
+                                            e.stopPropagation()
+                                            setDeleteConfirm(item)
+                                        }}
+                                        aria-label={`Delete ${item.title}`}
+                                        className="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md cursor-pointer"
+                                    >
+                                        <Trash2 className="w-4 h-4" />
+                                    </button>
+                                </div>
+
+                                {/* Desktop Hover Overlay with Admin Actions */}
+                                <div className="hidden md:flex absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col items-center justify-center gap-3">
                                     <p className="text-white text-sm font-medium text-center px-4">{item.title}</p>
                                     <div className="flex items-center gap-2">
                                         <button
