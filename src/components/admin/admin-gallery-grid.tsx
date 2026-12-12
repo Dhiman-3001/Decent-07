@@ -25,6 +25,9 @@ import Link from "next/link"
 
 const categories = ["Images", "Videos"]
 
+const MAX_IMAGES = 100
+const MAX_VIDEOS = 20
+
 // Pagination config
 const ITEMS_PER_PAGE_IMAGE = 24
 const ITEMS_PER_PAGE_VIDEO = 12
@@ -38,6 +41,7 @@ type GalleryItem = {
     title: string
     title2?: string
     category: "Images" | "Videos" | string
+    createdAt?: string
     description?: string
     links?: {
         youtube?: string
@@ -47,7 +51,7 @@ type GalleryItem = {
 }
 
 interface AdminGalleryGridProps {
-    credentials: string
+    credentials?: string | null
 }
 
 export function AdminGalleryGrid({ credentials }: AdminGalleryGridProps) {
@@ -75,7 +79,7 @@ export function AdminGalleryGrid({ credentials }: AdminGalleryGridProps) {
 
     const fetchItems = useCallback(async () => {
         try {
-            const res = await fetch('/api/admin/gallery')
+            const res = await fetch('/api/admin/gallery', { cache: 'no-store' })
             if (res.ok) {
                 const data = await res.json()
                 setItems(data)
@@ -147,23 +151,28 @@ export function AdminGalleryGrid({ credentials }: AdminGalleryGridProps) {
     const handleDelete = async () => {
         if (!deleteConfirm) return
 
+        const target = deleteConfirm
         setIsDeleting(true)
         try {
+            const headers: Record<string, string> = {
+                'Content-Type': 'application/json',
+            }
+            if (credentials) {
+                headers['Authorization'] = `Basic ${credentials}`
+            }
+
             const response = await fetch('/api/cloudinary/delete', {
                 method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Basic ${credentials}`
-                },
+                headers,
                 body: JSON.stringify({
-                    id: deleteConfirm.id,
-                    cloudinary_url: deleteConfirm.cloudinary_url,
-                    type: deleteConfirm.type
+                    id: target.id,
+                    cloudinary_url: target.cloudinary_url,
+                    type: target.type
                 })
             })
 
             if (response.ok) {
-                await fetchItems()
+                setItems(prev => prev.filter(item => item.id !== target.id))
                 setDeleteConfirm(null)
             } else {
                 const data = await response.json()
@@ -177,8 +186,19 @@ export function AdminGalleryGrid({ credentials }: AdminGalleryGridProps) {
         }
     }
 
-    const handleUploadSuccess = () => {
-        fetchItems()
+    const handleUploadSuccess = (savedItem?: GalleryItem) => {
+        if (savedItem) {
+            setItems(prev => {
+                const exists = prev.some(i => i.id === savedItem.id)
+                if (exists) {
+                    return prev.map(i => (i.id === savedItem.id ? savedItem : i))
+                }
+                return [savedItem, ...prev]
+            })
+            setActiveCategory(savedItem.category)
+        } else {
+            fetchItems()
+        }
         setEditItem(null)
     }
 
@@ -222,12 +242,26 @@ export function AdminGalleryGrid({ credentials }: AdminGalleryGridProps) {
                                 )}
                             >
                                 {category}
-                                {category === "Images" && ` (${itemCounts.images})`}
-                                {category === "Videos" && ` (${itemCounts.videos})`}
+                                {category === "Images" && ` (${itemCounts.images}/${MAX_IMAGES})`}
+                                {category === "Videos" && ` (${itemCounts.videos}/${MAX_VIDEOS})`}
                             </button>
                         ))}
                     </div>
                 </div>
+
+                {/* Storage Limit Warning */}
+                {((activeCategory === "Images" && itemCounts.images >= MAX_IMAGES) ||
+                    (activeCategory === "Videos" && itemCounts.videos >= MAX_VIDEOS)) && (
+                    <div
+                        role="alert"
+                        className="max-w-2xl mx-auto mb-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 flex items-start gap-3 text-sm"
+                    >
+                        <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
+                        <span>
+                            Maximum limit of {activeCategory === "Images" ? `${MAX_IMAGES} images` : `${MAX_VIDEOS} videos`} reached. Please delete an existing {activeCategory === "Images" ? "image" : "video"} to free up Cloudinary storage before uploading a new one.
+                        </span>
+                    </div>
+                )}
 
                 {/* Items count */}
                 <div className="text-center text-sm text-muted-foreground mb-6">
@@ -512,6 +546,11 @@ export function AdminGalleryGrid({ credentials }: AdminGalleryGridProps) {
                 onSuccess={handleUploadSuccess}
                 editItem={editItem}
                 credentials={credentials}
+                defaultType={activeCategory === "Videos" ? "video" : "image"}
+                imageCount={itemCounts.images}
+                videoCount={itemCounts.videos}
+                maxImages={MAX_IMAGES}
+                maxVideos={MAX_VIDEOS}
             />
 
             {/* Delete Confirmation Modal */}

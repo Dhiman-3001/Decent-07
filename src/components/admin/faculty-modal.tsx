@@ -24,9 +24,9 @@ interface FacultyMember {
 interface FacultyModalProps {
     isOpen: boolean
     onClose: () => void
-    onSuccess: () => void
+    onSuccess: (item?: FacultyMember) => void
     editItem?: FacultyMember | null
-    credentials: string
+    credentials?: string | null
 }
 
 export function FacultyModal({ isOpen, onClose, onSuccess, editItem, credentials }: FacultyModalProps) {
@@ -117,8 +117,8 @@ export function FacultyModal({ isOpen, onClose, onSuccess, editItem, credentials
             return
         }
 
-        // For new faculty, image is required
-        const hasNewImage = croppedBlob
+        // For new faculty, image is required (either cropped or original selected file)
+        const hasNewImage = Boolean(croppedBlob || selectedFile)
         if (!editItem && !hasNewImage) {
             setError("Please select an image")
             return
@@ -130,9 +130,11 @@ export function FacultyModal({ isOpen, onClose, onSuccess, editItem, credentials
         try {
             const formData = new FormData()
 
-            if (hasNewImage) {
+            if (croppedBlob) {
                 const fileToUpload = new File([croppedBlob], selectedFile?.name || "faculty.jpg", { type: "image/jpeg" })
                 formData.append("file", fileToUpload)
+            } else if (selectedFile) {
+                formData.append("file", selectedFile)
             }
 
             formData.append("name", name)
@@ -144,11 +146,14 @@ export function FacultyModal({ isOpen, onClose, onSuccess, editItem, credentials
                 formData.append("existingUrl", editItem.cloudinary_url)
             }
 
+            const headers: Record<string, string> = {}
+            if (credentials) {
+                headers["Authorization"] = `Basic ${credentials}`
+            }
+
             const response = await fetch("/api/faculty/upload", {
                 method: "POST",
-                headers: {
-                    "Authorization": `Basic ${credentials}`
-                },
+                headers,
                 body: formData
             })
 
@@ -158,7 +163,7 @@ export function FacultyModal({ isOpen, onClose, onSuccess, editItem, credentials
                 throw new Error(data.error || "Upload failed")
             }
 
-            onSuccess()
+            onSuccess(data.item)
             onClose()
             resetForm()
 

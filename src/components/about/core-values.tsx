@@ -6,7 +6,7 @@ import {
   Heart,
   Users,
   Shield,
-  Sparkles,
+  Star,
   Globe
 } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
@@ -33,7 +33,7 @@ const values = [
     description: "Maintaining order and self-control as foundations for success.",
   },
   {
-    icon: Sparkles,
+    icon: Star,
     title: "Innovation",
     description: "Embracing creativity and new ideas in teaching and learning.",
   },

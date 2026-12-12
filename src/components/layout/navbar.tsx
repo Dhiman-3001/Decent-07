@@ -9,6 +9,7 @@ import { Menu, X, Sun, Moon } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import dpsLogo from "../../../public/School-app/dps_logo.png"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -68,6 +69,7 @@ export function Navbar() {
 
   // Show all navigation links for both admin and regular users
   const displayedLinks = navLinks
+  const isAdminSubpage = isAdmin && pathname !== "/admin"
 
   return (
     <motion.header
@@ -81,7 +83,7 @@ export function Navbar() {
       <nav className={cn(
         "mx-auto transition-all duration-500 ease-in-out will-change-[max-width,background-color,border-color,padding,box-shadow]",
         isOpen
-          ? "max-w-full rounded-3xl bg-background/95 backdrop-blur-md border border-border/40 shadow-lg px-6"
+          ? "max-w-full rounded-2xl bg-background/95 backdrop-blur-md border border-border/40 shadow-lg px-5"
           : scrolled
             ? "max-w-6xl rounded-full bg-background/80 backdrop-blur-md border border-border/40 shadow-lg px-6"
             : "max-w-full px-6 md:px-12 bg-transparent border-transparent shadow-none"
@@ -95,55 +97,74 @@ export function Navbar() {
           }}
         >
           {/* Logo */}
-          {/* Logo */}
           <Link
-            href="/"
+            href={isAdmin ? "/admin" : "/"}
             className="flex items-center gap-3 group relative z-50"
             onClick={(e) => e.stopPropagation()}
+            title={isAdmin ? "Go to Admin Dashboard (Session & Content Control)" : "Go to Home"}
           >
-            <div className="relative">
-              <Image
-                src="/School-app/School_Logo_Final.png"
-                alt="Decent Public School Logo"
-                width={40}
-                height={40}
-                className="w-12 h-12 sm:w-10 sm:h-10 object-contain"
-                priority
-              />
-            </div>
+            {!(isAdmin && pathname === "/admin") && (
+              <div className="relative">
+                <Image
+                  src={dpsLogo}
+                  alt="Decent Public School Logo"
+                  width={40}
+                  height={40}
+                  className="w-12 h-12 sm:w-10 sm:h-10 object-contain"
+                  priority
+                />
+              </div>
+            )}
             <div className="hidden sm:block leading-tight">
-              <h1 className={cn(
-                "font-serif text-lg font-bold transition-colors duration-300",
-                "text-amber-500"
-              )}>
-                Decent Public School
-              </h1>
-              <p className={cn(
-                "text-[10px] uppercase tracking-wider font-medium transition-colors duration-300",
-                (scrolled || isOpen)
-                  ? "text-muted-foreground"
-                  : "text-muted-foreground dark:text-white/60"
-              )}>
-                {pathname.startsWith('/admin') ? 'Admin Panel' : 'Based on CBSE Board Pattern'}
-              </p>
+              {isAdminSubpage ? (
+                <span className={cn(
+                  "font-serif text-lg font-bold tracking-wide transition-colors duration-300 whitespace-nowrap",
+                  (scrolled || isOpen) ? "text-foreground" : "text-white"
+                )}>
+                  Admin Panel
+                </span>
+              ) : (
+                <>
+                  <h1 className="font-serif text-lg font-bold transition-colors duration-300 text-amber-500">
+                    Decent Public School
+                  </h1>
+                  <p className={cn(
+                    "text-[10px] uppercase tracking-wider font-medium transition-colors duration-300",
+                    (scrolled || isOpen)
+                      ? "text-muted-foreground"
+                      : "text-white/70"
+                  )}>
+                    Based on CBSE Board Pattern
+                  </p>
+                </>
+              )}
             </div>
           </Link>
 
           {/* Mobile Center Title */}
           <div className="absolute left-1/2 -translate-x-1/2 sm:hidden text-center z-40 w-fit pointer-events-auto">
-            <Link href="/" onClick={(e) => e.stopPropagation()} className="flex flex-col items-center">
-              <h1 className={cn(
-                "font-serif text-xl font-bold transition-colors duration-300 whitespace-nowrap",
-                "text-amber-500"
-              )}>
-                Decent Public School
-              </h1>
-              <p className={cn(
-                "text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300 whitespace-nowrap",
-                pathname.startsWith('/admin') ? "text-amber-500" : "text-red-500"
-              )}>
-                {pathname.startsWith('/admin') ? 'Admin Panel' : 'Based on CBSE Board Pattern'}
-              </p>
+            <Link
+              href={isAdmin ? "/admin" : "/"}
+              onClick={(e) => e.stopPropagation()}
+              className="flex flex-col items-center"
+            >
+              {isAdminSubpage ? (
+                <span className={cn(
+                  "font-serif text-lg font-bold tracking-wide transition-colors duration-300 whitespace-nowrap",
+                  (scrolled || isOpen) ? "text-foreground" : "text-white"
+                )}>
+                  Admin Panel
+                </span>
+              ) : (
+                <>
+                  <h1 className="font-serif text-xl font-bold transition-colors duration-300 whitespace-nowrap text-amber-500">
+                    Decent Public School
+                  </h1>
+                  <p className="text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300 whitespace-nowrap text-red-500">
+                    Based on CBSE Board Pattern
+                  </p>
+                </>
+              )}
             </Link>
           </div>
 
@@ -158,10 +179,10 @@ export function Navbar() {
                   pathname === link.href
                     ? scrolled
                       ? "text-primary font-semibold"
-                      : "text-primary dark:text-white font-semibold"
+                      : "text-white font-semibold"
                     : scrolled
                       ? "text-muted-foreground hover:text-foreground"
-                      : "text-muted-foreground hover:text-foreground dark:text-white/70 dark:hover:text-white"
+                      : "text-white/75 hover:text-white"
                 )}
               >
                 {pathname === link.href && (
@@ -169,7 +190,7 @@ export function Navbar() {
                     layoutId="navbar-indicator"
                     className={cn(
                       "absolute inset-0 rounded-full -z-10",
-                      scrolled ? "bg-primary/10" : "bg-primary/5 dark:bg-white/20"
+                      scrolled ? "bg-primary/10" : "bg-white/20"
                     )}
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
@@ -195,12 +216,12 @@ export function Navbar() {
               </Button>
             ) : (
               <Link
-                href="/login"
+                href="/admissions"
                 className="hidden sm:block ml-2"
                 onClick={(e) => e.stopPropagation()}
               >
                 <Button variant="gradient" size="sm" className="rounded-full px-6 shadow-primary/25 cursor-pointer">
-                  Login
+                  Enquire Now
                 </Button>
               </Link>
             )}
@@ -216,7 +237,11 @@ export function Navbar() {
               }}
               aria-label="Toggle menu"
             >
-              {isOpen ? <X className="h-5 w-5 text-white" /> : <Menu className="h-5 w-5 text-white" />}
+              {isOpen ? (
+                <X className={cn("h-5 w-5", (scrolled || isOpen) ? "text-slate-900" : "text-white")} />
+              ) : (
+                <Menu className={cn("h-5 w-5", (scrolled || isOpen) ? "text-slate-900" : "text-white")} />
+              )}
             </Button>
           </div>
         </div>
@@ -225,9 +250,10 @@ export function Navbar() {
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
               className="lg:hidden overflow-hidden"
             >
               <div className="py-4 space-y-2 border-t border-border/50 mt-2">
@@ -271,11 +297,11 @@ export function Navbar() {
                     </Button>
                   ) : (
                     <Link
-                      href="/login"
+                      href="/admissions"
                       onClick={() => setIsOpen(false)}
                     >
                       <Button variant="gradient" className="w-full rounded-xl cursor-pointer">
-                        Login
+                        Enquire Now
                       </Button>
                     </Link>
                   )}

@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Baby, BookOpen, GraduationCap } from "lucide-react"
+import { Baby, BookOpen, GraduationCap, Info } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
 import { cn } from "@/lib/utils"
 
@@ -10,65 +10,64 @@ const sections = [
     id: "primary",
     icon: Baby,
     title: "Primary Section",
-    grades: "Nursery to Class 5",
+    grades: "Nursery – Class 5",
     description:
-      "Building strong foundations through play-based learning, phonics, and activity-oriented teaching. Focus on developing reading, writing, and basic mathematical skills.",
+      "Play-based learning, phonics, storytelling, and foundational numeracy to spark curiosity and confidence.",
     subjects: [
-      "English",
-      "Hindi",
+      "English & Hindi",
       "Mathematics",
       "Environmental Studies",
       "General Knowledge",
-      "Art & Craft",
-      "Physical Education",
+      "Art, Craft & PE",
     ],
-    colorClass: "text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30",
+    accentBar: "bg-emerald-500",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    iconClass: "bg-emerald-100 text-emerald-700",
     dotClass: "bg-emerald-500",
   },
   {
     id: "middle",
     icon: BookOpen,
     title: "Middle School",
-    grades: "Class 6 to Class 8",
+    grades: "Class 6 – Class 8",
     description:
-      "Transitioning to subject-specific learning with emphasis on conceptual understanding. Introduction to science, social studies, and computer education.",
+      "Structured subject learning focused on conceptual clarity, scientific inquiry, and digital literacy.",
     subjects: [
-      "English",
-      "Hindi",
-      "Mathematics",
-      "Science",
+      "English & Hindi",
+      "Mathematics & Science",
       "Social Science",
-      "Sanskrit/Assamese",
-      "Computer Science",
-      "Art Education",
+      "Sanskrit / Assamese",
+      "Computer Science & Art",
     ],
-    colorClass: "text-blue-600 bg-blue-100 dark:bg-blue-900/30",
-    dotClass: "bg-blue-500",
+    accentBar: "bg-blue-600",
+    badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+    iconClass: "bg-blue-100 text-blue-700",
+    dotClass: "bg-blue-600",
   },
   {
     id: "secondary",
     icon: GraduationCap,
     title: "Secondary School",
-    grades: "Class 9 to Class 10",
+    grades: "Class 9 – Class 10",
     description:
-      "Rigorous preparation for board examinations with focus on analytical skills and exam techniques. Career guidance and counseling support provided.",
+      "Focused CBSE board preparation with lab practicals, analytical problem-solving, and career guidance.",
     subjects: [
-      "English",
-      "Hindi",
+      "English & Hindi",
       "Mathematics",
-      "Science (Physics, Chemistry, Biology)",
+      "Physics, Chemistry & Biology",
       "Social Science",
-      "Information Technology",
-      "Physical Education",
+      "Information Technology & PE",
     ],
-    colorClass: "text-violet-600 bg-violet-100 dark:bg-violet-900/30",
-    dotClass: "bg-violet-500",
+    accentBar: "bg-indigo-600",
+    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    iconClass: "bg-indigo-100 text-indigo-700",
+    dotClass: "bg-indigo-600",
   },
 ]
 
 export function AcademicSections() {
   return (
-    <section className="py-24 bg-linear-to-b from-white via-blue-400 to-white">
+    <section className="pt-20 pb-28 bg-slate-50">
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeader
           badge="Academic Structure"
@@ -76,7 +75,7 @@ export function AcademicSections() {
           description="Structured learning pathways designed for each stage of student development."
         />
 
-        <div className="space-y-8 mt-16">
+        <div className="grid md:grid-cols-3 gap-6 mt-12">
           {sections.map((section, index) => (
             <motion.div
               key={section.id}
@@ -84,41 +83,38 @@ export function AcademicSections() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-8 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 border border-slate-100"
+              transition={{ duration: 0.35, delay: index * 0.08 }}
+              className="bg-white rounded-2xl border border-slate-200 shadow-md shadow-slate-200/50 overflow-hidden flex flex-col min-h-[380px] cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:border-blue-300 transition-all duration-200"
             >
-              <div className="grid lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className={cn("w-14 h-14 rounded-xl flex items-center justify-center", section.colorClass)}>
-                      <section.icon className="w-7 h-7" />
+              <div className="px-8 py-9 sm:px-9 sm:py-10 flex flex-col flex-1 justify-between space-y-6">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className={cn("w-11 h-11 rounded-xl flex items-center justify-center shrink-0", section.iconClass)}>
+                      <section.icon className="w-5 h-5" />
                     </div>
-                    <div className="-mt-1.5">
-                      <h3 className="font-serif text-2xl font-semibold text-blue-900 dark:text-white leading-none mb-1">
-                        {section.title}
-                      </h3>
-                      <p className="text-base font-semibold text-muted-foreground leading-tight">
-                        {section.grades}
-                      </p>
-                    </div>
+                    <span className={cn("px-3 py-1 rounded-full text-xs font-semibold border", section.badgeClass)}>
+                      {section.grades}
+                    </span>
                   </div>
-                  <p className="text-muted-foreground leading-relaxed">
+
+                  <h3 className="font-sans text-xl font-bold text-slate-900">
+                    {section.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {section.description}
                   </p>
                 </div>
 
-                <div>
-                  <h4 className="font-semibold text-blue-900 dark:text-white mb-3">
-                    Subjects Offered
-                  </h4>
-                  <ul className="space-y-2">
+                <div className="pt-4 border-t border-slate-100">
+                  <div className="font-sans text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                    Key Learning Areas
+                  </div>
+                  <ul className="space-y-1.5">
                     {section.subjects.map((subject) => (
-                      <li
-                        key={subject}
-                        className="flex items-center gap-2 text-sm text-muted-foreground"
-                      >
-                        <span className={cn("w-1.5 h-1.5 rounded-full", section.dotClass)} />
-                        {subject}
+                      <li key={subject} className="flex items-center gap-2 text-sm text-slate-700 font-medium">
+                        <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", section.dotClass)} />
+                        <span>{subject}</span>
                       </li>
                     ))}
                   </ul>
@@ -126,6 +122,13 @@ export function AcademicSections() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-600 text-center">
+          <Info className="w-4 h-4 text-blue-600 shrink-0" />
+          <span>
+            Note: Curriculum subjects are subject to change or availability as per academic session guidelines.
+          </span>
         </div>
       </div>
     </section>

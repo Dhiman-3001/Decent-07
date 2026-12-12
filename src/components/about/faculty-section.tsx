@@ -46,7 +46,7 @@ export function FacultySection() {
 
     const fetchFaculty = useCallback(async () => {
         try {
-            const res = await fetch('/api/faculty')
+            const res = await fetch('/api/faculty', { cache: 'no-store' })
             if (res.ok) {
                 const data = await res.json()
                 if (data && Array.isArray(data)) setFaculty(data)
@@ -63,24 +63,29 @@ export function FacultySection() {
     }, [fetchFaculty])
 
     const handleDelete = async () => {
-        if (!deleteConfirm || !credentials) return
+        if (!deleteConfirm) return
 
+        const target = deleteConfirm
         setIsDeleting(true)
         try {
+            const headers: Record<string, string> = {
+                'Content-Type': 'application/json',
+            }
+            if (credentials) {
+                headers['Authorization'] = `Basic ${credentials}`
+            }
+
             const response = await fetch('/api/faculty/delete', {
                 method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Basic ${credentials}`
-                },
+                headers,
                 body: JSON.stringify({
-                    id: deleteConfirm.id,
-                    cloudinary_url: deleteConfirm.cloudinary_url
+                    id: target.id,
+                    cloudinary_url: target.cloudinary_url
                 })
             })
 
             if (response.ok) {
-                await fetchFaculty()
+                setFaculty((prev) => prev.filter((item) => item.id !== target.id))
                 setDeleteConfirm(null)
             } else {
                 const data = await response.json()
@@ -99,8 +104,18 @@ export function FacultySection() {
         setShowAddModal(true)
     }
 
-    const handleModalSuccess = () => {
-        fetchFaculty()
+    const handleModalSuccess = (savedItem?: FacultyMember) => {
+        if (savedItem) {
+            setFaculty((prev) => {
+                const exists = prev.some((m) => m.id === savedItem.id)
+                if (exists) {
+                    return prev.map((m) => (m.id === savedItem.id ? savedItem : m))
+                }
+                return [...prev, savedItem]
+            })
+        } else {
+            fetchFaculty()
+        }
         setEditItem(null)
     }
 

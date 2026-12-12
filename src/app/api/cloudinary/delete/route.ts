@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import cloudinary, { extractPublicIdFromUrl } from '@/lib/cloudinary';
 import fs from 'fs/promises';
 import path from 'path';
@@ -6,8 +7,13 @@ import path from 'path';
 // Gallery JSON path
 const getGalleryPath = () => path.join(process.cwd(), 'src', 'data', 'gallery.json');
 
-// Helper to verify admin authentication
+// Helper to verify admin authentication (supports session cookie or Basic Auth)
 async function verifyAuth(request: NextRequest): Promise<boolean> {
+    const cookieStore = await cookies();
+    if (cookieStore.get('dps_admin_session')?.value === 'authenticated') {
+        return true;
+    }
+
     const authHeader = request.headers.get('authorization');
     if (!authHeader || !authHeader.startsWith('Basic ')) {
         return false;
@@ -39,7 +45,8 @@ export async function DELETE(request: NextRequest) {
         if (publicId) {
             try {
                 await cloudinary.uploader.destroy(publicId, {
-                    resource_type: type === 'video' ? 'video' : 'image'
+                    resource_type: type === 'video' ? 'video' : 'image',
+                    invalidate: true,
                 });
             } catch (err) {
                 console.warn('Failed to delete from Cloudinary:', err);

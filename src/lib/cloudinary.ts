@@ -31,10 +31,12 @@ export const ALLOWED_FILE_TYPES = {
 // Extract public ID from Cloudinary URL
 export function extractPublicIdFromUrl(url: string): string | null {
     try {
-        // URL format: https://res.cloudinary.com/{cloud_name}/{resource_type}/upload/{version}/{public_id}.{ext}
-        const regex = /\/upload\/(?:v\d+\/)?(.+)\.[^.]+$/;
-        const match = url.match(regex);
-        return match ? match[1] : null;
+        // Strip query string or hash if present
+        const cleanUrl = url.split(/[?#]/)[0];
+        // URL format: https://res.cloudinary.com/{cloud_name}/{resource_type}/upload/[transformations/]{version}/{public_id}.{ext}
+        const match = cleanUrl.match(/\/upload\/(?:.*\/)?v\d+\/(.+)\.[^.]+$/)
+            || cleanUrl.match(/\/upload\/(.+)\.[^.]+$/);
+        return match ? decodeURIComponent(match[1]) : null;
     } catch {
         return null;
     }

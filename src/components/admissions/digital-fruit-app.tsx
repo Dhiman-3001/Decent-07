@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Download, Smartphone, Bell, Calendar, FileText, Sparkles } from "lucide-react"
+import { Download, Smartphone, Bell, Calendar, FileText, Award } from "lucide-react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 
@@ -41,7 +41,7 @@ export function DigitalFruitApp() {
                             <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
                                 {[
                                     { icon: Bell, text: "Instant Notifications" },
-                                    { icon: Sparkles, text: "Online Results & Report Cards" },
+                                    { icon: Award, text: "Online Results & Report Cards" },
                                     { icon: FileText, text: "Course Content" },
                                     { icon: Calendar, text: "Curriculum & Syllabus access" }
                                 ].map((item, i) => (

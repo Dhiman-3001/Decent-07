@@ -8,7 +8,7 @@ import {
   Trophy,
   BookOpen,
   Shield,
-  Sparkles,
+  Star,
   Target
 } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
@@ -52,7 +52,7 @@ const features = [
     iconClass: "text-primary bg-primary/10",
   },
   {
-    icon: Sparkles,
+    icon: Star,
     title: "Affordable Fees",
     description: "Quality education at reasonable fees, making excellence accessible to all families.",
     iconClass: "text-cyan-600 bg-cyan-100 dark:bg-cyan-900/30",

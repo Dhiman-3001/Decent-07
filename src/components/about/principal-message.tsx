@@ -27,7 +27,7 @@ export function PrincipalMessage() {
 
   const fetchPrincipal = async () => {
     try {
-      const res = await fetch('/api/faculty')
+      const res = await fetch('/api/faculty', { cache: 'no-store' })
       if (res.ok) {
         const data: FacultyMember[] = await res.json()
         const principal = data.find(m => m.id === 'principal')

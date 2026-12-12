@@ -37,7 +37,7 @@ export function Footer() {
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Main Footer */}
-      <div className="container mx-auto px-4 lg:px-8 py-16 relative z-10">
+      <div className="container mx-auto pl-6 pr-4 sm:px-6 lg:px-8 py-16 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           {/* School Info */}
           <motion.div

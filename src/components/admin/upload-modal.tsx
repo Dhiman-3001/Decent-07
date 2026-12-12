@@ -9,9 +9,14 @@ import { ImageCropper } from "./image-cropper"
 interface UploadModalProps {
     isOpen: boolean
     onClose: () => void
-    onSuccess: () => void
+    onSuccess: (item?: GalleryItem) => void
     editItem?: GalleryItem | null
-    credentials: string
+    credentials?: string | null
+    defaultType?: UploadType
+    imageCount?: number
+    videoCount?: number
+    maxImages?: number
+    maxVideos?: number
 }
 
 interface GalleryItem {
@@ -31,8 +36,19 @@ interface GalleryItem {
 
 type UploadType = "image" | "video"
 
-export function UploadModal({ isOpen, onClose, onSuccess, editItem, credentials }: UploadModalProps) {
-    const [uploadType, setUploadType] = useState<UploadType>(editItem?.type || "image")
+export function UploadModal({
+    isOpen,
+    onClose,
+    onSuccess,
+    editItem,
+    credentials,
+    defaultType = "image",
+    imageCount = 0,
+    videoCount = 0,
+    maxImages = 100,
+    maxVideos = 20,
+}: UploadModalProps) {
+    const [uploadType, setUploadType] = useState<UploadType>(editItem?.type || defaultType)
     const [selectedFile, setSelectedFile] = useState<File | null>(null)
     const [previewUrl, setPreviewUrl] = useState<string | null>(editItem?.cloudinary_url || null)
     const [showCropper, setShowCropper] = useState(false)
@@ -64,9 +80,10 @@ export function UploadModal({ isOpen, onClose, onSuccess, editItem, credentials 
                 setPreviewUrl(editItem.cloudinary_url)
             } else {
                 resetForm()
+                setUploadType(defaultType)
             }
         }
-    }, [isOpen, editItem])
+    }, [isOpen, editItem, defaultType])
 
     const resetForm = () => {
         setUploadType("image")
@@ -138,8 +155,20 @@ export function UploadModal({ isOpen, onClose, onSuccess, editItem, credentials 
             return
         }
 
+        // Enforce storage limits on new uploads
+        if (!editItem) {
+            if (uploadType === "image" && imageCount >= maxImages) {
+                setError(`Maximum limit of ${maxImages} images reached. Please delete an existing image first to free Cloudinary space.`)
+                return
+            }
+            if (uploadType === "video" && videoCount >= maxVideos) {
+                setError(`Maximum limit of ${maxVideos} videos reached. Please delete an existing video first to free Cloudinary space.`)
+                return
+            }
+        }
+
         // Check if we have new file or editing without file change
-        const hasNewFile = uploadType === "image" ? croppedBlob : selectedFile
+        const hasNewFile = uploadType === "image" ? Boolean(croppedBlob || selectedFile) : Boolean(selectedFile)
         if (!editItem && !hasNewFile) {
             setError(`Please select ${uploadType === "image" ? "an image" : "a video"} to upload`)
             return
@@ -174,11 +203,14 @@ export function UploadModal({ isOpen, onClose, onSuccess, editItem, credentials 
                 formData.append("existingUrl", editItem.cloudinary_url)
             }
 
+            const headers: Record<string, string> = {}
+            if (credentials) {
+                headers["Authorization"] = `Basic ${credentials}`
+            }
+
             const response = await fetch("/api/cloudinary/upload", {
                 method: "POST",
-                headers: {
-                    "Authorization": `Basic ${credentials}`
-                },
+                headers,
                 body: formData
             })
 
@@ -188,7 +220,7 @@ export function UploadModal({ isOpen, onClose, onSuccess, editItem, credentials 
                 throw new Error(data.error || "Upload failed")
             }
 
-            onSuccess()
+            onSuccess(data.item)
             onClose()
             resetForm()
 

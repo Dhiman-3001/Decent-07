@@ -7,6 +7,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { EditableText, useAdminStatus } from "@/components/admin/inline-edit"
+import { useAcademicSession } from "@/components/providers/session-provider"
 
 interface HeroContent {
   badgeText: string
@@ -18,7 +19,7 @@ interface HeroContent {
 }
 
 const defaultContent: HeroContent = {
-  badgeText: "Admissions Open for the Session 2026-27",
+  badgeText: "Admissions Open for the Session {{session}}",
   subBadgeText: "Limited seats available | Scholarship up to 90% on new admissions",
   heading1: "Shaping Minds",
   heading2: "for Tomorrow",
@@ -28,7 +29,12 @@ const defaultContent: HeroContent = {
 
 export function HeroSection() {
   const { isAdmin } = useAdminStatus()
+  const { session } = useAcademicSession()
   const [content, setContent] = useState<HeroContent>(defaultContent)
+
+  const resolvedBadgeText = content.badgeText
+    .replace(/\{\{session\}\}/g, session.sessionLabel)
+    .replace(/\b20\d{2}-\d{2}\b/g, session.sessionLabel)
 
   useEffect(() => {
     fetchContent()
@@ -36,7 +42,7 @@ export function HeroSection() {
 
   const fetchContent = async () => {
     try {
-      const res = await fetch('/api/admin/content?section=home&subsection=hero')
+      const res = await fetch('/api/admin/content?section=home&subsection=hero', { cache: 'no-store' })
       if (res.ok) {
         const data = await res.json()
         if (data) setContent({ ...defaultContent, ...data })
@@ -87,19 +93,19 @@ export function HeroSection() {
             >
               {isAdmin ? (
                 <EditableText
-                  value={content.badgeText}
+                  value={resolvedBadgeText}
                   onSave={(v) => updateContent('badgeText', v)}
                   inputClassName="text-sm"
                 >
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide backdrop-blur-sm shadow-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_currentColor]" />
-                    {content.badgeText}
+                    {resolvedBadgeText}
                   </span>
                 </EditableText>
               ) : (
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide backdrop-blur-sm shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_currentColor]" />
-                  {content.badgeText}
+                  {resolvedBadgeText}
                 </span>
               )}
 

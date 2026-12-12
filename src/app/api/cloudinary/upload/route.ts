@@ -1,13 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import cloudinary, { CLOUDINARY_FOLDERS, FILE_SIZE_LIMITS, ALLOWED_FILE_TYPES, extractPublicIdFromUrl } from '@/lib/cloudinary';
 import fs from 'fs/promises';
 import path from 'path';
 
-// Gallery JSON path
+const MAX_IMAGES = 100;
+const MAX_VIDEOS = 20;
+
 const getGalleryPath = () => path.join(process.cwd(), 'src', 'data', 'gallery.json');
 
-// Helper to verify admin authentication
+// Helper to verify admin authentication (supports session cookie or Basic Auth)
 async function verifyAuth(request: NextRequest): Promise<boolean> {
+    const cookieStore = await cookies();
+    if (cookieStore.get('dps_admin_session')?.value === 'authenticated') {
+        return true;
+    }
+
     const authHeader = request.headers.get('authorization');
     if (!authHeader || !authHeader.startsWith('Basic ')) {
         return false;
@@ -20,10 +28,9 @@ async function verifyAuth(request: NextRequest): Promise<boolean> {
     return username === process.env.ADMIN_USERNAME && password === process.env.ADMIN_PASSWORD;
 }
 
-// POST - Upload new media to Cloudinary
+// POST - Upload new media to Cloudinary or update existing item
 export async function POST(request: NextRequest) {
     try {
-        // Verify authentication
         if (!await verifyAuth(request)) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
@@ -40,63 +47,13 @@ export async function POST(request: NextRequest) {
         const existingUrl = formData.get('existingUrl') as string | null;
         const existingId = formData.get('existingId') as string | null;
 
-        if (!file || !type || !title) {
+        if (!type || !title) {
             return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
         }
 
-        // Validate file type
-        const allowedTypes = type === 'image' ? ALLOWED_FILE_TYPES.IMAGE : ALLOWED_FILE_TYPES.VIDEO;
-        if (!allowedTypes.includes(file.type)) {
-            return NextResponse.json({ error: `Invalid file type. Allowed: ${allowedTypes.join(', ')}` }, { status: 400 });
+        if (!existingId && !file) {
+            return NextResponse.json({ error: 'Please select a file to upload' }, { status: 400 });
         }
-
-        // Validate file size
-        const sizeLimit = type === 'image' ? FILE_SIZE_LIMITS.IMAGE : FILE_SIZE_LIMITS.VIDEO;
-        if (file.size > sizeLimit) {
-            const limitMB = sizeLimit / (1024 * 1024);
-            return NextResponse.json({ error: `File too large. Maximum size: ${limitMB}MB` }, { status: 400 });
-        }
-
-        // Delete old asset if updating
-        if (existingUrl) {
-            const publicId = extractPublicIdFromUrl(existingUrl);
-            if (publicId) {
-                try {
-                    await cloudinary.uploader.destroy(publicId, {
-                        resource_type: type === 'video' ? 'video' : 'image'
-                    });
-                } catch (err) {
-                    console.warn('Failed to delete old asset:', err);
-                }
-            }
-        }
-
-        // Upload to Cloudinary
-        const folder = type === 'image' ? CLOUDINARY_FOLDERS.GALLERY_IMAGES : CLOUDINARY_FOLDERS.GALLERY_VIDEOS;
-        const bytes = await file.arrayBuffer();
-        const buffer = Buffer.from(bytes);
-
-        const uploadResult = await new Promise<{
-            secure_url: string;
-            public_id: string;
-        }>((resolve, reject) => {
-            const uploadStream = cloudinary.uploader.upload_stream(
-                {
-                    folder: folder,
-                    resource_type: type === 'video' ? 'video' : 'image',
-                    public_id: `${folder}_${Date.now()}`,
-                    overwrite: true,
-                },
-                (error, result) => {
-                    if (result) {
-                        resolve({ secure_url: result.secure_url, public_id: result.public_id });
-                    } else {
-                        reject(error);
-                    }
-                }
-            );
-            uploadStream.end(buffer);
-        });
 
         // Read current gallery.json
         const galleryPath = getGalleryPath();
@@ -108,13 +65,97 @@ export async function POST(request: NextRequest) {
             galleryData = [];
         }
 
-        // Create new gallery item or update existing
+        // Enforce storage limits for new uploads
+        if (!existingId) {
+            const imageCount = galleryData.filter(item => item.type === 'image').length;
+            const videoCount = galleryData.filter(item => item.type === 'video').length;
+
+            if (type === 'image' && imageCount >= MAX_IMAGES) {
+                return NextResponse.json(
+                    { error: `Maximum limit of ${MAX_IMAGES} images reached. Please delete an existing image to free space before uploading.` },
+                    { status: 400 }
+                );
+            }
+
+            if (type === 'video' && videoCount >= MAX_VIDEOS) {
+                return NextResponse.json(
+                    { error: `Maximum limit of ${MAX_VIDEOS} videos reached. Please delete an existing video to free space before uploading.` },
+                    { status: 400 }
+                );
+            }
+        }
+
+        let cloudinaryUrl = existingUrl || '';
+
+        if (file) {
+            if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+                return NextResponse.json(
+                    { error: 'Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in .env.local.' },
+                    { status: 500 }
+                );
+            }
+            const allowedTypes = type === 'image' ? ALLOWED_FILE_TYPES.IMAGE : ALLOWED_FILE_TYPES.VIDEO;
+            if (!allowedTypes.includes(file.type)) {
+                return NextResponse.json({ error: `Invalid file type. Allowed: ${allowedTypes.join(', ')}` }, { status: 400 });
+            }
+
+            const sizeLimit = type === 'image' ? FILE_SIZE_LIMITS.IMAGE : FILE_SIZE_LIMITS.VIDEO;
+            if (file.size > sizeLimit) {
+                const limitMB = sizeLimit / (1024 * 1024);
+                return NextResponse.json({ error: `File too large. Maximum size: ${limitMB}MB` }, { status: 400 });
+            }
+
+            const folder = type === 'image' ? CLOUDINARY_FOLDERS.GALLERY_IMAGES : CLOUDINARY_FOLDERS.GALLERY_VIDEOS;
+            const bytes = await file.arrayBuffer();
+            const buffer = Buffer.from(bytes);
+
+            const uploadPromise = new Promise<{ secure_url: string; public_id: string }>((resolve, reject) => {
+                const uploadStream = cloudinary.uploader.upload_stream(
+                    {
+                        folder: folder,
+                        resource_type: type === 'video' ? 'video' : 'image',
+                        public_id: `${folder}_${Date.now()}`,
+                        overwrite: true,
+                    },
+                    (error, result) => {
+                        if (result) {
+                            resolve({ secure_url: result.secure_url, public_id: result.public_id });
+                        } else {
+                            reject(error);
+                        }
+                    }
+                );
+                uploadStream.end(buffer);
+            });
+
+            const deleteOldPromise = (existingUrl && existingUrl.includes('cloudinary'))
+                ? (() => {
+                    const publicId = extractPublicIdFromUrl(existingUrl);
+                    return publicId
+                        ? cloudinary.uploader.destroy(publicId, {
+                            resource_type: type === 'video' ? 'video' : 'image',
+                            invalidate: true,
+                        }).catch((err) => {
+                            console.warn('Failed to delete old asset:', err);
+                        })
+                        : Promise.resolve();
+                })()
+                : Promise.resolve();
+
+            const [uploadResult] = await Promise.all([uploadPromise, deleteOldPromise]);
+            cloudinaryUrl = uploadResult.secure_url;
+        }
+
+        const existingIndex = existingId ? galleryData.findIndex(item => item.id === existingId) : -1;
+        const existingItem = existingIndex !== -1 ? galleryData[existingIndex] : undefined;
+
         const newItem: GalleryItem = {
             id: existingId || `${type === 'image' ? 'img' : 'vid'}-${Date.now()}`,
             type: type,
-            cloudinary_url: uploadResult.secure_url,
+            cloudinary_url: cloudinaryUrl,
             title: title,
             category: type === 'image' ? 'Images' : 'Videos',
+            createdAt: existingItem?.createdAt || new Date().toISOString(),
         };
 
         if (type === 'video') {
@@ -127,20 +168,13 @@ export async function POST(request: NextRequest) {
             };
         }
 
-        if (existingId) {
-            // Update existing item
-            const index = galleryData.findIndex(item => item.id === existingId);
-            if (index !== -1) {
-                galleryData[index] = { ...galleryData[index], ...newItem };
-            } else {
-                galleryData.push(newItem);
-            }
+        if (existingId && existingIndex !== -1) {
+            galleryData[existingIndex] = { ...galleryData[existingIndex], ...newItem };
         } else {
-            // Add new item at the beginning
+            // Add new item at the top
             galleryData.unshift(newItem);
         }
 
-        // Save gallery.json
         await fs.writeFile(galleryPath, JSON.stringify(galleryData, null, 4), 'utf-8');
 
         return NextResponse.json({
@@ -151,11 +185,11 @@ export async function POST(request: NextRequest) {
 
     } catch (error) {
         console.error('Upload error:', error);
-        return NextResponse.json({ error: 'Failed to upload media' }, { status: 500 });
+        const message = error instanceof Error ? error.message : 'Failed to upload media';
+        return NextResponse.json({ error: message || 'Failed to upload media' }, { status: 500 });
     }
 }
 
-// Type definition
 interface GalleryItem {
     id: string;
     type: 'image' | 'video';
@@ -163,6 +197,7 @@ interface GalleryItem {
     title: string;
     title2?: string;
     category: 'Images' | 'Videos';
+    createdAt?: string;
     description?: string;
     links?: {
         youtube?: string;

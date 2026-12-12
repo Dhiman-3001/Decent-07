@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import cloudinary, { CLOUDINARY_FOLDERS, FILE_SIZE_LIMITS, ALLOWED_FILE_TYPES, extractPublicIdFromUrl } from '@/lib/cloudinary';
 import fs from 'fs/promises';
 import path from 'path';
@@ -14,8 +15,13 @@ interface FacultyMember {
     cloudinary_url: string;
 }
 
-// Helper to verify admin authentication
+// Helper to verify admin authentication (supports session cookie or Basic Auth)
 async function verifyAuth(request: NextRequest): Promise<boolean> {
+    const cookieStore = await cookies();
+    if (cookieStore.get('dps_admin_session')?.value === 'authenticated') {
+        return true;
+    }
+
     const authHeader = request.headers.get('authorization');
     if (!authHeader || !authHeader.startsWith('Basic ')) {
         return false;
@@ -57,6 +63,12 @@ export async function POST(request: NextRequest) {
 
         // If a new file is provided, upload it
         if (file) {
+            if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+                return NextResponse.json(
+                    { error: 'Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in .env.local.' },
+                    { status: 500 }
+                );
+            }
             // Validate file type
             if (!ALLOWED_FILE_TYPES.IMAGE.includes(file.type)) {
                 return NextResponse.json({ error: `Invalid file type. Allowed: ${ALLOWED_FILE_TYPES.IMAGE.join(', ')}` }, { status: 400 });
@@ -68,23 +80,11 @@ export async function POST(request: NextRequest) {
                 return NextResponse.json({ error: `File too large. Maximum size: ${limitMB}MB` }, { status: 400 });
             }
 
-            // Delete old asset if updating with new image
-            if (existingUrl && existingUrl.includes('cloudinary')) {
-                const publicId = extractPublicIdFromUrl(existingUrl);
-                if (publicId) {
-                    try {
-                        await cloudinary.uploader.destroy(publicId, { resource_type: 'image' });
-                    } catch (err) {
-                        console.warn('Failed to delete old faculty image:', err);
-                    }
-                }
-            }
-
-            // Upload to Cloudinary
+            // Upload new image and (if replacing) delete old image in parallel
             const bytes = await file.arrayBuffer();
             const buffer = Buffer.from(bytes);
 
-            const uploadResult = await new Promise<{ secure_url: string; public_id: string }>((resolve, reject) => {
+            const uploadPromise = new Promise<{ secure_url: string; public_id: string }>((resolve, reject) => {
                 const uploadStream = cloudinary.uploader.upload_stream(
                     {
                         folder: CLOUDINARY_FOLDERS.FACULTIES,
@@ -103,6 +103,18 @@ export async function POST(request: NextRequest) {
                 uploadStream.end(buffer);
             });
 
+            const deletePromise = (existingUrl && existingUrl.includes('cloudinary'))
+                ? (() => {
+                    const publicId = extractPublicIdFromUrl(existingUrl);
+                    return publicId
+                        ? cloudinary.uploader.destroy(publicId, { resource_type: 'image', invalidate: true }).catch((err) => {
+                            console.warn('Failed to delete old faculty image:', err);
+                        })
+                        : Promise.resolve();
+                })()
+                : Promise.resolve();
+
+            const [uploadResult] = await Promise.all([uploadPromise, deletePromise]);
             cloudinaryUrl = uploadResult.secure_url;
         }
 
@@ -149,6 +161,7 @@ export async function POST(request: NextRequest) {
 
     } catch (error) {
         console.error('Faculty upload error:', error);
-        return NextResponse.json({ error: 'Failed to save faculty' }, { status: 500 });
+        const message = error instanceof Error ? error.message : 'Failed to save faculty';
+        return NextResponse.json({ error: message || 'Failed to save faculty' }, { status: 500 });
     }
 }

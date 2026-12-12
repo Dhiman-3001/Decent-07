@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import cloudinary, { extractPublicIdFromUrl } from '@/lib/cloudinary';
 import fs from 'fs/promises';
 import path from 'path';
@@ -14,8 +15,13 @@ interface FacultyMember {
     cloudinary_url: string;
 }
 
-// Helper to verify admin authentication
+// Helper to verify admin authentication (supports session cookie or Basic Auth)
 async function verifyAuth(request: NextRequest): Promise<boolean> {
+    const cookieStore = await cookies();
+    if (cookieStore.get('dps_admin_session')?.value === 'authenticated') {
+        return true;
+    }
+
     const authHeader = request.headers.get('authorization');
     if (!authHeader || !authHeader.startsWith('Basic ')) {
         return false;
@@ -47,7 +53,7 @@ export async function DELETE(request: NextRequest) {
             const publicId = extractPublicIdFromUrl(cloudinary_url);
             if (publicId) {
                 try {
-                    await cloudinary.uploader.destroy(publicId, { resource_type: 'image' });
+                    await cloudinary.uploader.destroy(publicId, { resource_type: 'image', invalidate: true });
                     console.log('Deleted from Cloudinary:', publicId);
                 } catch (err) {
                     console.warn('Failed to delete from Cloudinary:', err);

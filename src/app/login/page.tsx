@@ -1,12 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Loader2, Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import dpsLogo from "../../../public/School-app/dps_logo.png"
 
 export default function LoginPage() {
     const [username, setUsername] = useState("")
@@ -15,6 +16,20 @@ export default function LoginPage() {
     const [showPassword, setShowPassword] = useState(false)
     const [error, setError] = useState("")
     const router = useRouter()
+
+    useEffect(() => {
+        fetch('/api/auth/me', { cache: 'no-store' })
+            .then(res => res.json())
+            .then(data => {
+                if (data?.isAdmin) {
+                    const params = new URLSearchParams(window.location.search)
+                    const redirect = params.get('redirect')
+                    const target = redirect && redirect.startsWith('/admin') ? redirect : '/admin'
+                    router.replace(target)
+                }
+            })
+            .catch(() => {})
+    }, [router])
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -37,7 +52,10 @@ export default function LoginPage() {
                 sessionStorage.setItem("admin_creds", creds)
 
                 window.dispatchEvent(new Event('auth-change'))
-                router.push('/admin')
+                const params = new URLSearchParams(window.location.search)
+                const redirect = params.get('redirect')
+                const target = redirect && redirect.startsWith('/admin') ? redirect : '/admin'
+                router.push(target)
                 router.refresh()
             } else {
                 // Failed: Show error
@@ -75,7 +93,7 @@ export default function LoginPage() {
                     >
                         <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 shadow-inner">
                             <Image
-                                src="/School-app/School_Logo_Final.png"
+                                src={dpsLogo}
                                 alt="Decent Public School"
                                 width={48}
                                 height={48}

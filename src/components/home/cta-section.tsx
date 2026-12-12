@@ -4,8 +4,10 @@ import { motion } from "framer-motion"
 import { ArrowRight, Phone, Calendar } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { useAcademicSession } from "@/components/providers/session-provider"
 
 export function CTASection() {
+  const { session } = useAcademicSession()
   return (
     <section className="py-24 relative overflow-hidden">
       {/* Background */}
@@ -26,7 +28,7 @@ export function CTASection() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/20 text-sm font-medium mb-6 backdrop-blur-sm"
           >
             <Calendar className="w-4 h-4" />
-            Admissions Open for 2026-27
+            Admissions Open for {session.sessionLabel}
           </motion.span>
 
           <motion.h2

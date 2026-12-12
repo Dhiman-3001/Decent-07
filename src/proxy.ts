@@ -67,8 +67,10 @@ export function proxy(request: NextRequest) {
         const session = request.cookies.get('dps_admin_session')?.value
 
         if (session !== 'authenticated') {
-            // Redirect to login page
-            return NextResponse.redirect(new URL('/login', request.url))
+            // Redirect to login page, preserving intended admin destination
+            const loginUrl = new URL('/login', request.url)
+            loginUrl.searchParams.set('redirect', url.pathname)
+            return NextResponse.redirect(loginUrl)
         }
     }
 
