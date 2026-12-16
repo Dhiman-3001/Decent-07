@@ -8,7 +8,7 @@ export function ScrollingBanner() {
     const { session } = useAcademicSession()
     const yearsOfService = new Date().getFullYear() - 2007
     return (
-        <div className="absolute top-21.25 md:top-18.75 w-full bg-yellow-300 border-y border-orange-500/50 py-1 overflow-hidden flex z-40 shadow-md">
+        <div className="absolute top-24 md:top-21 w-full bg-yellow-300 border-y border-orange-500/50 py-1 overflow-hidden flex z-40 shadow-md">
             <div className="flex animate-marquee whitespace-nowrap items-center">
                 {Array.from({ length: 4 }).map((_, i) => (
                     <div key={i} className="flex items-center mx-6">

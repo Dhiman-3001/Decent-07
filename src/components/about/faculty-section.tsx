@@ -172,7 +172,7 @@ export function FacultySection() {
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="group bg-white rounded-4xl sm:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_-15px_rgba(15,23,42,0.1)] border border-slate-100 ring-1 ring-slate-100/50 relative"
+                            className="group bg-white rounded-4xl sm:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_-15px_rgba(15,23,42,0.1)] border border-slate-100 ring-1 ring-slate-100/50 relative hover:scale-[1.02] transition-transform duration-200 cursor-pointer"
                         >
                             {/* Admin Controls for Lead Faculty */}
                             {isAdmin && (
@@ -250,7 +250,7 @@ export function FacultySection() {
                         <motion.div
                             key={member.id}
                             variants={itemVariants}
-                            className="group relative w-[calc(50%-1rem)] sm:w-[calc(50%-2.5rem)] lg:w-[calc(33.33%-2.5rem)] xl:w-[calc(25%-2.5rem)] min-w-[150px]"
+                            className="group relative w-[calc(50%-1rem)] sm:w-[calc(50%-2.5rem)] lg:w-[calc(33.33%-2.5rem)] xl:w-[calc(25%-2.5rem)] min-w-[150px] hover:scale-[1.02] transition-transform duration-200 cursor-pointer"
                         >
                             {/* Admin Controls for Each Faculty */}
                             {isAdmin && (
@@ -352,7 +352,7 @@ export function FacultySection() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+                        className="fixed inset-0 z-[200] bg-black/80 flex items-center justify-center p-4"
                         onClick={() => setDeleteConfirm(null)}
                     >
                         <motion.div

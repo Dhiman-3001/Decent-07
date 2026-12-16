@@ -18,7 +18,7 @@
         "name": "Leepika Patowary",
         "role": "Academic Coordinator",
         "quote": "Empowering students to reach their full potential through creative learning.",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539462/Leepika_Patowary_yfaz5r.jpg"
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797413347/faculties/Leepika_Patowary.jpg"
     },
     {
         "id": "2",
@@ -60,7 +60,7 @@
         "name": "Nripen Choudhury",
         "role": "Faculty Member",
         "quote": "Fostering academic growth with discipline and integrity.",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539462/Nripen_Choudhury_azcqhs.jpg"
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797413348/faculties/Nripen_Choudhury.jpg"
     },
     {
         "id": "8",
@@ -109,13 +109,20 @@
         "name": "Dipumoni Goswami",
         "role": "Faculty Member",
         "quote": "Patience and perseverance are the roots of successful teaching.",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539461/Dipumoni_Goswami_tr3hca.jpg"
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797413349/faculties/Dipumoni_Goswami.jpg"
     },
     {
         "id": "15",
         "name": "Jyoti Mandal",
         "role": "Faculty Member",
         "quote": "Committed to molding students into responsible global citizens.",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539461/Jyoti_Mandal_srbayb.jpg"
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797413351/faculties/Jyoti_Mandal.jpg"
+    },
+    {
+        "id": "16",
+        "name": "Rani Dev",
+        "role": "Faculty Member",
+        "quote": "Inspiring young minds with warmth, curiosity, and dedication to lifelong learning.",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797413352/faculties/Rani_Dev.jpg"
     }
 ]

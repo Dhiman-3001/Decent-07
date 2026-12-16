@@ -25,7 +25,7 @@ export function CTASection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/20 text-sm font-medium mb-6 backdrop-blur-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/20 text-sm font-medium mb-6"
           >
             <Calendar className="w-4 h-4" />
             Admissions Open for {session.sessionLabel}
@@ -76,7 +76,7 @@ export function CTASection() {
               <Button
                 size="xl"
                 variant="outline"
-                className="border-white/30 text-white hover:bg-white/10 bg-white/5 backdrop-blur-sm"
+                className="border-white/30 text-white hover:bg-white/10 bg-white/5"
               >
                 <Phone className="w-5 h-5 mr-2" />
                 Understand More

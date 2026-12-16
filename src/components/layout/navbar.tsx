@@ -83,9 +83,9 @@ export function Navbar() {
       <nav className={cn(
         "mx-auto transition-all duration-500 ease-in-out will-change-[max-width,background-color,border-color,padding,box-shadow]",
         isOpen
-          ? "max-w-full rounded-2xl bg-background/95 backdrop-blur-md border border-border/40 shadow-lg px-5"
+          ? "max-w-full rounded-2xl bg-background/95 border border-border/40 shadow-lg px-5"
           : scrolled
-            ? "max-w-6xl rounded-full bg-background/80 backdrop-blur-md border border-border/40 shadow-lg px-6"
+            ? "max-w-6xl rounded-full bg-background/80 border border-border/40 shadow-lg px-6"
             : "max-w-full px-6 md:px-12 bg-transparent border-transparent shadow-none"
       )}>
         <div
@@ -247,69 +247,50 @@ export function Navbar() {
         </div>
 
         {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              className="lg:hidden overflow-hidden"
-            >
-              <div className="py-4 space-y-2 border-t border-border/50 mt-2">
-                {displayedLinks.map((link, index) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "block px-4 py-3 rounded-xl text-base font-medium transition-all",
-                        pathname === link.href
-                          ? "bg-primary/10 text-primary"
-                          : "text-muted-foreground hover:text-foreground hover:bg-accent"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: navLinks.length * 0.05 }}
-                  className="pt-2 px-2"
-                >
-                  {isAdmin ? (
-                    <Button
-                      variant="destructive"
-                      className="w-full rounded-xl cursor-pointer"
-                      onClick={() => {
-                        setIsOpen(false)
-                        handleSignOut()
-                      }}
-                    >
-                      Sign Out
-                    </Button>
-                  ) : (
-                    <Link
-                      href="/admissions"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <Button variant="gradient" className="w-full rounded-xl cursor-pointer">
-                        Enquire Now
-                      </Button>
-                    </Link>
+        {isOpen && (
+          <div className="lg:hidden overflow-hidden transition-all duration-150 ease-out">
+            <div className="py-4 space-y-1.5 border-t border-border/50 mt-2">
+              {displayedLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "block px-4 py-3 rounded-xl text-base font-medium transition-colors",
+                    pathname === link.href
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-accent"
                   )}
-                </motion.div>
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="pt-2 px-2">
+                {isAdmin ? (
+                  <Button
+                    variant="destructive"
+                    className="w-full rounded-xl cursor-pointer"
+                    onClick={() => {
+                      setIsOpen(false)
+                      handleSignOut()
+                    }}
+                  >
+                    Sign Out
+                  </Button>
+                ) : (
+                  <Link
+                    href="/admissions"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <Button variant="gradient" className="w-full rounded-xl cursor-pointer">
+                      Enquire Now
+                    </Button>
+                  </Link>
+                )}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </div>
+        )}
       </nav>
     </motion.header>
   )

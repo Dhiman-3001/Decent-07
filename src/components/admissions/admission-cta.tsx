@@ -30,7 +30,7 @@ export function AdmissionCTA() {
               <div className="grid sm:grid-cols-3 gap-4">
                 <a
                   href="tel:+916002717101"
-                  className="flex items-center justify-center gap-3 text-white bg-white/10 hover:bg-white/20 transition-all rounded-xl py-4 backdrop-blur-sm"
+                  className="flex items-center justify-center gap-3 text-white bg-white/10 hover:bg-white/20 transition-all rounded-xl py-4"
                 >
                   <Phone className="w-5 h-5" />
                   <span>Call Us</span>
@@ -39,7 +39,7 @@ export function AdmissionCTA() {
                   href="https://wa.me/916002717101"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 text-white bg-white/10 hover:bg-white/20 transition-all rounded-xl py-4 backdrop-blur-sm"
+                  className="flex items-center justify-center gap-3 text-white bg-white/10 hover:bg-white/20 transition-all rounded-xl py-4"
                 >
                   <MessageCircle className="w-5 h-5" />
                   <span>WhatsApp Us</span>
@@ -48,7 +48,7 @@ export function AdmissionCTA() {
                   href="https://www.google.com/maps/place/Decent+Public+School,+CBSE/@26.1582469,91.7931213,18.84z/data=!4m15!1m8!3m7!1s0x375a58e32621c005:0x4926e18abc284a10!2sDecent+Public+School,+CBSE!8m2!3d26.1582!4d91.7933514!10e1!16s%2Fg%2F1pyqfqh_j!3m5!1s0x375a58e32621c005:0x4926e18abc284a10!8m2!3d26.1582!4d91.7933514!16s%2Fg%2F1pyqfqh_j?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 text-white bg-white/10 hover:bg-white/20 transition-all rounded-xl py-4 backdrop-blur-sm"
+                  className="flex items-center justify-center gap-3 text-white bg-white/10 hover:bg-white/20 transition-all rounded-xl py-4"
                 >
                   <MapPin className="w-5 h-5" />
                   <span>Visit Campus</span>

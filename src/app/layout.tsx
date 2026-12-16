@@ -22,21 +22,27 @@ export async function generateMetadata(): Promise<Metadata> {
   const session = await getAcademicSession()
 
   return {
-    metadataBase: new URL("https://decentpublicschool.com"),
+    metadataBase: new URL("https://decentedu.co.in"),
+    alternates: {
+      canonical: "/",
+    },
     title: {
-      default: "Decent Public School | CBSE Based Curriculum in Japorigog, Guwahati",
-      template: "%s | Decent Public School",
+      default: "Decent Public School (DPS) | CBSE School in Japorigog, Guwahati",
+      template: "%s | Decent Public School, Guwahati",
     },
     description:
-      `Decent Public School is a premier school in Japorigog, Guwahati, Assam. We provide quality education with a focus on academic excellence, moral values, and holistic development. Admissions open for ${session.sessionLabel}.`,
+      `Decent Public School (DPS), a premier CBSE-based school in Japorigog, Guwahati, Assam. Admissions open for ${session.sessionLabel} (Nursery to Class IX) with zero April fee & free books offer for Nursery–VIII.`,
     keywords: [
-      "CBSE based curriculum school Guwahati",
       "Decent Public School",
-      "best school in Japorigog",
-      "CBSE pattern school Assam",
+      "DPS Guwahati",
+      "Decent Public School Guwahati",
+      "CBSE school Guwahati",
+      "Guwahati schools",
+      "best CBSE school in Japorigog",
+      "CBSE based curriculum school Guwahati",
       "school admission Guwahati",
-      "quality education Guwahati",
-      "affordable CBSE curriculum school",
+      "admission offer school Guwahati",
+      "Nursery to Class 9 admission Guwahati",
     ],
     authors: [{ name: "Decent Public School" }],
     creator: "Decent Public School",
@@ -77,9 +83,43 @@ export default async function RootLayout({
 }>) {
   const initialSession = await getAcademicSession()
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "School",
+        "@id": "https://decentedu.co.in/#school",
+        name: "Decent Public School",
+        alternateName: ["DPS Guwahati", "Decent Public School Guwahati"],
+        url: "https://decentedu.co.in",
+        logo: "https://decentedu.co.in/School-app/dps_logo.png",
+        telephone: "+91-8638722144",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Krishnanagar Main Rd, Japorigog",
+          addressLocality: "Guwahati",
+          addressRegion: "Assam",
+          postalCode: "781005",
+          addressCountry: "IN",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://decentedu.co.in/#website",
+        url: "https://decentedu.co.in",
+        name: "Decent Public School, Guwahati",
+        publisher: { "@id": "https://decentedu.co.in/#school" },
+      },
+    ],
+  }
+
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${playfair.variable} font-sans`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

@@ -195,7 +195,7 @@ export function GalleryGrid() {
                                     "px-8 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer",
                                     activeCategory === category
                                         ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105"
-                                        : "bg-muted dark:bg-card/40 text-muted-foreground hover:bg-muted/80 dark:hover:bg-card/60 backdrop-blur-sm border border-border/40"
+                                        : "bg-muted dark:bg-card/40 text-muted-foreground hover:bg-muted/80 dark:hover:bg-card/60 border border-border/40"
                                 )}
                             >
                                 {category}
@@ -250,7 +250,7 @@ export function GalleryGrid() {
                                                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                                             />
                                             <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity duration-300 group-hover:opacity-0">
-                                                <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white">
+                                                <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center border border-white/30 text-white">
                                                     <Play className="w-6 h-6 fill-current" />
                                                 </div>
                                             </div>
@@ -266,7 +266,7 @@ export function GalleryGrid() {
                                 {/* Hover Overlay */}
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                     <div className="text-white text-center p-4">
-                                        <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-2 border border-white/30">
+                                        <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-2 border border-white/30">
                                             {item.type === "image" ? <Maximize2 className="w-5 h-5" /> : <Play className="w-5 h-5" />}
                                         </div>
                                         <p className="text-sm font-medium">{item.title}</p>
@@ -275,7 +275,7 @@ export function GalleryGrid() {
 
                                 {/* Type Badge */}
                                 <div className="absolute top-4 left-4">
-                                    <div className="w-8 h-8 rounded-lg bg-black/20 backdrop-blur-md flex items-center justify-center border border-white/20 text-white">
+                                    <div className="w-8 h-8 rounded-lg bg-black/20 flex items-center justify-center border border-white/20 text-white">
                                         {item.type === "image" ? <ImageIcon className="w-4 h-4" /> : <Video className="w-4 h-4" />}
                                     </div>
                                 </div>
@@ -350,7 +350,7 @@ export function GalleryGrid() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm overflow-y-auto"
+                        className="fixed inset-0 z-[100] bg-black/95 overflow-y-auto"
                         data-lenis-prevent
                         onClick={() => setSelectedItem(null)}
                     >
@@ -410,7 +410,7 @@ export function GalleryGrid() {
                                                                         initial={{ opacity: 0 }}
                                                                         animate={{ opacity: 1 }}
                                                                         exit={{ opacity: 0 }}
-                                                                        className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm"
+                                                                        className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/80"
                                                                     >
                                                                         {/* Video Poster/Thumbnail Background while loading */}
                                                                         <div className="absolute inset-0 opacity-20 bg-center bg-cover blur-md"
@@ -486,7 +486,7 @@ export function GalleryGrid() {
                                             </div>
 
                                             {/* Right Column - Details Card */}
-                                            <div className="lg:col-span-2 bg-linear-to-br from-slate-900/90 to-slate-800/90 backdrop-blur-xl rounded-3xl p-6 lg:p-8 border border-white/10 shadow-2xl flex flex-col h-auto lg:h-[75vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                                            <div className="lg:col-span-2 bg-linear-to-br from-slate-900/90 to-slate-800/90 rounded-3xl p-6 lg:p-8 border border-white/10 shadow-2xl flex flex-col h-auto lg:h-[75vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                                                 {/* Title */}
                                                 <div className="mb-6">
                                                     <div className="flex items-center justify-between mb-2">
@@ -496,7 +496,7 @@ export function GalleryGrid() {
                                                             </div>
                                                             <span className="text-xs font-medium text-primary/80 uppercase tracking-wider">Video</span>
                                                         </div>
-                                                        <div className="flex items-center gap-1 bg-black/40 backdrop-blur-sm p-1 rounded-lg border border-white/10">
+                                                        <div className="flex items-center gap-1 bg-black/40 p-1 rounded-lg border border-white/10">
                                                             {["1080", "720", "480"].map((q) => (
                                                                 <button
                                                                     key={q}

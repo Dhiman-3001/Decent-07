@@ -24,7 +24,7 @@ export function DigitalFruitApp() {
                             className="space-y-6 order-2 lg:order-1"
                         >
                             <div>
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-400/10 text-blue-200 border border-blue-400/20 text-xs font-medium mb-4 backdrop-blur-md">
+                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-400/10 text-blue-200 border border-blue-400/20 text-xs font-medium mb-4">
                                     <Smartphone className="w-3.5 h-3.5" />
                                     Official School Companion
                                 </div>
@@ -86,7 +86,7 @@ export function DigitalFruitApp() {
                             {/* Floating Icons Container */}
                             <div className="relative">
                                 {/* Main Card Container */}
-                                <div className="relative z-10 p-4 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] shadow-2xl">
+                                <div className="relative z-10 p-4 bg-white/5 border border-white/10 rounded-[2.5rem] shadow-2xl">
                                     <div className="relative w-40 h-40 md:w-52 md:h-52 rounded-4xl overflow-hidden shadow-inner ring-1 ring-white/20 bg-white">
                                         <Image
                                             src="/School-app/App_Logo.jpg"

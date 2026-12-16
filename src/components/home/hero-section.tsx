@@ -70,7 +70,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-40 md:pt-28 pb-12 overflow-hidden">
+    <section className="relative min-h-dvh md:min-h-[98dvh] flex items-center justify-center pt-36 md:pt-28 pb-16 overflow-hidden">
       {/* Background Ambience */}
       <div className="absolute inset-0 bg-linear-to-br from-slate-900 via-slate-800 to-indigo-900" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(var(--primary)/0.05),transparent_60%)]" />
@@ -97,13 +97,13 @@ export function HeroSection() {
                   onSave={(v) => updateContent('badgeText', v)}
                   inputClassName="text-sm"
                 >
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide backdrop-blur-sm shadow-sm">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide shadow-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_currentColor]" />
                     {resolvedBadgeText}
                   </span>
                 </EditableText>
               ) : (
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide backdrop-blur-sm shadow-sm">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_currentColor]" />
                   {resolvedBadgeText}
                 </span>
@@ -143,7 +143,7 @@ export function HeroSection() {
               transition={{ duration: 0.7 }}
               className="lg:hidden relative h-62.5 w-full block my-6"
             >
-              <div className="absolute inset-0 bg-slate-900/50 rounded-4xl border border-white/10 backdrop-blur-sm overflow-hidden shadow-2xl">
+              <div className="absolute inset-0 bg-slate-900/50 rounded-4xl border border-white/10 overflow-hidden shadow-2xl">
                 <Image
                   src={content.heroImage}
                   alt="Hero"
@@ -209,12 +209,12 @@ export function HeroSection() {
                   onSave={(v) => updateContent('description', v)}
                   multiline
                 >
-                  <p className="text-base text-slate-300 leading-relaxed max-w-lg font-light">
+                  <p className="text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
                     <span className="text-yellow-300 font-medium">Decent Public School</span> {content.description.replace('Decent Public School ', '')}
                   </p>
                 </EditableText>
               ) : (
-                <p className="text-base text-slate-300 leading-relaxed max-w-lg font-light">
+                <p className="text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
                   <span className="text-yellow-300 font-medium">Decent Public School</span> {content.description.replace('Decent Public School ', '')}
                 </p>
               )}
@@ -241,7 +241,7 @@ export function HeroSection() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="w-full sm:w-auto border-white/10 text-white hover:bg-white/10 bg-white/5 backdrop-blur-sm px-6 h-12 rounded-xl text-base"
+                  className="w-full sm:w-auto border-white/10 text-white hover:bg-white/10 bg-white/5 px-6 h-12 rounded-xl text-base"
                 >
                   <Play className="w-4 h-4 mr-2 fill-current" />
                   View Gallery
@@ -257,7 +257,7 @@ export function HeroSection() {
             transition={{ duration: 0.7 }}
             className="hidden lg:block relative h-75 lg:h-125 w-full lg:mt-0"
           >
-            <div className="absolute inset-0 bg-slate-900/50 rounded-4xl border border-white/10 backdrop-blur-sm overflow-hidden shadow-2xl">
+            <div className="absolute inset-0 bg-slate-900/50 rounded-4xl border border-white/10 overflow-hidden shadow-2xl">
               <Image
                 src={content.heroImage}
                 alt="Hero"
@@ -273,6 +273,25 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
+      {/* Scroll Down Indicator */}
+      <button
+        type="button"
+        aria-label="Scroll down"
+        onClick={() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" })}
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 text-white/70 hover:text-white transition-colors cursor-pointer"
+      >
+        <span className="text-[10px] uppercase tracking-widest font-medium">Scroll</span>
+        <svg
+          className="w-5 h-5 animate-bounce"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+          aria-hidden="true"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
     </section>
   )
 }

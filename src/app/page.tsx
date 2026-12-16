@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/home/hero-section"
 import { ScrollingBanner } from "@/components/home/scrolling-banner"
+import { AdmissionOfferPopup } from "@/components/home/admission-offer-popup"
 import { WhyChooseUs } from "@/components/home/why-choose-us"
 import { Testimonials } from "@/components/home/testimonials"
 import { CareSection } from "@/components/home/care-section"
@@ -10,6 +11,7 @@ export default function HomePage() {
     <>
       <ScrollingBanner />
       <HeroSection />
+      <AdmissionOfferPopup />
       <WhyChooseUs />
       <Testimonials />
       <CareSection />
