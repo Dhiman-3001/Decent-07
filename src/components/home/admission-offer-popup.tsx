@@ -90,7 +90,8 @@ export function AdmissionOfferPopup() {
                     src={src}
                     alt={`Decent Public School campus highlight ${idx + 1}`}
                     fill
-                    sizes="(max-width: 768px) 100vw, 450px"
+                    sizes="(max-width: 768px) 100vw, 600px"
+                    quality={100}
                     className="object-cover"
                     priority={idx === 0}
                   />
