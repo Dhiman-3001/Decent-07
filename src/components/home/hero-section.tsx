@@ -70,7 +70,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative min-h-dvh md:min-h-[98dvh] flex items-center justify-center pt-36 md:pt-28 pb-16 overflow-hidden">
+    <section className="relative min-h-dvh md:min-h-[98dvh] flex items-center justify-center pt-36 md:pt-32 pb-16 overflow-hidden">
       {/* Background Ambience */}
       <div className="absolute inset-0 bg-linear-to-br from-slate-900 via-slate-800 to-indigo-900" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(var(--primary)/0.05),transparent_60%)]" />
@@ -262,6 +262,7 @@ export function HeroSection() {
                 src={content.heroImage}
                 alt="Hero"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
                 priority
               />
