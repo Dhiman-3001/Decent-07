@@ -1,5 +1,85 @@
 [
     {
+        "id": "img-40",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428197/gallery_images/img-40_1797428195664.jpg",
+        "title": "School Gallery IMG-40",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:33:23.328Z"
+    },
+    {
+        "id": "img-35",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428199/gallery_images/img-35_1797428199105.jpg",
+        "title": "School Gallery IMG-35",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:31:49.265Z"
+    },
+    {
+        "id": "img-42",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428202/gallery_images/img-42_1797428200571.jpg",
+        "title": "School Gallery IMG-42",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:30:58.049Z"
+    },
+    {
+        "id": "img-39",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428203/gallery_images/img-39_1797428203339.jpg",
+        "title": "School Gallery IMG-39",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:10:55.508Z"
+    },
+    {
+        "id": "img-41",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428209/gallery_images/img-41_1797428204969.png",
+        "title": "School Gallery IMG-41",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:08:17.369Z"
+    },
+    {
+        "id": "img-38",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428210/gallery_images/img-38_1797428210945.jpg",
+        "title": "School Gallery IMG-38",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:01:42.676Z"
+    },
+    {
+        "id": "img-37",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428211/gallery_images/img-37_1797428211581.jpg",
+        "title": "School Gallery IMG-37",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:00:37.826Z"
+    },
+    {
+        "id": "img-36",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428213/gallery_images/img-36_1797428213045.jpg",
+        "title": "School Gallery IMG-36",
+        "category": "Images",
+        "createdAt": "2026-12-16T13:00:04.242Z"
+    },
+    {
+        "id": "img-34",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428214/gallery_images/img-34_1797428214307.jpg",
+        "title": "School Gallery IMG-34",
+        "category": "Images",
+        "createdAt": "2026-12-16T12:55:10.233Z"
+    },
+    {
+        "id": "img-33",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428215/gallery_images/img-33_1797428215518.jpg",
+        "title": "School Gallery IMG-33",
+        "category": "Images",
+        "createdAt": "2026-12-16T12:54:16.139Z"
+    },
+    {
         "id": "img-1797060418976",
         "type": "image",
         "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797060423/gallery_images/gallery_images_1797060416954.jpg",
@@ -145,13 +225,6 @@
         "type": "image",
         "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539608/img-32_pqghrl.jpg",
         "title": "Picnic to POBITORA Wildlife Sanctuary Session 2023-24",
-        "category": "Images"
-    },
-    {
-        "id": "img-33",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539610/img-33_kfn76w.jpg",
-        "title": "Farewell to Class Xth Students (Batch 2025-26)",
         "category": "Images"
     },
     {
