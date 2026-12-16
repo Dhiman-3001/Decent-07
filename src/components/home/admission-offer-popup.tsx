@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { Gift, CheckCircle2, ArrowRight, X, ChevronLeft, ChevronRight } from "lucide-react"
 import { useAcademicSession } from "@/components/providers/session-provider"
 
-const GALLERY_POOL = Array.from({ length: 33 }, (_, i) => `/gallery/images/img-${i + 1}.jpeg`)
+const GALLERY_POOL = Array.from({ length: 32 }, (_, i) => `/gallery/images/img-${i + 2}.jpeg`)
 
 export function AdmissionOfferPopup() {
   const { session } = useAcademicSession()
