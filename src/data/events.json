@@ -1,64 +1,230 @@
 [
     {
         "id": 1,
-        "title": "Science Exhibition 2025",
+        "title": "Annual Picnic (Jan, 2025)",
         "category": "Events",
-        "date": "October 20, 2025",
-        "time": "9:00 AM - 2:30 PM",
-        "location": "Main Exhibition Hall",
-        "description": "Our annual science exhibition showcased the innovative spirit of our students with over 50 creative projects and working models.",
-        "image": "/gallery/images/img-19.jpeg",
+        "date": "January 2025",
+        "time": "8:00 AM - 5:00 PM",
+        "location": "Chandubi",
+        "description": "Students and faculty members enjoyed a refreshing day of bonding, outdoor games, and nature exploration at our annual school picnic in Chandubi.",
+        "image": "/gallery/images/img-14.jpeg",
+        "images": [
+            {
+                "src": "/gallery/images/img-14.jpeg",
+                "caption": "Annual Picnic at Chandubi"
+            },
+            {
+                "src": "/gallery/images/img-11.jpeg",
+                "caption": "Group moments at Chandubi"
+            },
+            {
+                "src": "/gallery/images/img-28.jpeg",
+                "caption": "Outdoor fun and bonding"
+            },
+            {
+                "src": "/gallery/images/img-15.jpeg",
+                "caption": "Memorable picnic day"
+            },
+            {
+                "src": "/gallery/images/img-13.jpeg",
+                "caption": "Students enjoying the trip"
+            }
+        ],
         "featured": true
     },
     {
         "id": 2,
-        "title": "CBSE Class 10 Toppers",
-        "category": "Achievements",
-        "date": "Academic Year 2018-2025",
-        "description": "Celebrating the consistent academic excellence of our students who secured top positions in the CBSE Class 10 Board Examinations.",
-        "image": "/gallery/images/img-1.jpeg",
+        "title": "School Activities and Major Events",
+        "category": "Events",
+        "date": "Academic Year",
+        "time": "During School Hours",
+        "location": "In School",
+        "description": "Highlights of our vibrant school life including Independence Day celebrations, classroom moments with teachers, friendships, and regular yoga sessions.",
+        "image": "/gallery/images/img-31.jpeg",
+        "images": [
+            {
+                "src": "/gallery/images/img-31.jpeg",
+                "caption": "Independence day celebration"
+            },
+            {
+                "src": "/gallery/images/img-41.png",
+                "caption": "Group photo with class teacher"
+            },
+            {
+                "src": "/gallery/images/img-35.jpg",
+                "caption": "Group photo with class teacher"
+            },
+            {
+                "src": "/gallery/images/img-12.jpeg",
+                "caption": "Friends together"
+            },
+            {
+                "src": "/gallery/images/img-43.png",
+                "caption": "Regular Yoga classes"
+            }
+        ],
         "featured": true
     },
     {
         "id": 3,
-        "title": "Annual School Picnic",
+        "title": "School Science & Art Exhibition (Nov, Annually)",
         "category": "Events",
-        "date": "February 5, 2025",
-        "time": "8:00 AM - 5:00 PM",
-        "location": "Chandubi",
-        "description": "Students across classes 9th, 10th and all faculty members enjoyed a day of relaxation and bonding at our annual school picnic, creating lasting memories together.",
-        "image": "/gallery/images/img-11.jpeg",
-        "featured": false
+        "date": "November (Annually)",
+        "time": "9:00 AM - 2:30 PM",
+        "location": "Class-wise",
+        "description": "Our annual Science & Art Exhibition showcases the creativity, scientific curiosity, and artistic talent of students through working models and exhibits.",
+        "image": "/gallery/images/img-39.jpg",
+        "images": [
+            {
+                "src": "/gallery/images/img-39.jpg",
+                "caption": "Science & Art Exhibition"
+            },
+            {
+                "src": "/gallery/images/img-22.jpeg",
+                "caption": "Creative science models"
+            },
+            {
+                "src": "/gallery/images/img-23.jpeg",
+                "caption": "Art & craft displays"
+            },
+            {
+                "src": "/gallery/images/img-37.jpg",
+                "caption": "Innovative student projects"
+            },
+            {
+                "src": "/gallery/images/img-42.jpg",
+                "caption": "Class-wise exhibition showcase"
+            },
+            {
+                "src": "/gallery/images/img-36.jpg",
+                "caption": "Hands-on demonstrations"
+            },
+            {
+                "src": "/gallery/images/img-34.jpg",
+                "caption": "Young innovators at work"
+            },
+            {
+                "src": "/gallery/images/img-33.jpg",
+                "caption": "Exhibition highlights"
+            },
+            {
+                "src": "/gallery/images/img-25.jpeg",
+                "caption": "Detailed project presentations"
+            },
+            {
+                "src": "/gallery/images/img-24.jpeg",
+                "caption": "Artistic creations"
+            },
+            {
+                "src": "/gallery/images/img-21.jpeg",
+                "caption": "Exploring science together"
+            }
+        ],
+        "featured": true
     },
     {
         "id": 4,
-        "title": "Farewell Ceremony Batch 2024-25",
+        "title": "Annual Bihu Celebration",
         "category": "Events",
-        "date": "February 28, 2025",
-        "time": "11:00 AM",
-        "location": "School Classroom",
-        "description": "A heartfelt farewell was organized to wish the 2024-25 batch success and happiness in their future academic journeys.",
-        "image": "/gallery/images/img-8.jpeg",
+        "date": "Festive Season (Annually)",
+        "time": "10:00 AM - 1:30 PM",
+        "location": "School Assembly Hall",
+        "description": "Celebrating the vibrant cultural spirit of Assam with traditional Bihu dances, music, and festive unity across the DPS family.",
+        "image": "/gallery/images/img-26.jpeg",
+        "images": [
+            {
+                "src": "/gallery/images/img-26.jpeg",
+                "caption": "Annual Bihu Celebration"
+            },
+            {
+                "src": "/gallery/images/img-18.jpeg",
+                "caption": "Cultural Bihu performance"
+            }
+        ],
         "featured": false
     },
     {
         "id": 5,
-        "title": "Teacher's Day Celebration",
+        "title": "In-school Holi Celebration",
         "category": "Events",
-        "date": "September 5, 2025",
-        "time": "10:30 AM",
-        "location": "School Assembly Hall",
-        "description": "Students expressed their gratitude through cultural performances and tokens of appreciation for our dedicated teaching staff.",
-        "image": "/gallery/images/img-6.jpeg",
+        "date": "March (Annually)",
+        "time": "10:00 AM - 1:00 PM",
+        "location": "In School",
+        "description": "Students and teachers came together to celebrate the festival of colors with joy, warmth, and festive cheer on campus.",
+        "image": "/gallery/images/img-40.jpg",
+        "images": [
+            {
+                "src": "/gallery/images/img-40.jpg",
+                "caption": "In-school Holi celebration"
+            },
+            {
+                "src": "/gallery/images/img-27.jpeg",
+                "caption": "Festival of colors at school"
+            }
+        ],
         "featured": false
     },
     {
         "id": 6,
-        "title": "Cultural Celebration: Bihu",
+        "title": "Annual Teacher's Day",
         "category": "Events",
-        "date": "Festive Season 2025",
-        "description": "Encapsulating the vibrant spirit of Assam with Bihu dances celebrated in unity by the DPS family.",
-        "image": "/gallery/images/img-18.jpeg",
+        "date": "September 5 (Annually)",
+        "time": "10:30 AM - 1:30 PM",
+        "location": "School Assembly Hall",
+        "description": "Students expressed their heartfelt gratitude through cultural performances and tokens of appreciation for our dedicated teaching staff.",
+        "image": "/gallery/images/img-6.jpeg",
+        "images": [
+            {
+                "src": "/gallery/images/img-6.jpeg",
+                "caption": "Annual Teacher's Day celebration"
+            },
+            {
+                "src": "/gallery/images/img-7.jpeg",
+                "caption": "Honoring our teachers"
+            },
+            {
+                "src": "/gallery/images/img-38.jpg",
+                "caption": "Teacher's Day memories"
+            }
+        ],
+        "featured": false
+    },
+    {
+        "id": 7,
+        "title": "Farewell Batch (2024-25)",
+        "category": "Events",
+        "date": "February 2025",
+        "time": "11:00 AM - 2:00 PM",
+        "location": "School Classroom",
+        "description": "A heartfelt farewell organized to wish the 2024-25 graduating batch success and happiness in their future academic journeys.",
+        "image": "/gallery/images/img-33.jpeg",
+        "images": [
+            {
+                "src": "/gallery/images/img-33.jpeg",
+                "caption": "Farewell Batch (2024-25)"
+            }
+        ],
+        "featured": false
+    },
+    {
+        "id": 8,
+        "title": "Farewell Batch (2023-24)",
+        "category": "Events",
+        "date": "February 2024",
+        "time": "11:00 AM - 2:00 PM",
+        "location": "School Classroom",
+        "description": "Fondly remembering the 2023-24 batch as they stepped forward into new horizons with cherished school memories.",
+        "image": "/gallery/images/img-10.jpeg",
+        "images": [
+            {
+                "src": "/gallery/images/img-10.jpeg",
+                "caption": "Farewell Batch (2023-24)"
+            },
+            {
+                "src": "/gallery/images/img-8.jpeg",
+                "caption": "Farewell memories with batch 2023-24"
+            }
+        ],
         "featured": false
     }
 ]

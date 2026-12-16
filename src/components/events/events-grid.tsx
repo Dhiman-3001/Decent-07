@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Calendar, Clock, MapPin, ArrowRight, ChevronDown, Loader2, Plus, Edit2, Trash2 } from "lucide-react"
+import { Calendar, Clock, MapPin, ChevronDown, ChevronLeft, ChevronRight, X, Loader2, Plus, Edit2, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -20,6 +20,11 @@ const categoryColors = {
   Announcements: "bg-amber-100 text-amber-800 border border-amber-200",
 }
 
+type EventImage = {
+  src: string
+  caption?: string
+}
+
 type EventItem = {
   id: string | number
   title: string
@@ -29,6 +34,7 @@ type EventItem = {
   location?: string
   description: string
   image: string
+  images?: EventImage[]
   featured?: boolean
 }
 
@@ -43,10 +49,42 @@ const emptyForm = {
   featured: false,
 }
 
+function EventCardImage({ event }: { event: EventItem }) {
+  const images = event.images && event.images.length > 0 ? event.images : [{ src: event.image, caption: event.title }]
+  const [idx, setIdx] = useState(0)
+
+  useEffect(() => {
+    if (images.length <= 1) return
+    const delay = images.length <= 3 ? 7000 : 4000
+    const timer = setInterval(() => {
+      setIdx((prev) => (prev + 1) % images.length)
+    }, delay)
+    return () => clearInterval(timer)
+  }, [images.length])
+
+  const current = images[idx] || images[0]
+
+  return (
+    <div className="pt-3 px-3 shrink-0">
+      <div className="aspect-[4/3] w-full relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+        <NextImage
+          src={current.src}
+          alt={current.caption || event.title}
+          fill
+          loading="lazy"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover"
+          style={{ objectPosition: "center 25%" }}
+        />
+      </div>
+    </div>
+  )
+}
+
 export function EventsGrid() {
   const { isAdmin } = useAdminStatus()
-  const [activeCategory, setActiveCategory] = useState("All")
-  const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null)
+  const [currentSlide, setCurrentSlide] = useState(0)
   const [events, setEvents] = useState<EventItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
@@ -153,26 +191,38 @@ export function EventsGrid() {
     }
   }
 
-  const filteredEvents = useMemo(() => {
-    return activeCategory === "All"
-      ? events
-      : events.filter(event => event.category === activeCategory)
-  }, [events, activeCategory])
-
   const displayedEvents = useMemo(() => {
-    return filteredEvents.slice(0, displayCount)
-  }, [filteredEvents, displayCount])
+    return events.slice(0, displayCount)
+  }, [events, displayCount])
 
-  const hasMoreEvents = displayCount < filteredEvents.length
-  const remainingCount = filteredEvents.length - displayCount
+  const hasMoreEvents = displayCount < events.length
+  const remainingCount = events.length - displayCount
 
   const handleLoadMore = () => {
-    setDisplayCount(prev => Math.min(prev + ITEMS_PER_PAGE, filteredEvents.length))
+    setDisplayCount(prev => Math.min(prev + ITEMS_PER_PAGE, events.length))
+  }
+
+  const openEventModal = (event: EventItem) => {
+    setSelectedEvent(event)
+    setCurrentSlide(0)
   }
 
   useEffect(() => {
-    setDisplayCount(ITEMS_PER_PAGE)
-  }, [activeCategory])
+    if (!selectedEvent) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedEvent(null)
+      } else if (e.key === "ArrowRight") {
+        const imgs = selectedEvent.images && selectedEvent.images.length > 0 ? selectedEvent.images : [{ src: selectedEvent.image }]
+        if (imgs.length > 1) setCurrentSlide((prev) => (prev + 1) % imgs.length)
+      } else if (e.key === "ArrowLeft") {
+        const imgs = selectedEvent.images && selectedEvent.images.length > 0 ? selectedEvent.images : [{ src: selectedEvent.image }]
+        if (imgs.length > 1) setCurrentSlide((prev) => (prev - 1 + imgs.length) % imgs.length)
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [selectedEvent])
 
   if (isLoading) {
     return <div className="py-24 flex justify-center"><Loader2 className="animate-spin text-muted-foreground" /></div>
@@ -182,142 +232,90 @@ export function EventsGrid() {
     <section className="py-24 bg-background text-foreground">
       <div className="container mx-auto px-4 lg:px-8">
 
-        {/* Controls: centered category tabs, Add Event on the rightmost */}
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 mb-12">
-          <div className="hidden md:block" aria-hidden="true" />
-          <div className="flex flex-wrap justify-center gap-2 md:justify-self-center">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${activeCategory === category
-                  ? "bg-blue-600 text-white shadow-md"
-                  : "bg-white text-slate-800 border border-slate-200 hover:bg-slate-100 shadow-sm"
-                  }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {isAdmin && (
+        {/* Admin Add Event control */}
+        {isAdmin && (
+          <div className="flex justify-end mb-8">
             <Button
               onClick={openAddModal}
               disabled={events.length >= MAX_EVENTS}
               title={events.length >= MAX_EVENTS ? `Maximum limit of ${MAX_EVENTS} events reached. Delete an event first.` : "Add Event"}
-              className="rounded-full gap-2 cursor-pointer justify-self-center md:justify-self-end disabled:opacity-50"
+              className="rounded-full gap-2 cursor-pointer disabled:opacity-50"
             >
               <Plus className="w-4 h-4" />
               Add Event ({events.length}/{MAX_EVENTS})
             </Button>
-          )}
-        </div>
-
-        {/* Items count info */}
-        <div className="text-center text-sm text-muted-foreground mb-6">
-          Showing {displayedEvents.length} of {filteredEvents.length} events
-        </div>
+          </div>
+        )}
 
         {/* Events Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {displayedEvents.map((event, index) => (
-              <motion.article
-                key={event.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.5) }}
-                className={`relative bg-card text-card-foreground rounded-2xl overflow-hidden shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 border border-border ${event.featured ? "md:col-span-2 lg:col-span-1" : ""
-                  }`}
-              >
-                {isAdmin && (
-                  <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => openEditModal(event)}
-                      aria-label={`Edit ${event.title}`}
-                      className="p-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-md cursor-pointer"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteEvent(event)}
-                      aria-label={`Delete ${event.title}`}
-                      className="p-2 rounded-lg bg-red-600 hover:bg-red-700 text-white shadow-md cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                )}
-
-                {/* Event Image */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {displayedEvents.map((event, index) => (
+            <motion.article
+              key={event.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.5) }}
+              onClick={() => openEventModal(event)}
+              className="group relative flex flex-col h-full bg-card text-card-foreground rounded-2xl overflow-hidden shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 border border-border cursor-pointer"
+            >
+              {isAdmin && (
                 <div
-                  className="aspect-[4/3] relative overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-zoom-in"
-                  onClick={() => setSelectedImage(event.image)}
+                  className="absolute top-3 left-3 z-20 flex items-center gap-1.5"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <NextImage
-                    src={event.image}
-                    alt={event.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    style={{ objectPosition: "center 25%" }}
-                  />
-                  {event.featured && (
-                    <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-primary/90 text-primary-foreground text-xs font-bold shadow-md">
-                      Featured
+                  <button
+                    type="button"
+                    onClick={() => openEditModal(event)}
+                    aria-label={`Edit ${event.title}`}
+                    className="p-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-md cursor-pointer"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteEvent(event)}
+                    aria-label={`Delete ${event.title}`}
+                    className="p-2 rounded-lg bg-red-600 hover:bg-red-700 text-white shadow-md cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+
+              {/* Event Image with top, left, and right padding + lightweight auto-rotation */}
+              <EventCardImage event={event} />
+
+              <div className="p-6 flex flex-col flex-1">
+                <h3 className="font-serif text-xl font-semibold text-foreground mb-3 line-clamp-2">
+                  {event.title}
+                </h3>
+
+                <p className="text-sm text-muted-foreground mb-4 line-clamp-3 flex-1">
+                  {event.description}
+                </p>
+
+                <div className="space-y-2 text-sm text-muted-foreground pt-2 border-t border-border/50">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 shrink-0 text-primary" />
+                    <span>{event.date}</span>
+                  </div>
+                  {event.time && (
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-4 h-4 shrink-0 text-primary" />
+                      <span>{event.time}</span>
+                    </div>
+                  )}
+                  {event.location && (
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4 shrink-0 text-primary" />
+                      <span>{event.location}</span>
                     </div>
                   )}
                 </div>
-
-                <div className="p-6">
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 ${categoryColors[event.category as keyof typeof categoryColors] || categoryColors.Events}`}>
-                    {event.category}
-                  </span>
-
-                  <h3 className="font-serif text-xl font-semibold text-foreground mb-3 line-clamp-2">
-                    {event.title}
-                  </h3>
-
-                  <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
-                    {event.description}
-                  </p>
-
-                  <div className="space-y-2 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4" />
-                      <span>{event.date}</span>
-                    </div>
-                    {event.time && (
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4" />
-                        <span>{event.time}</span>
-                      </div>
-                    )}
-                    {event.location && (
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4" />
-                        <span>{event.location}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <Button variant="ghost" className="mt-4 p-0 h-auto text-primary hover:text-primary/80">
-                    Read More <ArrowRight className="w-4 h-4 ml-1" />
-                  </Button>
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+              </div>
+            </motion.article>
+          ))}
+        </div>
 
         {/* Load More Button */}
         {hasMoreEvents && (
@@ -449,40 +447,124 @@ export function EventsGrid() {
           </DialogContent>
         </Dialog>
 
-        {/* Image Modal */}
+        {/* Event Detail Popup Modal (matches Admission Offer Popup style) */}
         <AnimatePresence>
-          {selectedImage && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedImage(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-            >
+          {selectedEvent && (() => {
+            const eventImages: EventImage[] =
+              selectedEvent.images && selectedEvent.images.length > 0
+                ? selectedEvent.images
+                : [{ src: selectedEvent.image, caption: selectedEvent.title }]
+            const activeSlide = eventImages[currentSlide] || eventImages[0]
+
+            return (
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                className="relative max-w-4xl max-h-[90vh] w-full rounded-2xl overflow-hidden bg-white"
-                onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="event-modal-heading"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                onClick={() => setSelectedEvent(null)}
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
               >
-                <div className="relative w-full h-[85vh]">
-                  <NextImage
-                    src={selectedImage}
-                    alt="Event Full View"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <button
-                  onClick={() => setSelectedImage(null)}
-                  className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors"
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-[92vw] max-w-6xl rounded-3xl overflow-hidden bg-card text-card-foreground shadow-2xl border border-border grid grid-cols-1 md:grid-cols-[1.5fr_1fr]"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-                </button>
+                  {/* Close button */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEvent(null)}
+                    aria-label="Close event details"
+                    className="absolute top-3 right-3 z-30 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+
+                  {/* Left: Larger fixed-size Image Carousel showing full image with caption */}
+                  <div className="relative w-full h-[340px] md:h-[75vh] md:max-h-[640px] bg-slate-950 flex items-center justify-center overflow-hidden">
+                    <NextImage
+                      key={activeSlide.src}
+                      src={activeSlide.src}
+                      alt={activeSlide.caption || selectedEvent.title}
+                      fill
+                      sizes="(max-width: 768px) 92vw, 55vw"
+                      className="object-contain"
+                    />
+
+                    {/* Caption */}
+                    {activeSlide.caption && (
+                      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pt-8 pb-3 text-white">
+                        <p className="text-sm font-medium text-center">{activeSlide.caption}</p>
+                      </div>
+                    )}
+
+                    {/* Carousel Controls */}
+                    {eventImages.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setCurrentSlide((prev) => (prev - 1 + eventImages.length) % eventImages.length)}
+                          aria-label="Previous image"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/50 hover:bg-black/75 text-white transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="w-5 h-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCurrentSlide((prev) => (prev + 1) % eventImages.length)}
+                          aria-label="Next image"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/50 hover:bg-black/75 text-white transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="w-5 h-5" />
+                        </button>
+                        <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-black/55 text-white text-xs font-medium">
+                          {currentSlide + 1} / {eventImages.length}
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Right: Event Details (updates caption per image) */}
+                  <div className="p-6 md:p-8 flex flex-col justify-between bg-card">
+                    <div>
+                      <h2 id="event-modal-heading" className="font-serif text-2xl font-bold text-foreground mb-3 pr-8">
+                        {selectedEvent.title}
+                      </h2>
+                      {activeSlide.caption && (
+                        <p className="text-sm font-medium text-primary mb-4">
+                          {activeSlide.caption}
+                        </p>
+                      )}
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                        {selectedEvent.description}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3 text-sm text-muted-foreground pt-4 border-t border-border">
+                      <div className="flex items-center gap-2.5">
+                        <Calendar className="w-4 h-4 shrink-0 text-primary" />
+                        <span>{selectedEvent.date}</span>
+                      </div>
+                      {selectedEvent.time && (
+                        <div className="flex items-center gap-2.5">
+                          <Clock className="w-4 h-4 shrink-0 text-primary" />
+                          <span>{selectedEvent.time}</span>
+                        </div>
+                      )}
+                      {selectedEvent.location && (
+                        <div className="flex items-center gap-2.5">
+                          <MapPin className="w-4 h-4 shrink-0 text-primary" />
+                          <span>{selectedEvent.location}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </motion.div>
-            </motion.div>
-          )}
+            )
+          })()}
         </AnimatePresence>
       </div>
     </section>
