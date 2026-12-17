@@ -1,14 +1,9 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { motion } from "framer-motion"
-import { MapPin, Phone, Mail, Clock, Pencil } from "lucide-react"
+import { MapPin, Phone, Mail, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { useAdminStatus } from "@/components/admin/inline-edit"
 
 interface ContactInfoData {
   address: string[]
@@ -26,57 +21,8 @@ const defaultContact: ContactInfoData = {
   whatsapp: "916002717101",
 }
 
-type EditField = "address" | "phone" | "email" | "hours" | null
-
 export function ContactInfo() {
-  const { isAdmin } = useAdminStatus()
-  const [contact, setContact] = useState<ContactInfoData>(defaultContact)
-  const [editingField, setEditingField] = useState<EditField>(null)
-  const [draftValue, setDraftValue] = useState("")
-  const [isSaving, setIsSaving] = useState(false)
-
-  useEffect(() => {
-    fetch('/api/admin/content?section=contact&subsection=info', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data) setContact({ ...defaultContact, ...data })
-      })
-      .catch((error) => console.error("Failed to load contact:", error))
-  }, [])
-
-  const openEditor = (field: Exclude<EditField, null>) => {
-    setEditingField(field)
-    setDraftValue(field === "email" ? contact.email : contact[field].join('\n'))
-  }
-
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!editingField) return
-
-    setIsSaving(true)
-    const nextValue =
-      editingField === "email"
-        ? draftValue.trim()
-        : draftValue.split('\n').map((s) => s.trim()).filter(Boolean)
-
-    const newContact = { ...contact, [editingField]: nextValue }
-    setContact(newContact)
-
-    try {
-      await fetch('/api/admin/content', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          section: 'contact',
-          subsection: 'info',
-          data: newContact,
-        }),
-      })
-      setEditingField(null)
-    } finally {
-      setIsSaving(false)
-    }
-  }
+  const contact = defaultContact
 
   const contactDetails = [
     {
@@ -134,17 +80,6 @@ export function ContactInfo() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
               className="relative group bg-white hover:bg-slate-50/80 transition-colors duration-300 rounded-2xl p-6 shadow-md shadow-slate-200/70 text-center border border-slate-300 hover:border-blue-400 cursor-pointer"
             >
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => openEditor(item.field)}
-                  aria-label={`Edit ${item.title}`}
-                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-3 right-3 p-2 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all cursor-pointer"
-                >
-                  <Pencil className="w-4 h-4" />
-                </button>
-              )}
-
               <div className={`w-14 h-14 mx-auto rounded-xl flex items-center justify-center mb-4 border ${item.bgClass} ${item.borderClass}`}>
                 <item.icon className={`w-7 h-7 ${item.textClass}`} />
               </div>
@@ -172,50 +107,6 @@ export function ContactInfo() {
         </div>
       </div>
 
-      {/* Centered Edit Modal */}
-      <Dialog open={editingField !== null} onOpenChange={(open) => !open && setEditingField(null)}>
-        <DialogContent className="sm:max-w-md bg-white text-slate-900 border-slate-200 rounded-2xl p-6 shadow-2xl">
-          <DialogHeader className="border-b border-slate-100 pb-3">
-            <DialogTitle className="font-sans text-lg font-bold text-slate-900">
-              Edit {contactDetails.find((c) => c.field === editingField)?.title}
-            </DialogTitle>
-          </DialogHeader>
-          <form onSubmit={handleSave} className="space-y-4 pt-2">
-            <div className="space-y-2">
-              <Label htmlFor="contact-edit-input" className="text-sm font-medium text-slate-700">
-                {editingField === "email" ? "Email Address" : "Entries (one per line)"}
-              </Label>
-              {editingField === "email" ? (
-                <Input
-                  id="contact-edit-input"
-                  type="email"
-                  value={draftValue}
-                  onChange={(e) => setDraftValue(e.target.value)}
-                  className="bg-slate-50 border-slate-200 text-slate-900"
-                  required
-                />
-              ) : (
-                <Textarea
-                  id="contact-edit-input"
-                  value={draftValue}
-                  onChange={(e) => setDraftValue(e.target.value)}
-                  rows={4}
-                  className="resize-none bg-slate-50 border-slate-200 text-slate-900"
-                  required
-                />
-              )}
-            </div>
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
-              <Button type="button" variant="outline" onClick={() => setEditingField(null)} className="cursor-pointer">
-                Cancel
-              </Button>
-              <Button type="submit" disabled={isSaving} className="cursor-pointer">
-                {isSaving ? "Saving..." : "Save Changes"}
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
     </section>
   )
 }

@@ -1,10 +1,9 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { motion } from "framer-motion"
-import { CheckCircle, FileCheck, Edit2 } from "lucide-react"
+import { CheckCircle, FileCheck } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
-import { useAdminStatus, EditableText } from "@/components/admin/inline-edit"
 
 interface EligibilityItem {
   class: string
@@ -40,41 +39,10 @@ const defaultData: EligibilityData = {
 }
 
 export function EligibilityDocs() {
-  const { isAdmin } = useAdminStatus()
-  const [data, setData] = useState<EligibilityData>(defaultData)
-
-  useEffect(() => {
-    fetch('/api/admin/content?section=admissions&subsection=eligibility', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((loaded) => {
-        if (loaded?.eligibility && loaded?.documents) {
-          setData(loaded)
-        }
-      })
-      .catch(() => {})
-  }, [])
-
-  const saveData = async (next: EligibilityData) => {
-    setData(next)
-    await fetch('/api/admin/content', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        section: 'admissions',
-        subsection: 'eligibility',
-        data: next,
-      }),
-    })
-  }
+  const [data] = useState<EligibilityData>(defaultData)
 
   return (
     <section className="py-24 bg-linear-to-b from-white via-blue-50 to-white relative">
-      {isAdmin && (
-        <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-600 text-white text-xs font-medium shadow">
-          <Edit2 className="w-3 h-3" />
-          Editing Eligibility &amp; Documents
-        </div>
-      )}
 
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeader
@@ -100,52 +68,17 @@ export function EligibilityDocs() {
               </h3>
             </div>
 
-            {isAdmin ? (
-              <EditableText
-                value={data.eligibility.map((e) => `${e.class}: ${e.age}`).join('\n')}
-                onSave={(v) => {
-                  const parsed = v
-                    .split('\n')
-                    .map((line) => line.trim())
-                    .filter(Boolean)
-                    .map((line) => {
-                      const [cls, ...rest] = line.split(':')
-                      return {
-                        class: cls?.trim() || '',
-                        age: rest.join(':').trim(),
-                      }
-                    })
-                    .filter((item) => item.class)
-                  return saveData({ ...data, eligibility: parsed })
-                }}
-                multiline
-                inputClassName="text-sm"
-              >
-                <div className="space-y-4">
-                  {data.eligibility.map((item) => (
-                    <div
-                      key={item.class}
-                      className="flex justify-between items-center py-3 border-b border-slate-100 last:border-0"
-                    >
-                      <span className="font-medium text-slate-900">{item.class}</span>
-                      <span className="text-sm text-slate-600 text-right pl-4">{item.age}</span>
-                    </div>
-                  ))}
+            <div className="space-y-4">
+              {data.eligibility.map((item) => (
+                <div
+                  key={item.class}
+                  className="flex justify-between items-center py-3 border-b border-slate-100 last:border-0"
+                >
+                  <span className="font-medium text-slate-900">{item.class}</span>
+                  <span className="text-sm text-slate-600 text-right pl-4">{item.age}</span>
                 </div>
-              </EditableText>
-            ) : (
-              <div className="space-y-4">
-                {data.eligibility.map((item) => (
-                  <div
-                    key={item.class}
-                    className="flex justify-between items-center py-3 border-b border-slate-100 last:border-0"
-                  >
-                    <span className="font-medium text-slate-900">{item.class}</span>
-                    <span className="text-sm text-slate-600 text-right pl-4">{item.age}</span>
-                  </div>
-                ))}
-              </div>
-            )}
+              ))}
+            </div>
           </motion.div>
 
           {/* Documents */}
@@ -164,40 +97,14 @@ export function EligibilityDocs() {
               </h3>
             </div>
 
-            {isAdmin ? (
-              <EditableText
-                value={data.documents.join('\n')}
-                onSave={(v) =>
-                  saveData({
-                    ...data,
-                    documents: v
-                      .split('\n')
-                      .map((l) => l.trim())
-                      .filter(Boolean),
-                  })
-                }
-                multiline
-                inputClassName="text-sm"
-              >
-                <ul className="space-y-4">
-                  {data.documents.map((doc) => (
-                    <li key={doc} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                      <span className="text-slate-700">{doc}</span>
-                    </li>
-                  ))}
-                </ul>
-              </EditableText>
-            ) : (
-              <ul className="space-y-4">
-                {data.documents.map((doc) => (
-                  <li key={doc} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                    <span className="text-slate-700">{doc}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul className="space-y-4">
+              {data.documents.map((doc) => (
+                <li key={doc} className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
+                  <span className="text-slate-700">{doc}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       </div>

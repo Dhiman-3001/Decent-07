@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { useAdminStatus } from "@/components/admin/inline-edit"
 import NextImage from "next/image"
 
 const MAX_EVENTS = 20
@@ -82,7 +81,6 @@ function EventCardImage({ event }: { event: EventItem }) {
 }
 
 export function EventsGrid() {
-  const { isAdmin } = useAdminStatus()
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [events, setEvents] = useState<EventItem[]>([])
@@ -232,21 +230,6 @@ export function EventsGrid() {
     <section className="py-24 bg-background text-foreground">
       <div className="container mx-auto px-4 lg:px-8">
 
-        {/* Admin Add Event control */}
-        {isAdmin && (
-          <div className="flex justify-end mb-8">
-            <Button
-              onClick={openAddModal}
-              disabled={events.length >= MAX_EVENTS}
-              title={events.length >= MAX_EVENTS ? `Maximum limit of ${MAX_EVENTS} events reached. Delete an event first.` : "Add Event"}
-              className="rounded-full gap-2 cursor-pointer disabled:opacity-50"
-            >
-              <Plus className="w-4 h-4" />
-              Add Event ({events.length}/{MAX_EVENTS})
-            </Button>
-          </div>
-        )}
-
         {/* Events Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {displayedEvents.map((event, index) => (
@@ -258,30 +241,6 @@ export function EventsGrid() {
               onClick={() => openEventModal(event)}
               className="group relative flex flex-col h-full bg-card text-card-foreground rounded-2xl overflow-hidden shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 border border-border cursor-pointer"
             >
-              {isAdmin && (
-                <div
-                  className="absolute top-3 left-3 z-20 flex items-center gap-1.5"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    type="button"
-                    onClick={() => openEditModal(event)}
-                    aria-label={`Edit ${event.title}`}
-                    className="p-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-md cursor-pointer"
-                  >
-                    <Edit2 className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteEvent(event)}
-                    aria-label={`Delete ${event.title}`}
-                    className="p-2 rounded-lg bg-red-600 hover:bg-red-700 text-white shadow-md cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-
               {/* Event Image with top, left, and right padding + lightweight auto-rotation */}
               <EventCardImage event={event} />
 

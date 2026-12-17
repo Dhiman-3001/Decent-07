@@ -33,17 +33,22 @@ export function AdmissionOffer() {
                 <strong className="text-slate-900">Class Nursery to Class IX (9th)</strong>.
                 For all newcomers taking admission in{" "}
                 <strong className="text-slate-900">Class Nursery to Class VIII (8th)</strong>{" "}
-                for the {session.sessionLabel} session, paying the admission fee unlocks:
+                for the {session.sessionLabel} session,{" "}
+                <strong className="text-slate-900">paying admission fee includes:</strong>
               </p>
 
-              <ul className="grid sm:grid-cols-2 gap-2.5 pt-1 text-sm md:text-base text-slate-800">
+              <ul className="grid sm:grid-cols-3 gap-2.5 pt-1 text-sm md:text-base text-slate-800">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span><strong>No April Month Fee</strong> to be paid later</span>
+                  <span><strong>April Month&apos;s Fee</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span><strong>Free Books, Copies &amp; Stationeries</strong> included</span>
+                  <span><strong>Free Books</strong></span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span><strong>Free Copies and Other Stationeries</strong></span>
                 </li>
               </ul>
 

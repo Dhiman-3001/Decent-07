@@ -7,8 +7,6 @@ import { Image as ImageIcon, Video, X, Maximize2, Play, ChevronDown, ExternalLin
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { useAdminStatus } from "@/components/admin/inline-edit"
-import { AdminGalleryGrid } from "@/components/admin/admin-gallery-grid"
 import galleryData from "@/data/gallery.json"
 
 const categories = ["Images", "Videos"]
@@ -38,7 +36,6 @@ export function GalleryGrid() {
     const router = useRouter()
     const pathname = usePathname()
     const searchParams = useSearchParams()
-    const { isAdmin, credentials } = useAdminStatus()
 
     const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "Images")
     const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null)
@@ -170,10 +167,6 @@ export function GalleryGrid() {
         setShowingMore(false)
         window.scrollTo({ top: 0, behavior: 'smooth' })
         router.replace(`${pathname}?category=${activeCategory}&page=${page}`, { scroll: false })
-    }
-
-    if (isAdmin) {
-        return <AdminGalleryGrid credentials={credentials} />
     }
 
     if (isLoading) {

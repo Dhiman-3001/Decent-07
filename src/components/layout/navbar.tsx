@@ -27,49 +27,19 @@ export function Navbar() {
   const pathname = usePathname()
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
-  const [isAdmin, setIsAdmin] = useState(false)
-  const router = useRouter()
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
     const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", handleScroll)
-
-    // Check admin status
-    const checkAuth = () => {
-      fetch('/api/auth/me', { cache: 'no-store' })
-        .then(res => res.json())
-        .then(data => setIsAdmin(data.isAdmin))
-        .catch(err => console.error("Auth check failed", err))
-    }
-
-    checkAuth()
-
-    const handleAuthChange = () => checkAuth()
-    window.addEventListener('auth-change', handleAuthChange)
+    window.addEventListener("scroll", handleScroll, { passive: true })
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
-      window.removeEventListener('auth-change', handleAuthChange)
     }
   }, [])
 
-  const handleSignOut = async () => {
-    try {
-      await fetch('/api/auth/logout', { method: 'POST' })
-      setIsAdmin(false)
-      window.dispatchEvent(new Event('auth-change'))
-      router.push('/')
-      router.refresh()
-    } catch (error) {
-      console.error("Logout failed", error)
-    }
-  }
-
-  // Show all navigation links for both admin and regular users
   const displayedLinks = navLinks
-  const isAdminSubpage = isAdmin && pathname !== "/admin"
 
   return (
     <motion.header
@@ -98,13 +68,12 @@ export function Navbar() {
         >
           {/* Logo */}
           <Link
-            href={isAdmin ? "/admin" : "/"}
+            href="/"
             className="flex items-center gap-3 group relative z-50"
             onClick={(e) => e.stopPropagation()}
-            title={isAdmin ? "Go to Admin Dashboard (Session & Content Control)" : "Go to Home"}
+            title="Go to Home"
           >
-            {!(isAdmin && pathname === "/admin") && (
-              <div className="relative">
+            <div className="relative">
                 <Image
                   src={dpsLogo}
                   alt="Decent Public School Logo"
@@ -114,57 +83,34 @@ export function Navbar() {
                   priority
                 />
               </div>
-            )}
             <div className="hidden sm:block leading-tight">
-              {isAdminSubpage ? (
-                <span className={cn(
-                  "font-serif text-lg font-bold tracking-wide transition-colors duration-300 whitespace-nowrap",
-                  (scrolled || isOpen) ? "text-foreground" : "text-white"
-                )}>
-                  Admin Panel
-                </span>
-              ) : (
-                <>
-                  <h1 className="font-serif text-lg font-bold transition-colors duration-300 text-amber-500">
-                    Decent Public School
-                  </h1>
-                  <p className={cn(
-                    "text-[10px] uppercase tracking-wider font-medium transition-colors duration-300",
-                    (scrolled || isOpen)
-                      ? "text-muted-foreground"
-                      : "text-white/70"
-                  )}>
-                    Based on CBSE Board Pattern
-                  </p>
-                </>
-              )}
+              <h1 className="font-serif text-lg font-bold transition-colors duration-300 text-amber-500">
+                Decent Public School
+              </h1>
+              <p className={cn(
+                "text-[10px] uppercase tracking-wider font-medium transition-colors duration-300",
+                (scrolled || isOpen)
+                  ? "text-muted-foreground"
+                  : "text-white/70"
+              )}>
+                Based on CBSE Board Pattern
+              </p>
             </div>
           </Link>
 
           {/* Mobile Center Title */}
           <div className="absolute left-1/2 -translate-x-1/2 sm:hidden text-center z-40 w-fit pointer-events-auto">
             <Link
-              href={isAdmin ? "/admin" : "/"}
+              href="/"
               onClick={(e) => e.stopPropagation()}
               className="flex flex-col items-center"
             >
-              {isAdminSubpage ? (
-                <span className={cn(
-                  "font-serif text-lg font-bold tracking-wide transition-colors duration-300 whitespace-nowrap",
-                  (scrolled || isOpen) ? "text-foreground" : "text-white"
-                )}>
-                  Admin Panel
-                </span>
-              ) : (
-                <>
-                  <h1 className="font-serif text-xl font-bold transition-colors duration-300 whitespace-nowrap text-amber-500">
-                    Decent Public School
-                  </h1>
-                  <p className="text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300 whitespace-nowrap text-red-500">
-                    Based on CBSE Board Pattern
-                  </p>
-                </>
-              )}
+              <h1 className="font-serif text-xl font-bold transition-colors duration-300 whitespace-nowrap text-amber-500">
+                Decent Public School
+              </h1>
+              <p className="text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300 whitespace-nowrap text-red-500">
+                Based on CBSE Board Pattern
+              </p>
             </Link>
           </div>
 
@@ -202,29 +148,15 @@ export function Navbar() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
-            {isAdmin ? (
-              <Button
-                variant="destructive"
-                size="sm"
-                className="hidden sm:block ml-2 rounded-full px-6 cursor-pointer"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  handleSignOut()
-                }}
-              >
-                Sign Out
+            <Link
+              href="/admissions"
+              className="hidden sm:block ml-2"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Button variant="gradient" size="sm" className="rounded-full px-6 shadow-primary/25 cursor-pointer">
+                Enquire Now
               </Button>
-            ) : (
-              <Link
-                href="/admissions"
-                className="hidden sm:block ml-2"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Button variant="gradient" size="sm" className="rounded-full px-6 shadow-primary/25 cursor-pointer">
-                  Enquire Now
-                </Button>
-              </Link>
-            )}
+            </Link>
 
             {/* Mobile Menu Button */}
             <Button
@@ -266,27 +198,14 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="pt-2 px-2">
-                {isAdmin ? (
-                  <Button
-                    variant="destructive"
-                    className="w-full rounded-xl cursor-pointer"
-                    onClick={() => {
-                      setIsOpen(false)
-                      handleSignOut()
-                    }}
-                  >
-                    Sign Out
+                <Link
+                  href="/admissions"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <Button variant="gradient" className="w-full rounded-xl cursor-pointer">
+                    Enquire Now
                   </Button>
-                ) : (
-                  <Link
-                    href="/admissions"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <Button variant="gradient" className="w-full rounded-xl cursor-pointer">
-                      Enquire Now
-                    </Button>
-                  </Link>
-                )}
+                </Link>
               </div>
             </div>
           </div>

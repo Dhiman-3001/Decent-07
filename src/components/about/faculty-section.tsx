@@ -4,9 +4,7 @@ import { useState, useEffect, useCallback } from "react"
 import { motion, Variants, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { SectionHeader } from "@/components/shared/section-header"
-import { useAdminStatus } from "@/components/admin/inline-edit"
-import { Edit2, Loader2, Trash2, Plus, AlertTriangle } from "lucide-react"
-import { FacultyModal } from "@/components/admin/faculty-modal"
+import { Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface FacultyMember {
@@ -34,7 +32,6 @@ const itemVariants: Variants = {
 }
 
 export function FacultySection() {
-    const { isAdmin, credentials } = useAdminStatus()
     const [faculty, setFaculty] = useState<FacultyMember[]>([])
     const [isLoading, setIsLoading] = useState(true)
 
@@ -70,9 +67,6 @@ export function FacultySection() {
         try {
             const headers: Record<string, string> = {
                 'Content-Type': 'application/json',
-            }
-            if (credentials) {
-                headers['Authorization'] = `Basic ${credentials}`
             }
 
             const response = await fetch('/api/faculty/delete', {
@@ -149,20 +143,6 @@ export function FacultySection() {
                         title="Meet Our Dedicated Educators"
                         description="The passionate mentors who inspire excellence and nurture the growth of every student at Decent Public School."
                     />
-
-                    {/* Admin Add Button */}
-                    {isAdmin && (
-                        <Button
-                            onClick={() => {
-                                setEditItem(null)
-                                setShowAddModal(true)
-                            }}
-                            className="w-full sm:w-auto min-h-[44px] px-6 shrink-0 gap-2 bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 cursor-pointer shadow-lg"
-                        >
-                            <Plus className="w-5 h-5" />
-                            Add Faculty
-                        </Button>
-                    )}
                 </div>
 
                 {/* Lead Faculty */}
@@ -174,26 +154,6 @@ export function FacultySection() {
                             viewport={{ once: true }}
                             className="group bg-white rounded-4xl sm:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_-15px_rgba(15,23,42,0.1)] border border-slate-100 ring-1 ring-slate-100/50 relative hover:scale-[1.02] transition-transform duration-200 cursor-pointer"
                         >
-                            {/* Admin Controls for Lead Faculty */}
-                            {isAdmin && (
-                                <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
-                                    <button
-                                        onClick={() => handleEdit(leadFaculty)}
-                                        className="w-10 h-10 rounded-full bg-blue-500 hover:bg-blue-600 flex items-center justify-center text-white transition-colors cursor-pointer shadow-lg"
-                                        title="Edit"
-                                    >
-                                        <Edit2 className="w-4 h-4" />
-                                    </button>
-                                    <button
-                                        onClick={() => setDeleteConfirm(leadFaculty)}
-                                        className="w-10 h-10 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center text-white transition-colors cursor-pointer shadow-lg"
-                                        title="Delete"
-                                    >
-                                        <Trash2 className="w-4 h-4" />
-                                    </button>
-                                </div>
-                            )}
-
                             <div className="grid lg:grid-cols-5 items-stretch">
                                 <div className="lg:col-span-2 relative aspect-[4/3] lg:aspect-square">
                                     {getImageSrc(leadFaculty) ? (
@@ -252,26 +212,6 @@ export function FacultySection() {
                             variants={itemVariants}
                             className="group relative w-[calc(50%-1rem)] sm:w-[calc(50%-2.5rem)] lg:w-[calc(33.33%-2.5rem)] xl:w-[calc(25%-2.5rem)] min-w-[150px] hover:scale-[1.02] transition-transform duration-200 cursor-pointer"
                         >
-                            {/* Admin Controls for Each Faculty */}
-                            {isAdmin && (
-                                <div className="absolute -top-2 -right-2 z-30 flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                                    <button
-                                        onClick={() => handleEdit(member)}
-                                        className="w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 flex items-center justify-center text-white transition-colors cursor-pointer shadow-lg"
-                                        title="Edit"
-                                    >
-                                        <Edit2 className="w-3 h-3" />
-                                    </button>
-                                    <button
-                                        onClick={() => setDeleteConfirm(member)}
-                                        className="w-8 h-8 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center text-white transition-colors cursor-pointer shadow-lg"
-                                        title="Delete"
-                                    >
-                                        <Trash2 className="w-3 h-3" />
-                                    </button>
-                                </div>
-                            )}
-
                             {/* Numbering */}
                             <div className="absolute -top-10 -left-2 sm:-left-6 z-20 flex items-center gap-2 sm:gap-4 pointer-events-none">
                                 <span className="font-serif text-4xl sm:text-7xl font-extralight tracking-tighter transition-all duration-1000 select-none text-transparent [text-stroke:1px_rgba(15,23,42,0.15)] group-hover:[text-stroke:1px_var(--color-primary)] group-hover:text-primary/10 group-hover:-translate-y-4 group-hover:scale-110">
@@ -333,81 +273,6 @@ export function FacultySection() {
                 </motion.div>
             </div>
 
-            {/* Add/Edit Faculty Modal */}
-            <FacultyModal
-                isOpen={showAddModal}
-                onClose={() => {
-                    setShowAddModal(false)
-                    setEditItem(null)
-                }}
-                onSuccess={handleModalSuccess}
-                editItem={editItem}
-                credentials={credentials || ""}
-            />
-
-            {/* Delete Confirmation Modal */}
-            <AnimatePresence>
-                {deleteConfirm && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[200] bg-black/80 flex items-center justify-center p-4"
-                        onClick={() => setDeleteConfirm(null)}
-                    >
-                        <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            className="bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-700 shadow-2xl"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <div className="flex items-center gap-4 mb-4">
-                                <div className="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center">
-                                    <AlertTriangle className="w-6 h-6 text-red-400" />
-                                </div>
-                                <div>
-                                    <h3 className="text-lg font-semibold text-white">Delete Faculty Member?</h3>
-                                    <p className="text-sm text-slate-400">This will also delete their photo from cloud storage.</p>
-                                </div>
-                            </div>
-
-                            <div className="mb-6 p-3 rounded-xl bg-slate-800/50 border border-slate-700">
-                                <p className="text-sm text-slate-300">{deleteConfirm.name}</p>
-                                <p className="text-xs text-slate-500">{deleteConfirm.role}</p>
-                            </div>
-
-                            <div className="flex items-center justify-end gap-3">
-                                <Button
-                                    variant="outline"
-                                    onClick={() => setDeleteConfirm(null)}
-                                    disabled={isDeleting}
-                                    className="cursor-pointer"
-                                >
-                                    Cancel
-                                </Button>
-                                <Button
-                                    onClick={handleDelete}
-                                    disabled={isDeleting}
-                                    className="gap-2 bg-red-600 hover:bg-red-700 cursor-pointer"
-                                >
-                                    {isDeleting ? (
-                                        <>
-                                            <Loader2 className="w-4 h-4 animate-spin" />
-                                            Deleting...
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Trash2 className="w-4 h-4" />
-                                            Delete
-                                        </>
-                                    )}
-                                </Button>
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
         </section>
     )
 }

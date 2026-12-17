@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 interface SectionHeaderProps {
@@ -21,11 +18,7 @@ export function SectionHeader({
   light = false,
 }: SectionHeaderProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+    <div
       className={cn(
         "max-w-3xl",
         centered && "mx-auto text-center",
@@ -54,6 +47,6 @@ export function SectionHeader({
           {description}
         </p>
       )}
-    </motion.div>
+    </div>
   )
 }

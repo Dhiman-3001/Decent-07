@@ -9,7 +9,6 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { SectionHeader } from "@/components/shared/section-header"
-import { useAdminStatus } from "@/components/admin/inline-edit"
 
 interface MapContactData {
   whatsappNumbers: string[]
@@ -47,7 +46,6 @@ const defaultMapData: MapContactData = {
 type ModalType = "socials" | "whatsapp" | "location" | null
 
 export function MapSection() {
-  const { isAdmin } = useAdminStatus()
   const [data, setData] = useState<MapContactData>(defaultMapData)
   const [activeModal, setActiveModal] = useState<ModalType>(null)
   const [draft, setDraft] = useState<MapContactData>(defaultMapData)
@@ -96,17 +94,6 @@ export function MapSection() {
       {/* Section 1: Social Media Links */}
       <section className="py-16 border-b border-slate-100 group">
         <div className="container mx-auto px-4 lg:px-8 space-y-10 relative">
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => openModal("socials")}
-              aria-label="Edit Social Media Links"
-              className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-0 right-4 lg:right-8 p-2.5 rounded-xl bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white transition-all shadow-sm cursor-pointer"
-            >
-              <Pencil className="w-4 h-4" />
-            </button>
-          )}
-
           <SectionHeader
             badge="Social Media"
             title="Follow Our Official Channels"
@@ -168,17 +155,6 @@ export function MapSection() {
               viewport={{ once: true }}
               className="relative group h-full bg-green-600 rounded-3xl p-7 sm:p-8 shadow-lg flex flex-col justify-between text-white cursor-pointer"
             >
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => openModal("whatsapp")}
-                  aria-label="Edit WhatsApp Contacts"
-                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-4 right-4 p-2 rounded-lg bg-white/20 hover:bg-white text-white hover:text-green-700 transition-all cursor-pointer"
-                >
-                  <Pencil className="w-4 h-4" />
-                </button>
-              )}
-
               <div>
                 <div className="flex items-center gap-3 mb-4 pr-10">
                   <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -230,17 +206,6 @@ export function MapSection() {
               viewport={{ once: true }}
               className="relative group h-full bg-white rounded-3xl p-7 sm:p-8 shadow-lg border border-slate-200 flex flex-col justify-between cursor-pointer"
             >
-              {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => openModal("location")}
-                  aria-label="Edit Campus Location"
-                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 absolute top-4 right-4 p-2 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all cursor-pointer"
-                >
-                  <Pencil className="w-4 h-4" />
-                </button>
-              )}
-
               <div>
                 <div className="flex items-center gap-3 mb-4 pr-10">
                   <div className="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">

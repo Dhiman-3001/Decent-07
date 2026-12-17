@@ -1,12 +1,11 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { motion } from "framer-motion"
 import { Play } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { EditableText, useAdminStatus } from "@/components/admin/inline-edit"
 import { useAcademicSession } from "@/components/providers/session-provider"
 
 interface HeroContent {
@@ -28,46 +27,12 @@ const defaultContent: HeroContent = {
 }
 
 export function HeroSection() {
-  const { isAdmin } = useAdminStatus()
   const { session } = useAcademicSession()
-  const [content, setContent] = useState<HeroContent>(defaultContent)
+  const [content] = useState<HeroContent>(defaultContent)
 
   const resolvedBadgeText = content.badgeText
     .replace(/\{\{session\}\}/g, session.sessionLabel)
     .replace(/\b20\d{2}-\d{2}\b/g, session.sessionLabel)
-
-  useEffect(() => {
-    fetchContent()
-  }, [])
-
-  const fetchContent = async () => {
-    try {
-      const res = await fetch('/api/admin/content?section=home&subsection=hero', { cache: 'no-store' })
-      if (res.ok) {
-        const data = await res.json()
-        if (data) setContent({ ...defaultContent, ...data })
-      }
-    } catch (error) {
-      console.error("Failed to load hero content:", error)
-    } finally {
-      //
-    }
-  }
-
-  const updateContent = async (field: keyof HeroContent, value: string) => {
-    const newContent = { ...content, [field]: value }
-    setContent(newContent)
-
-    await fetch('/api/admin/content', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        section: 'home',
-        subsection: 'hero',
-        data: newContent
-      })
-    })
-  }
 
   return (
     <section className="relative min-h-dvh md:min-h-[98dvh] flex items-center justify-center pt-36 md:pt-32 pb-16 overflow-hidden">
@@ -91,49 +56,19 @@ export function HeroSection() {
               transition={{ duration: 0.5 }}
               className="flex flex-col gap-3 items-center lg:items-start"
             >
-              {isAdmin ? (
-                <EditableText
-                  value={resolvedBadgeText}
-                  onSave={(v) => updateContent('badgeText', v)}
-                  inputClassName="text-sm"
-                >
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_currentColor]" />
-                    {resolvedBadgeText}
-                  </span>
-                </EditableText>
-              ) : (
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide shadow-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_currentColor]" />
-                  {resolvedBadgeText}
-                </span>
-              )}
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-xs font-semibold tracking-wide shadow-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_10px_currentColor]" />
+                {resolvedBadgeText}
+              </span>
 
-              {isAdmin ? (
-                <EditableText
-                  value={content.subBadgeText}
-                  onSave={(v) => updateContent('subBadgeText', v)}
-                  inputClassName="text-sm"
-                >
-                  <p className="text-blue-200/80 text-sm font-medium tracking-wide">
-                    {content.subBadgeText.split('|')[0]}
-                    {content.subBadgeText.includes('|') && (
-                      <span className="text-amber-400">
-                        |{content.subBadgeText.split('|')[1]}
-                      </span>
-                    )}
-                  </p>
-                </EditableText>
-              ) : (
-                <p className="text-blue-200/80 text-sm font-medium tracking-wide">
-                  {content.subBadgeText.split('|')[0]}
-                  {content.subBadgeText.includes('|') && (
-                    <span className="text-amber-400">
-                      |{content.subBadgeText.split('|')[1]}
-                    </span>
-                  )}
-                </p>
-              )}
+              <p className="text-blue-200/80 text-sm font-medium tracking-wide">
+                {content.subBadgeText.split('|')[0]}
+                {content.subBadgeText.includes('|') && (
+                  <span className="text-amber-400">
+                    |{content.subBadgeText.split('|')[1]}
+                  </span>
+                )}
+              </p>
             </motion.div>
 
             {/* Mobile Image */}
@@ -162,41 +97,15 @@ export function HeroSection() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              {isAdmin ? (
-                <div className="space-y-2">
-                  <EditableText
-                    value={content.heading1}
-                    onSave={(v) => updateContent('heading1', v)}
-                  >
-                    <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-                      <span className="text-sky-400">{content.heading1}</span>
-                    </h1>
-                  </EditableText>
-                  <EditableText
-                    value={content.heading2}
-                    onSave={(v) => updateContent('heading2', v)}
-                  >
-                    <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-                      <span className="text-white font-bold relative inline-block pb-2">
-                        {content.heading2}
-                        <svg className="absolute w-full h-2 -bottom-1 left-0 text-blue-500/30 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
-                          <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
-                        </svg>
-                      </span>
-                    </h1>
-                  </EditableText>
-                </div>
-              ) : (
-                <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
-                  <span className="text-sky-400">{content.heading1}</span> <br />
-                  <span className="text-white font-bold relative inline-block pb-2">
-                    {content.heading2}
-                    <svg className="absolute w-full h-2 -bottom-1 left-0 text-blue-500/30 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
-                      <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
-                    </svg>
-                  </span>
-                </h1>
-              )}
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
+                <span className="text-sky-400">{content.heading1}</span> <br />
+                <span className="text-white font-bold relative inline-block pb-2">
+                  {content.heading2}
+                  <svg className="absolute w-full h-2 -bottom-1 left-0 text-blue-500/30 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
+                    <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
+                  </svg>
+                </span>
+              </h1>
             </motion.div>
 
             <motion.div
@@ -204,21 +113,9 @@ export function HeroSection() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              {isAdmin ? (
-                <EditableText
-                  value={content.description}
-                  onSave={(v) => updateContent('description', v)}
-                  multiline
-                >
-                  <p className="text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
-                    <span className="text-yellow-300 font-medium">Decent Public School</span> {content.description.replace('Decent Public School ', '')}
-                  </p>
-                </EditableText>
-              ) : (
-                <p className="text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
-                  <span className="text-yellow-300 font-medium">Decent Public School</span> {content.description.replace('Decent Public School ', '')}
-                </p>
-              )}
+              <p className="text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+                <span className="text-yellow-300 font-medium">Decent Public School</span> {content.description.replace('Decent Public School ', '')}
+              </p>
             </motion.div>
 
             <motion.div

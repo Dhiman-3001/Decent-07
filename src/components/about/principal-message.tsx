@@ -2,10 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
-import { Quote, Edit2 } from "lucide-react"
+import { Quote } from "lucide-react"
 import Image from "next/image"
-import { useAdminStatus } from "@/components/admin/inline-edit"
-import { FacultyModal } from "@/components/admin/faculty-modal"
 
 interface FacultyMember {
   id: string
@@ -16,10 +14,8 @@ interface FacultyMember {
 }
 
 export function PrincipalMessage() {
-  const { isAdmin, credentials } = useAdminStatus()
   const [member, setMember] = useState<FacultyMember | null>(null)
   const [isLoading, setIsLoading] = useState(true)
-  const [showEditModal, setShowEditModal] = useState(false)
 
   useEffect(() => {
     fetchPrincipal()
@@ -51,18 +47,6 @@ export function PrincipalMessage() {
 
   return (
     <section className="py-24 bg-linear-to-b from-white via-blue-200 to-white relative">
-      {/* Admin Edit Button */}
-      {isAdmin && (
-        <div className="absolute top-4 right-4 z-20">
-          <button
-            onClick={() => setShowEditModal(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-lg transition-all"
-          >
-            <Edit2 className="w-4 h-4" />
-            Edit Principal Message
-          </button>
-        </div>
-      )}
 
       <div className="container mx-auto px-4 lg:px-8">
         <div className="max-w-5xl mx-auto">
@@ -150,18 +134,6 @@ export function PrincipalMessage() {
           </div>
         </div>
       </div>
-
-      {/* Edit Modal */}
-      <FacultyModal
-        isOpen={showEditModal}
-        onClose={() => setShowEditModal(false)}
-        onSuccess={() => {
-          setShowEditModal(false)
-          fetchPrincipal()
-        }}
-        editItem={member}
-        credentials={credentials || ""}
-      />
     </section>
   )
 }
