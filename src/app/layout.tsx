@@ -87,6 +87,7 @@ export default function RootLayout({
     alternateName: ["DPS Guwahati", "Decent Public School, Guwahati"],
     url: SITE_URL,
     logo: `${SITE_URL}/School-app/dps_logo.png`,
+    image: `${SITE_URL}/School-app/dps_logo.png`,
     telephone: ["+91-6002717101", "+91-8638722144"],
     email: "decentpublicschool2007@gmail.com",
     address: {
