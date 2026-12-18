@@ -43,9 +43,6 @@ export function HeroSection({ sessionLabel }: { sessionLabel?: string }) {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(var(--primary)/0.05),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,oklch(var(--secondary)/0.05),transparent_60%)]" />
 
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-size-[40px_40px] mask-[radial-gradient(ellipse_at_center,black_60%,transparent_100%)]" />
-
       <div className="container mx-auto px-4 lg:px-8 relative z-10 w-full">
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-x-16 lg:gap-y-6 items-center">
           {/* Top Badge */}

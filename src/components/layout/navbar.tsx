@@ -4,8 +4,10 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+
+function cx(...classes: Array<string | false | undefined>) {
+  return classes.filter(Boolean).join(" ")
+}
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -47,18 +49,18 @@ export function Navbar() {
         aria-hidden="true"
       />
       <header
-        className={cn(
+        className={cx(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
-          isLightHeader ? "py-2 bg-transparent" : "py-4 md:py-2 bg-slate-900"
+          isLightHeader ? "py-2 bg-transparent" : "py-4 md:py-2 bg-transparent"
         )}
       >
-        <nav className={cn(
+        <nav className={cx(
           "mx-auto transition-all duration-300 ease-in-out",
           isOpen
             ? "max-w-full rounded-2xl bg-white/95 border border-slate-200 shadow-lg px-5"
             : scrolled
               ? "max-w-6xl rounded-full bg-white/95 border border-slate-200/80 shadow-lg px-6"
-              : "max-w-full px-6 md:px-12 bg-slate-900 border-transparent shadow-none"
+              : "max-w-full px-6 md:px-12 bg-transparent border-transparent shadow-none"
         )}>
           <div
             className="flex items-center justify-between h-14 md:h-16 lg:cursor-auto cursor-pointer"
@@ -95,13 +97,13 @@ export function Navbar() {
                 </picture>
               </div>
             <div className="hidden sm:block leading-tight">
-              <span className={cn(
+              <span className={cx(
                 "block font-serif text-lg font-bold transition-colors duration-300",
                 isLightHeader ? "text-amber-700" : "text-amber-400"
               )}>
                 Decent Public School
               </span>
-              <p className={cn(
+              <p className={cx(
                 "text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300",
                 isLightHeader
                   ? "text-slate-700"
@@ -120,13 +122,13 @@ export function Navbar() {
               onClick={(e) => e.stopPropagation()}
               className="flex flex-col items-center py-1"
             >
-              <span className={cn(
+              <span className={cx(
                 "font-serif text-xl font-bold transition-colors duration-300 whitespace-nowrap",
                 isLightHeader ? "text-amber-700" : "text-amber-400"
               )}>
                 Decent Public School
               </span>
-              <p className={cn(
+              <p className={cx(
                 "text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300 whitespace-nowrap",
                 isLightHeader ? "text-red-700" : "text-rose-200"
               )}>
@@ -144,7 +146,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   prefetch={false}
-                  className={cn(
+                  className={cx(
                     "relative px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200",
                     isActive
                       ? scrolled
@@ -166,19 +168,16 @@ export function Navbar() {
             <Link
               href="/admissions"
               prefetch={false}
-              className="hidden sm:block ml-2"
               onClick={(e) => e.stopPropagation()}
+              className="hidden sm:inline-flex items-center justify-center h-9 rounded-full px-6 ml-2 bg-gradient-premium text-white text-xs font-medium shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <Button variant="gradient" size="sm" className="rounded-full px-6 shadow-primary/25 cursor-pointer">
-                Enquire Now
-              </Button>
+              Enquire Now
             </Link>
 
             {/* Mobile Menu Button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="lg:hidden rounded-full ml-1 min-w-[44px] min-h-[44px]"
+            <button
+              type="button"
+              className="lg:hidden inline-flex items-center justify-center rounded-full ml-1 min-w-[44px] min-h-[44px] h-10 w-10 hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer"
               onClick={(e) => {
                 e.stopPropagation()
                 setIsOpen(!isOpen)
@@ -187,11 +186,11 @@ export function Navbar() {
               aria-expanded={isOpen}
             >
               {isOpen ? (
-                <X className={cn("h-5 w-5", isLightHeader ? "text-slate-900" : "text-white")} />
+                <X className={cx("h-5 w-5", isLightHeader ? "text-slate-900" : "text-white")} />
               ) : (
-                <Menu className={cn("h-5 w-5", isLightHeader ? "text-slate-900" : "text-white")} />
+                <Menu className={cx("h-5 w-5", isLightHeader ? "text-slate-900" : "text-white")} />
               )}
-            </Button>
+            </button>
           </div>
         </div>
 
@@ -205,7 +204,7 @@ export function Navbar() {
                   href={link.href}
                   prefetch={false}
                   onClick={() => setIsOpen(false)}
-                  className={cn(
+                  className={cx(
                     "block px-4 py-3 rounded-xl text-base font-medium transition-colors",
                     pathname === link.href
                       ? "bg-blue-50 text-blue-700 font-semibold"
@@ -220,10 +219,9 @@ export function Navbar() {
                   href="/admissions"
                   prefetch={false}
                   onClick={() => setIsOpen(false)}
+                  className="inline-flex items-center justify-center w-full h-11 px-6 py-2 rounded-xl bg-gradient-premium text-white text-sm font-medium shadow-lg shadow-primary/25 hover:shadow-xl transition-all duration-300"
                 >
-                  <Button variant="gradient" className="w-full rounded-xl cursor-pointer">
-                    Enquire Now
-                  </Button>
+                  Enquire Now
                 </Link>
               </div>
             </div>

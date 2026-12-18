@@ -1,8 +1,4 @@
-"use client"
-
 import Link from "next/link"
-import { Home, ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
 
 export default function NotFound() {
   return (
@@ -18,17 +14,11 @@ export default function NotFound() {
           Sorry, the page you are looking for doesn&apos;t exist or has been moved.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href="/">
-            <Button variant="gradient">
-              <Home className="w-5 h-5" />
-              Go Home
-            </Button>
-          </Link>
-          <Link href="/">
-            <Button variant="outline">
-              <ArrowLeft className="w-5 h-5" />
-              Go Back
-            </Button>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center h-11 px-6 py-2 rounded-xl bg-gradient-premium text-white text-sm font-medium shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+          >
+            Go Home
           </Link>
         </div>
       </div>

@@ -6,7 +6,7 @@ import Image from "next/image"
 import { Gift, CheckCircle2, ArrowRight, X, ChevronLeft, ChevronRight } from "lucide-react"
 import { getDefaultAcademicSession } from "@/lib/session-utils"
 
-const GALLERY_POOL = Array.from({ length: 32 }, (_, i) => `/gallery/images/img-${i + 2}.jpeg`)
+const GALLERY_POOL = Array.from({ length: 29 }, (_, i) => `/gallery/images/img-${i + 1}.jpeg`)
 
 function getShuffledSlides() {
   const pool = [...GALLERY_POOL]

@@ -2,230 +2,482 @@
     {
         "id": "img-40",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428197/gallery_images/img-40_1797428195664.jpg",
-        "title": "School Gallery IMG-40",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570847/gallery_images/img-40.jpg",
+        "title": "Independence Day celebration",
         "category": "Images",
-        "createdAt": "2026-12-16T13:33:23.328Z"
+        "createdAt": "2026-12-18T05:14:06.978Z"
     },
     {
-        "id": "img-35",
+        "id": "img-46",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428199/gallery_images/img-35_1797428199105.jpg",
-        "title": "School Gallery IMG-35",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570855/gallery_images/img-46.jpg",
+        "title": "Annual Day Celebration",
         "category": "Images",
-        "createdAt": "2026-12-16T13:31:49.265Z"
+        "createdAt": "2026-12-18T05:14:14.660Z"
     },
     {
         "id": "img-42",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428202/gallery_images/img-42_1797428200571.jpg",
-        "title": "School Gallery IMG-42",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570852/gallery_images/img-42.jpg",
+        "title": "School activities",
         "category": "Images",
-        "createdAt": "2026-12-16T13:30:58.049Z"
+        "createdAt": "2026-12-18T05:14:10.468Z"
     },
     {
-        "id": "img-39",
+        "id": "img-48",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428203/gallery_images/img-39_1797428203339.jpg",
-        "title": "School Gallery IMG-39",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570858/gallery_images/img-48.jpg",
+        "title": "Picnic to Chandubi Session 2024-25",
         "category": "Images",
-        "createdAt": "2026-12-16T13:10:55.508Z"
+        "createdAt": "2026-12-18T05:14:16.819Z"
+    },
+    {
+        "id": "img-51",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570860/gallery_images/img-51.jpg",
+        "title": "Teacher's Day celebration",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:18.692Z"
+    },
+    {
+        "id": "img-60",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570866/gallery_images/img-60.jpg",
+        "title": "Smiles that stay forever",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:24.912Z"
+    },
+    {
+        "id": "img-44",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570854/gallery_images/img-44.jpg",
+        "title": "Independence Day celebration",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:12.082Z"
+    },
+    {
+        "id": "img-47",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570857/gallery_images/img-47.jpg",
+        "title": "School activities",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:15.468Z"
+    },
+    {
+        "id": "img-58",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570865/gallery_images/img-58.jpg",
+        "title": "DPS family moments",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:23.494Z"
+    },
+    {
+        "id": "img-45",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570854/gallery_images/img-45.jpg",
+        "title": "Independence Day celebration",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:13.018Z"
+    },
+    {
+        "id": "img-49",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570859/gallery_images/img-49.jpg",
+        "title": "School activities",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:17.532Z"
+    },
+    {
+        "id": "img-56",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570864/gallery_images/img-56.jpg",
+        "title": "Memorable school day",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:22.096Z"
+    },
+    {
+        "id": "img-50",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570860/gallery_images/img-50.jpg",
+        "title": "School activities",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:18.114Z"
+    },
+    {
+        "id": "img-54",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570862/gallery_images/img-54.jpg",
+        "title": "Students and friends together",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:20.646Z"
+    },
+    {
+        "id": "img-52",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570861/gallery_images/img-52.jpg",
+        "title": "Moments together",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:19.317Z"
+    },
+    {
+        "id": "img-43",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570853/gallery_images/img-43.jpg",
+        "title": "Campus memories together",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:11.457Z"
+    },
+    {
+        "id": "img-59",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570866/gallery_images/img-59.jpg",
+        "title": "Precious school memories",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:24.163Z"
+    },
+    {
+        "id": "img-57",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570864/gallery_images/img-57.jpg",
+        "title": "Together in learning and joy",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:22.789Z"
+    },
+    {
+        "id": "img-55",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570863/gallery_images/img-55.jpg",
+        "title": "Classroom and campus bonds",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:21.384Z"
+    },
+    {
+        "id": "img-53",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570861/gallery_images/img-53.jpg",
+        "title": "Joyful school moments",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:19.938Z"
     },
     {
         "id": "img-41",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797429874/img-41_iuhga6.png",
-        "title": "School Gallery IMG-41",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797574943/gallery_images/img-41.png",
+        "title": "Shared smiles and camaraderie",
         "category": "Images",
-        "createdAt": "2026-12-16T13:08:17.369Z"
+        "createdAt": "2026-12-18T06:22:21.567Z"
+    },
+    {
+        "id": "img-39",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570846/gallery_images/img-39.jpg",
+        "title": "Regular Yoga classes",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:14:04.501Z"
     },
     {
         "id": "img-38",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428210/gallery_images/img-38_1797428210945.jpg",
-        "title": "School Gallery IMG-38",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570831/gallery_images/img-38.jpg",
+        "title": "Class-wise exhibition showcase",
         "category": "Images",
-        "createdAt": "2026-12-16T13:01:42.676Z"
+        "createdAt": "2026-12-18T05:13:49.662Z"
     },
     {
         "id": "img-37",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428211/gallery_images/img-37_1797428211581.jpg",
-        "title": "School Gallery IMG-37",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570828/gallery_images/img-37.png",
+        "title": "Group photo with class teacher",
         "category": "Images",
-        "createdAt": "2026-12-16T13:00:37.826Z"
+        "createdAt": "2026-12-18T05:13:46.506Z"
     },
     {
         "id": "img-36",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428213/gallery_images/img-36_1797428213045.jpg",
-        "title": "School Gallery IMG-36",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570823/gallery_images/img-36.jpg",
+        "title": "In-school Holi celebration",
         "category": "Images",
-        "createdAt": "2026-12-16T13:00:04.242Z"
+        "createdAt": "2026-12-18T05:13:41.209Z"
+    },
+    {
+        "id": "img-35",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570820/gallery_images/img-35.jpg",
+        "title": "Science & Art Exhibition",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:38.848Z"
     },
     {
         "id": "img-34",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428214/gallery_images/img-34_1797428214307.jpg",
-        "title": "School Gallery IMG-34",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570819/gallery_images/img-34.jpg",
+        "title": "Innovative student projects",
         "category": "Images",
-        "createdAt": "2026-12-16T12:55:10.233Z"
+        "createdAt": "2026-12-18T05:13:37.611Z"
     },
     {
         "id": "img-33",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797428215/gallery_images/img-33_1797428215518.jpg",
-        "title": "School Gallery IMG-33",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570817/gallery_images/img-33.jpg",
+        "title": "Hands-on demonstrations",
         "category": "Images",
-        "createdAt": "2026-12-16T12:54:16.139Z"
-    },
-    {
-        "id": "img-1797060418976",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797060423/gallery_images/gallery_images_1797060416954.jpg",
-        "title": "Pre-Independence Day Celebration",
-        "category": "Images",
-        "createdAt": "2026-12-12T07:26:58.976Z"
-    },
-    {
-        "id": "img-5",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539580/img-5_htpofz.jpg",
-        "title": "School Activity",
-        "category": "Images"
-    },
-    {
-        "id": "img-6",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539581/img-6_l5pfx8.jpg",
-        "title": "Teacher's Day Celebration",
-        "category": "Images"
-    },
-    {
-        "id": "img-9",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539584/img-9_zgbwsq.jpg",
-        "title": "Holi Celebration",
-        "category": "Images"
-    },
-    {
-        "id": "img-10",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539585/img-10_ngq6wt.jpg",
-        "title": "Farewell Batch 2024-25",
-        "category": "Images"
-    },
-    {
-        "id": "img-12",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539580/img-5_htpofz.jpg",
-        "title": "Class 10th Batch (2024-25)",
-        "category": "Images"
-    },
-    {
-        "id": "img-14",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539589/img-14_mzhnqr.jpg",
-        "title": "School Picnic (2024-25)",
-        "category": "Images"
-    },
-    {
-        "id": "img-15",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539591/img-15_rvvpok.jpg",
-        "title": "School Picnic (2024-25)",
-        "category": "Images"
-    },
-    {
-        "id": "img-16",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539591/img-16_bao8ju.jpg",
-        "title": "School Picnic (2024-25)",
-        "category": "Images"
-    },
-    {
-        "id": "img-17",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539580/img-3_zekxex.jpg",
-        "title": "Zubeen Garg Tribute Ceremony",
-        "category": "Images"
-    },
-    {
-        "id": "img-18",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539594/img-18_vayemf.jpg",
-        "title": "Bihu Celebration",
-        "category": "Images"
-    },
-    {
-        "id": "img-21",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539597/img-21_zgtkgo.jpg",
-        "title": "Science & Art Exhibition 2023-24",
-        "category": "Images"
-    },
-    {
-        "id": "img-22",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539598/img-22_lkkheq.jpg",
-        "title": "Science & Art Exhibition 2023-24",
-        "category": "Images"
-    },
-    {
-        "id": "img-23",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539599/img-23_rxn4yw.jpg",
-        "title": "Science & Art Exhibition 2023-24",
-        "category": "Images"
-    },
-    {
-        "id": "img-25",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539603/img-25_cwekty.jpg",
-        "title": "Science & Art Exhibition 2023-24",
-        "category": "Images"
-    },
-    {
-        "id": "img-26",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539603/img-26_w9sc2s.jpg",
-        "title": "Bihu Celebration (2024-25)",
-        "category": "Images"
-    },
-    {
-        "id": "img-28",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539604/img-28_tyq6iv.jpg",
-        "title": "Picnic to Chandubi Session 2024-25",
-        "category": "Images"
-    },
-    {
-        "id": "img-29",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539604/img-29_tnxlnk.jpg",
-        "title": "Bihu Celebration (2024-25)",
-        "category": "Images"
-    },
-    {
-        "id": "img-30",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539607/img-30_x102kr.jpg",
-        "title": "Picnic to Chandubi Session 2024-25",
-        "category": "Images"
-    },
-    {
-        "id": "img-31",
-        "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539608/img-31_e7f9hk.jpg",
-        "title": "Independence Day celebration",
-        "category": "Images"
+        "createdAt": "2026-12-18T05:13:36.427Z"
     },
     {
         "id": "img-32",
         "type": "image",
-        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1770539608/img-32_pqghrl.jpg",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570816/gallery_images/img-32.jpg",
+        "title": "Group photo with class teacher",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:34.848Z"
+    },
+    {
+        "id": "img-31",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570815/gallery_images/img-31.jpg",
+        "title": "Young innovators at work",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:33.157Z"
+    },
+    {
+        "id": "img-30",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570813/gallery_images/img-30.jpg",
+        "title": "Exhibition highlights",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:31.961Z"
+    },
+    {
+        "id": "img-29",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570811/gallery_images/img-29.jpg",
+        "title": "Farewell Batch (2024-25)",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:29.929Z"
+    },
+    {
+        "id": "img-28",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570810/gallery_images/img-28.jpg",
         "title": "Picnic to POBITORA Wildlife Sanctuary Session 2023-24",
-        "category": "Images"
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:29.020Z"
+    },
+    {
+        "id": "img-27",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570810/gallery_images/img-27.jpg",
+        "title": "Independence Day celebration",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:28.275Z"
+    },
+    {
+        "id": "img-26",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570809/gallery_images/img-26.jpg",
+        "title": "Picnic to Chandubi Session 2024-25",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:27.519Z"
+    },
+    {
+        "id": "img-25",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570808/gallery_images/img-25.jpg",
+        "title": "Bihu Celebration (2024-25)",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:26.904Z"
+    },
+    {
+        "id": "img-24",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570808/gallery_images/img-24.jpg",
+        "title": "Picnic to Chandubi Session 2024-25",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:26.305Z"
+    },
+    {
+        "id": "img-23",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570807/gallery_images/img-23.jpg",
+        "title": "Festival of colors at school",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:25.672Z"
+    },
+    {
+        "id": "img-22",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570806/gallery_images/img-22.jpg",
+        "title": "Bihu Celebration (2024-25)",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:24.959Z"
+    },
+    {
+        "id": "img-21",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570805/gallery_images/img-21.jpg",
+        "title": "Science & Art Exhibition 2023-24",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:24.071Z"
+    },
+    {
+        "id": "img-20",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570804/gallery_images/img-20.jpg",
+        "title": "Artistic creations",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:22.382Z"
+    },
+    {
+        "id": "img-19",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570802/gallery_images/img-19.jpg",
+        "title": "Science & Art Exhibition 2023-24",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:20.813Z"
+    },
+    {
+        "id": "img-18",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570799/gallery_images/img-18.jpg",
+        "title": "Science & Art Exhibition 2023-24",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:19.629Z"
+    },
+    {
+        "id": "img-17",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570797/gallery_images/img-17.jpg",
+        "title": "Science & Art Exhibition 2023-24",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:17.145Z"
+    },
+    {
+        "id": "img-16",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570795/gallery_images/img-16.jpg",
+        "title": "School Gallery IMG-16",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:14.899Z"
+    },
+    {
+        "id": "img-15",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570794/gallery_images/img-15.jpg",
+        "title": "Bihu Celebration",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:13:12.592Z"
+    },
+    {
+        "id": "img-14",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570410/gallery_images/img-14.jpg",
+        "title": "School Picnic (2024-25)",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:48.859Z"
+    },
+    {
+        "id": "img-13",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570410/gallery_images/img-13.jpg",
+        "title": "School Picnic (2024-25)",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:48.103Z"
+    },
+    {
+        "id": "img-12",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570409/gallery_images/img-12.jpg",
+        "title": "School Picnic (2024-25)",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:47.378Z"
+    },
+    {
+        "id": "img-11",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570407/gallery_images/img-11.jpg",
+        "title": "Students enjoying the trip",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:46.138Z"
+    },
+    {
+        "id": "img-10",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570405/gallery_images/img-10.jpg",
+        "title": "Class 10th Batch (2024-25)",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:43.846Z"
+    },
+    {
+        "id": "img-9",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570405/gallery_images/img-9.jpg",
+        "title": "Group moments at Chandubi",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:43.207Z"
+    },
+    {
+        "id": "img-8",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570403/gallery_images/img-8.jpg",
+        "title": "Farewell Batch 2024-25",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:41.460Z"
+    },
+    {
+        "id": "img-7",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570402/gallery_images/img-7.jpg",
+        "title": "Holi Celebration",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:40.700Z"
+    },
+    {
+        "id": "img-6",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570401/gallery_images/img-6.jpg",
+        "title": "Farewell memories with batch 2023-24",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:39.898Z"
+    },
+    {
+        "id": "img-5",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570401/gallery_images/img-5.jpg",
+        "title": "Teacher's Day Celebration",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:39.151Z"
+    },
+    {
+        "id": "img-4",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570400/gallery_images/img-4.jpg",
+        "title": "School Activity",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:38.514Z"
+    },
+    {
+        "id": "img-3",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570399/gallery_images/img-3.jpg",
+        "title": "School Gallery IMG-3",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:37.691Z"
+    },
+    {
+        "id": "img-2",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570398/gallery_images/img-2.jpg",
+        "title": "School Gallery IMG-2",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:36.798Z"
+    },
+    {
+        "id": "img-1",
+        "type": "image",
+        "cloudinary_url": "https://res.cloudinary.com/diopcnjro/image/upload/v1797570396/gallery_images/img-1.jpg",
+        "title": "School Gallery IMG-1",
+        "category": "Images",
+        "createdAt": "2026-12-18T05:06:35.102Z"
     },
     {
         "id": "vid-01",

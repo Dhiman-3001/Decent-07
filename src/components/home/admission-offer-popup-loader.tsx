@@ -1,23 +1,19 @@
 "use client"
 
-import dynamic from "next/dynamic"
-import { useEffect, useState } from "react"
-
-const AdmissionOfferPopup = dynamic(
-  () => import("./admission-offer-popup").then((m) => m.AdmissionOfferPopup),
-  { ssr: false }
-)
+import { useEffect, useState, type ComponentType } from "react"
 
 export function AdmissionOfferPopupLoader({ sessionLabel }: { sessionLabel: string }) {
-  const [shouldMount, setShouldMount] = useState(false)
+  const [PopupComp, setPopupComp] = useState<ComponentType<{ sessionLabel: string }> | null>(null)
 
   useEffect(() => {
     let mounted = true
-    let shown = false
+    let loaded = false
     const trigger = () => {
-      if (!mounted || shown) return
-      shown = true
-      setShouldMount(true)
+      if (!mounted || loaded) return
+      loaded = true
+      import("./admission-offer-popup").then((m) => {
+        if (mounted) setPopupComp(() => m.AdmissionOfferPopup)
+      })
     }
 
     const onScroll = () => {
@@ -44,7 +40,7 @@ export function AdmissionOfferPopupLoader({ sessionLabel }: { sessionLabel: stri
     }
   }, [])
 
-  if (!shouldMount) return null
+  if (!PopupComp) return null
 
-  return <AdmissionOfferPopup sessionLabel={sessionLabel} />
+  return <PopupComp sessionLabel={sessionLabel} />
 }

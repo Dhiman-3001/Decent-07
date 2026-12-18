@@ -8,9 +8,7 @@ export function CTASection({ sessionLabel }: { sessionLabel?: string }) {
   return (
     <section className="py-24 relative overflow-hidden cv-auto">
       {/* Background */}
-      <div className="absolute inset-0 bg-blue-900" />
-      <div className="absolute inset-0 bg-gradient-premium opacity-90" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-size-[24px_24px]" />
+      <div className="absolute inset-0 bg-linear-to-br from-slate-900 via-blue-950 to-slate-900" />
 
       {/* Decorative Radial Glows */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-[radial-gradient(circle,rgba(255,255,255,0.12),transparent_70%)] rounded-full pointer-events-none" />

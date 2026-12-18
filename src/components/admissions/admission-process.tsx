@@ -53,7 +53,7 @@ export function AdmissionProcess() {
         <div className="max-w-4xl mx-auto mt-16">
           <div className="relative">
             {/* Timeline Line */}
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-linear-to-b from-blue-600 via-indigo-600 to-violet-600 hidden md:block" />
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-linear-to-b from-blue-600 via-sky-600 to-blue-800 hidden md:block" />
 
             {/* Steps */}
             <div className="space-y-8">

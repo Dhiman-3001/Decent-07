@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import dynamic from "next/dynamic"
+import { useEffect, useRef, useState, type ComponentType } from "react"
 
 const CarouselPlaceholder = () => (
   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6" aria-hidden="true">
@@ -26,20 +25,23 @@ const CarouselPlaceholder = () => (
   </div>
 )
 
-const LazyDualVerticalCarousel = dynamic(
-  () => import("./dual-vertical-carousel").then((m) => m.DualVerticalCarousel),
-  { ssr: false, loading: () => <CarouselPlaceholder /> }
-)
-
 export function DualVerticalCarouselLoader() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [shouldLoad, setShouldLoad] = useState(false)
+  const [CarouselComp, setCarouselComp] = useState<ComponentType | null>(null)
 
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
 
-    const trigger = () => setShouldLoad(true)
+    let active = true
+    let loaded = false
+    const trigger = () => {
+      if (!active || loaded) return
+      loaded = true
+      import("./dual-vertical-carousel").then((m) => {
+        if (active) setCarouselComp(() => m.DualVerticalCarousel)
+      })
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -53,12 +55,13 @@ export function DualVerticalCarouselLoader() {
     observer.observe(el)
 
     // Also hydrate gracefully after initial paint & TBT window settles
-    const timer = window.setTimeout(trigger, 5500)
+    const timer = window.setTimeout(trigger, 6000)
     return () => {
+      active = false
       observer.disconnect()
       window.clearTimeout(timer)
     }
   }, [])
 
-  return <div ref={containerRef}>{shouldLoad ? <LazyDualVerticalCarousel /> : <CarouselPlaceholder />}</div>
+  return <div ref={containerRef}>{CarouselComp ? <CarouselComp /> : <CarouselPlaceholder />}</div>
 }

@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
-    inlineCss: true,
   },
 
   // Security: Hide the "X-Powered-By: Next.js" header

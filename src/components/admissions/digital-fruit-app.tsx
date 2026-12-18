@@ -9,8 +9,7 @@ export function DigitalFruitApp() {
                 <div className="relative rounded-4xl overflow-hidden bg-linear-to-br from-indigo-950 via-blue-900 to-indigo-950 shadow-2xl">
                     {/* Background Patterns */}
                     <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[100px]" />
-                    <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/3 w-[400px] h-[400px] bg-purple-500/20 rounded-full blur-[80px]" />
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_center,black,transparent_80%)]" />
+                    <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/3 w-[400px] h-[400px] bg-sky-500/15 rounded-full blur-[80px]" />
 
                     <div className="grid lg:grid-cols-[1.3fr_0.7fr] gap-12 items-center relative z-10 p-8 md:p-12">
                         {/* Left Content */}

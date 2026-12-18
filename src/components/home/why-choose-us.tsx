@@ -58,7 +58,7 @@ const features = [
     icon: Target,
     title: "Individual Attention",
     description: "Optimal student-teacher ratio ensuring personalized attention for every child.",
-    iconClass: "text-purple-600 bg-purple-100",
+    iconClass: "text-sky-600 bg-sky-100",
   },
 ]
 
@@ -96,11 +96,6 @@ export function WhyChooseUs() {
               <p className="text-slate-600 leading-tight sm:leading-relaxed text-[8px] sm:text-sm flex-grow line-clamp-3 sm:line-clamp-none">
                 {feature.description}
               </p>
-
-              {/* Decor */}
-              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                <feature.icon className="w-16 h-16" />
-              </div>
             </div>
           ))}
         </div>

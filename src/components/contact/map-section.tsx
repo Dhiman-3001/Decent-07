@@ -6,7 +6,6 @@ interface MapContactData {
   whatsappNumbers: string[]
   schoolName: string
   addressLines: string[]
-  landmarks: string[]
   mapsUrl: string
   youtubeUrl: string
   youtubeVisible: boolean
@@ -20,11 +19,6 @@ const defaultMapData: MapContactData = {
   whatsappNumbers: ["+91 60027 17101", "+91 69008 25830"],
   schoolName: "Decent Public School",
   addressLines: ["Bikrampur Path, Krishna Nagar", "Japorigog, Guwahati", "Assam - 781005"],
-  landmarks: [
-    "Near Krishna Nagar Main Road",
-    "5 mins from Japorigog Chariali",
-    "Opposite to Community Hall",
-  ],
   mapsUrl:
     "https://www.google.com/maps/dir/Decent+Public+School,+CBSE/Guwahati,+Assam,+5Q6H%2BHFQ,+Sree+Nagar,+Guwahati,+Assam+781005/@26.1580453,91.7929874,18.67z",
   youtubeUrl: "https://www.youtube.com/@decentpublicschoolguwahati2915",
@@ -160,30 +154,17 @@ export function MapSection() {
                 </div>
 
                 <p className="text-slate-600 text-base leading-relaxed mb-6">
-                  Visit our campus in Japorigog, Guwahati or use the nearby landmarks below for easy navigation.
+                  Visit our campus in Japorigog, Guwahati or use the navigation link below.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <div className="font-sans text-xs text-blue-900 font-semibold uppercase tracking-wider">
-                      {data.schoolName}
-                    </div>
-                    <div className="space-y-0.5 text-sm text-slate-700 font-medium">
-                      {data.addressLines.map((line, i) => (
-                        <p key={i}>{line}</p>
-                      ))}
-                    </div>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                  <div className="font-sans text-xs text-blue-900 font-semibold uppercase tracking-wider">
+                    {data.schoolName}
                   </div>
-
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <h4 className="font-sans text-xs text-blue-900 font-semibold uppercase tracking-wider">
-                      Key Landmarks
-                    </h4>
-                    <ul className="space-y-1 text-sm text-slate-700 font-medium">
-                      {data.landmarks.map((lm, i) => (
-                        <li key={i}>• {lm}</li>
-                      ))}
-                    </ul>
+                  <div className="space-y-0.5 text-sm text-slate-700 font-medium">
+                    {data.addressLines.map((line, i) => (
+                      <p key={i}>{line}</p>
+                    ))}
                   </div>
                 </div>
               </div>

@@ -7,27 +7,31 @@
         "time": "8:00 AM - 5:00 PM",
         "location": "Chandubi",
         "description": "Students and faculty members enjoyed a refreshing day of bonding, outdoor games, and nature exploration at our annual school picnic in Chandubi.",
-        "image": "/gallery/images/img-14.jpeg",
+        "image": "/gallery/images/img-12.jpeg",
         "images": [
             {
-                "src": "/gallery/images/img-14.jpeg",
+                "src": "/gallery/images/img-12.jpeg",
                 "caption": "Annual Picnic at Chandubi"
             },
             {
-                "src": "/gallery/images/img-11.jpeg",
+                "src": "/gallery/images/img-9.jpeg",
                 "caption": "Group moments at Chandubi"
             },
             {
-                "src": "/gallery/images/img-28.jpeg",
+                "src": "/gallery/images/img-24.jpeg",
                 "caption": "Outdoor fun and bonding"
             },
             {
-                "src": "/gallery/images/img-15.jpeg",
+                "src": "/gallery/images/img-13.jpeg",
                 "caption": "Memorable picnic day"
             },
             {
-                "src": "/gallery/images/img-13.jpeg",
+                "src": "/gallery/images/img-11.jpeg",
                 "caption": "Students enjoying the trip"
+            },
+            {
+                "src": "/gallery/images/img-48.jpeg",
+                "caption": "Picnic to Chandubi Session 2024-25"
             }
         ],
         "featured": true
@@ -40,54 +44,54 @@
         "time": "During School Hours",
         "location": "In School",
         "description": "Highlights of our vibrant school life including Independence Day celebrations, classroom moments with teachers, friendships, and regular yoga sessions.",
-        "image": "/gallery/images/img-31.jpeg",
+        "image": "/gallery/images/img-27.jpeg",
         "images": [
             {
-                "src": "/gallery/images/img-31.jpeg",
+                "src": "/gallery/images/img-27.jpeg",
                 "caption": "Independence day celebration"
             },
             {
-                "src": "/gallery/images/img-41.png",
+                "src": "/gallery/images/img-37.png",
                 "caption": "Group photo with class teacher"
             },
             {
-                "src": "/gallery/images/img-35.jpg",
+                "src": "/gallery/images/img-32.jpg",
                 "caption": "Group photo with class teacher"
             },
             {
-                "src": "/gallery/images/img-12.jpeg",
+                "src": "/gallery/images/img-10.jpeg",
                 "caption": "Friends together"
             },
             {
-                "src": "/gallery/images/img-43.png",
+                "src": "/gallery/images/img-39.png",
                 "caption": "Regular Yoga classes"
             },
             {
-                "src": "/gallery/images/img-44.jpg",
+                "src": "/gallery/images/img-40.jpg",
                 "caption": "Independence Day celebration"
             },
             {
-                "src": "/gallery/images/img-48.jpeg",
+                "src": "/gallery/images/img-44.jpeg",
                 "caption": "Independence Day celebration"
+            },
+            {
+                "src": "/gallery/images/img-45.jpeg",
+                "caption": "Independence Day celebration"
+            },
+            {
+                "src": "/gallery/images/img-42.jpeg",
+                "caption": "School activities"
+            },
+            {
+                "src": "/gallery/images/img-47.jpeg",
+                "caption": "School activities"
             },
             {
                 "src": "/gallery/images/img-49.jpeg",
-                "caption": "Independence Day celebration"
-            },
-            {
-                "src": "/gallery/images/img-46.jpeg",
                 "caption": "School activities"
             },
             {
-                "src": "/gallery/images/img-51.jpeg",
-                "caption": "School activities"
-            },
-            {
-                "src": "/gallery/images/img-53.jpeg",
-                "caption": "School activities"
-            },
-            {
-                "src": "/gallery/images/img-54.jpeg",
+                "src": "/gallery/images/img-50.jpeg",
                 "caption": "School activities"
             }
         ],
@@ -101,50 +105,50 @@
         "time": "9:00 AM - 2:30 PM",
         "location": "Class-wise",
         "description": "Our annual Science & Art Exhibition showcases the creativity, scientific curiosity, and artistic talent of students through working models and exhibits.",
-        "image": "/gallery/images/img-39.jpg",
+        "image": "/gallery/images/img-35.jpg",
         "images": [
             {
-                "src": "/gallery/images/img-39.jpg",
+                "src": "/gallery/images/img-35.jpg",
                 "caption": "Science & Art Exhibition"
             },
             {
-                "src": "/gallery/images/img-22.jpeg",
+                "src": "/gallery/images/img-18.jpeg",
                 "caption": "Creative science models"
             },
             {
-                "src": "/gallery/images/img-23.jpeg",
+                "src": "/gallery/images/img-19.jpeg",
                 "caption": "Art & craft displays"
             },
             {
-                "src": "/gallery/images/img-37.jpg",
+                "src": "/gallery/images/img-34.jpg",
                 "caption": "Innovative student projects"
             },
             {
-                "src": "/gallery/images/img-42.jpg",
+                "src": "/gallery/images/img-38.jpg",
                 "caption": "Class-wise exhibition showcase"
             },
             {
-                "src": "/gallery/images/img-36.jpg",
+                "src": "/gallery/images/img-33.jpg",
                 "caption": "Hands-on demonstrations"
             },
             {
-                "src": "/gallery/images/img-34.jpg",
+                "src": "/gallery/images/img-31.jpg",
                 "caption": "Young innovators at work"
             },
             {
-                "src": "/gallery/images/img-33.jpg",
+                "src": "/gallery/images/img-30.jpg",
                 "caption": "Exhibition highlights"
             },
             {
-                "src": "/gallery/images/img-25.jpeg",
+                "src": "/gallery/images/img-21.jpeg",
                 "caption": "Detailed project presentations"
             },
             {
-                "src": "/gallery/images/img-24.jpeg",
+                "src": "/gallery/images/img-20.jpeg",
                 "caption": "Artistic creations"
             },
             {
-                "src": "/gallery/images/img-21.jpeg",
+                "src": "/gallery/images/img-17.jpeg",
                 "caption": "Exploring science together"
             }
         ],
@@ -158,14 +162,14 @@
         "time": "10:00 AM - 1:30 PM",
         "location": "School Assembly Hall",
         "description": "Celebrating the vibrant cultural spirit of Assam with traditional Bihu dances, music, and festive unity across the DPS family.",
-        "image": "/gallery/images/img-26.jpeg",
+        "image": "/gallery/images/img-22.jpeg",
         "images": [
             {
-                "src": "/gallery/images/img-26.jpeg",
+                "src": "/gallery/images/img-22.jpeg",
                 "caption": "Annual Bihu Celebration"
             },
             {
-                "src": "/gallery/images/img-18.jpeg",
+                "src": "/gallery/images/img-15.jpeg",
                 "caption": "Cultural Bihu performance"
             }
         ],
@@ -179,14 +183,14 @@
         "time": "10:00 AM - 1:00 PM",
         "location": "In School",
         "description": "Students and teachers came together to celebrate the festival of colors with joy, warmth, and festive cheer on campus.",
-        "image": "/gallery/images/img-40.jpg",
+        "image": "/gallery/images/img-36.jpg",
         "images": [
             {
-                "src": "/gallery/images/img-40.jpg",
+                "src": "/gallery/images/img-36.jpg",
                 "caption": "In-school Holi celebration"
             },
             {
-                "src": "/gallery/images/img-27.jpeg",
+                "src": "/gallery/images/img-23.jpeg",
                 "caption": "Festival of colors at school"
             }
         ],
@@ -200,14 +204,14 @@
         "time": "10:30 AM - 1:30 PM",
         "location": "School Assembly Hall",
         "description": "Students expressed their heartfelt gratitude through cultural performances and tokens of appreciation for our dedicated teaching staff.",
-        "image": "/gallery/images/img-6.jpeg",
+        "image": "/gallery/images/img-5.jpeg",
         "images": [
             {
-                "src": "/gallery/images/img-6.jpeg",
+                "src": "/gallery/images/img-5.jpeg",
                 "caption": "Annual Teacher's Day celebration"
             },
             {
-                "src": "/gallery/images/img-56.jpeg",
+                "src": "/gallery/images/img-51.jpeg",
                 "caption": "Teacher's Day celebration"
             }
         ],
@@ -221,10 +225,10 @@
         "time": "11:00 AM - 2:00 PM",
         "location": "School Classroom",
         "description": "A heartfelt farewell organized to wish the 2024-25 graduating batch success and happiness in their future academic journeys.",
-        "image": "/gallery/images/img-33.jpeg",
+        "image": "/gallery/images/img-29.jpeg",
         "images": [
             {
-                "src": "/gallery/images/img-33.jpeg",
+                "src": "/gallery/images/img-29.jpeg",
                 "caption": "Farewell Batch (2024-25)"
             }
         ],
@@ -238,14 +242,14 @@
         "time": "11:00 AM - 2:00 PM",
         "location": "School Classroom",
         "description": "Fondly remembering the 2023-24 batch as they stepped forward into new horizons with cherished school memories.",
-        "image": "/gallery/images/img-10.jpeg",
+        "image": "/gallery/images/img-8.jpeg",
         "images": [
             {
-                "src": "/gallery/images/img-10.jpeg",
+                "src": "/gallery/images/img-8.jpeg",
                 "caption": "Farewell Batch (2023-24)"
             },
             {
-                "src": "/gallery/images/img-8.jpeg",
+                "src": "/gallery/images/img-6.jpeg",
                 "caption": "Farewell memories with batch 2023-24"
             }
         ],
@@ -259,58 +263,58 @@
         "time": "During School Hours",
         "location": "In School",
         "description": "Cherished moments of togetherness, smiles, and shared memories among students and teachers at Decent Public School.",
-        "image": "/gallery/images/img-44.jpg",
+        "image": "/gallery/images/img-40.jpg",
         "images": [
             {
-                "src": "/gallery/images/img-44.jpg",
+                "src": "/gallery/images/img-40.jpg",
                 "caption": "Moments together at school"
             },
             {
-                "src": "/gallery/images/img-45.png",
+                "src": "/gallery/images/img-41.png",
                 "caption": "Shared smiles and camaraderie"
             },
             {
-                "src": "/gallery/images/img-47.jpeg",
+                "src": "/gallery/images/img-43.jpeg",
                 "caption": "Campus memories together"
             },
             {
-                "src": "/gallery/images/img-49.jpeg",
+                "src": "/gallery/images/img-45.jpeg",
                 "caption": "Celebrating together"
             },
             {
-                "src": "/gallery/images/img-57.jpeg",
+                "src": "/gallery/images/img-52.jpeg",
                 "caption": "Moments together"
             },
             {
-                "src": "/gallery/images/img-58.jpeg",
+                "src": "/gallery/images/img-53.jpeg",
                 "caption": "Joyful school moments"
             },
             {
-                "src": "/gallery/images/img-59.jpeg",
+                "src": "/gallery/images/img-54.jpeg",
                 "caption": "Students and friends together"
             },
             {
-                "src": "/gallery/images/img-60.jpeg",
+                "src": "/gallery/images/img-55.jpeg",
                 "caption": "Classroom and campus bonds"
             },
             {
-                "src": "/gallery/images/img-61.jpeg",
+                "src": "/gallery/images/img-56.jpeg",
                 "caption": "Memorable school day"
             },
             {
-                "src": "/gallery/images/img-62.jpeg",
+                "src": "/gallery/images/img-57.jpeg",
                 "caption": "Together in learning and joy"
             },
             {
-                "src": "/gallery/images/img-63.jpeg",
+                "src": "/gallery/images/img-58.jpeg",
                 "caption": "DPS family moments"
             },
             {
-                "src": "/gallery/images/img-64.jpeg",
+                "src": "/gallery/images/img-59.jpeg",
                 "caption": "Precious school memories"
             },
             {
-                "src": "/gallery/images/img-65.jpeg",
+                "src": "/gallery/images/img-60.jpeg",
                 "caption": "Smiles that stay forever"
             }
         ],

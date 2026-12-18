@@ -37,7 +37,7 @@ const features = [
         icon: Target,
         title: "Individual Attention",
         description: "Maintaining an optimal student-teacher ratio to focus on the emotional and academic needs of every individual.",
-        iconClass: "bg-violet-100 text-violet-600"
+        iconClass: "bg-sky-100 text-sky-600"
     }
 ]
 
