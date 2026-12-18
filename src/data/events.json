@@ -61,6 +61,34 @@
             {
                 "src": "/gallery/images/img-43.png",
                 "caption": "Regular Yoga classes"
+            },
+            {
+                "src": "/gallery/images/img-44.jpg",
+                "caption": "Independence Day celebration"
+            },
+            {
+                "src": "/gallery/images/img-48.jpeg",
+                "caption": "Independence Day celebration"
+            },
+            {
+                "src": "/gallery/images/img-49.jpeg",
+                "caption": "Independence Day celebration"
+            },
+            {
+                "src": "/gallery/images/img-46.jpeg",
+                "caption": "School activities"
+            },
+            {
+                "src": "/gallery/images/img-51.jpeg",
+                "caption": "School activities"
+            },
+            {
+                "src": "/gallery/images/img-53.jpeg",
+                "caption": "School activities"
+            },
+            {
+                "src": "/gallery/images/img-54.jpeg",
+                "caption": "School activities"
             }
         ],
         "featured": true
@@ -179,12 +207,8 @@
                 "caption": "Annual Teacher's Day celebration"
             },
             {
-                "src": "/gallery/images/img-7.jpeg",
-                "caption": "Honoring our teachers"
-            },
-            {
-                "src": "/gallery/images/img-38.jpg",
-                "caption": "Teacher's Day memories"
+                "src": "/gallery/images/img-56.jpeg",
+                "caption": "Teacher's Day celebration"
             }
         ],
         "featured": false
@@ -223,6 +247,71 @@
             {
                 "src": "/gallery/images/img-8.jpeg",
                 "caption": "Farewell memories with batch 2023-24"
+            }
+        ],
+        "featured": false
+    },
+    {
+        "id": 9,
+        "title": "Moments Together",
+        "category": "Events",
+        "date": "Academic Year",
+        "time": "During School Hours",
+        "location": "In School",
+        "description": "Cherished moments of togetherness, smiles, and shared memories among students and teachers at Decent Public School.",
+        "image": "/gallery/images/img-44.jpg",
+        "images": [
+            {
+                "src": "/gallery/images/img-44.jpg",
+                "caption": "Moments together at school"
+            },
+            {
+                "src": "/gallery/images/img-45.png",
+                "caption": "Shared smiles and camaraderie"
+            },
+            {
+                "src": "/gallery/images/img-47.jpeg",
+                "caption": "Campus memories together"
+            },
+            {
+                "src": "/gallery/images/img-49.jpeg",
+                "caption": "Celebrating together"
+            },
+            {
+                "src": "/gallery/images/img-57.jpeg",
+                "caption": "Moments together"
+            },
+            {
+                "src": "/gallery/images/img-58.jpeg",
+                "caption": "Joyful school moments"
+            },
+            {
+                "src": "/gallery/images/img-59.jpeg",
+                "caption": "Students and friends together"
+            },
+            {
+                "src": "/gallery/images/img-60.jpeg",
+                "caption": "Classroom and campus bonds"
+            },
+            {
+                "src": "/gallery/images/img-61.jpeg",
+                "caption": "Memorable school day"
+            },
+            {
+                "src": "/gallery/images/img-62.jpeg",
+                "caption": "Together in learning and joy"
+            },
+            {
+                "src": "/gallery/images/img-63.jpeg",
+                "caption": "DPS family moments"
+            },
+            {
+                "src": "/gallery/images/img-64.jpeg",
+                "caption": "Precious school memories"
+            },
+            {
+                "src": "/gallery/images/img-65.jpeg",
+                "caption": "Smiles that stay forever"
             }
         ],
         "featured": false
