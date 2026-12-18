@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion"],
+    optimizePackageImports: ["lucide-react"],
+    inlineCss: true,
   },
 
   // Security: Hide the "X-Powered-By: Next.js" header
@@ -129,7 +130,7 @@ const nextConfig: NextConfig = {
   // Image optimization configuration
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 95, 100],
+    qualities: [75, 85, 90, 95, 100],
     remotePatterns: [
       {
         protocol: 'https',

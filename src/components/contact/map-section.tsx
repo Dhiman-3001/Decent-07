@@ -1,13 +1,5 @@
-"use client"
-
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { MapPin, Navigation, MessageCircle, Youtube, Instagram, Facebook, Pencil } from "lucide-react"
+import { MapPin, Navigation, MessageCircle, Youtube, Instagram, Facebook } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { SectionHeader } from "@/components/shared/section-header"
 
 interface MapContactData {
@@ -43,47 +35,8 @@ const defaultMapData: MapContactData = {
   facebookVisible: true,
 }
 
-type ModalType = "socials" | "whatsapp" | "location" | null
-
 export function MapSection() {
-  const [data, setData] = useState<MapContactData>(defaultMapData)
-  const [activeModal, setActiveModal] = useState<ModalType>(null)
-  const [draft, setDraft] = useState<MapContactData>(defaultMapData)
-  const [isSaving, setIsSaving] = useState(false)
-
-  useEffect(() => {
-    fetch('/api/admin/content?section=contact&subsection=map', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((loaded) => {
-        if (loaded) setData({ ...defaultMapData, ...loaded })
-      })
-      .catch(() => {})
-  }, [])
-
-  const openModal = (type: Exclude<ModalType, null>) => {
-    setDraft(data)
-    setActiveModal(type)
-  }
-
-  const saveDraft = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSaving(true)
-    setData(draft)
-    try {
-      await fetch('/api/admin/content', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          section: 'contact',
-          subsection: 'map',
-          data: draft,
-        }),
-      })
-      setActiveModal(null)
-    } finally {
-      setIsSaving(false)
-    }
-  }
+  const data = defaultMapData
 
   const contact1 = data.whatsappNumbers[0] || "+91 60027 17101"
   const contact2 = data.whatsappNumbers[1] || "+91 69008 25830"
@@ -149,12 +102,7 @@ export function MapSection() {
 
           <div className="grid lg:grid-cols-2 gap-6 items-stretch">
             {/* WhatsApp Support Card */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="relative group h-full bg-green-600 rounded-3xl p-7 sm:p-8 shadow-lg flex flex-col justify-between text-white cursor-pointer"
-            >
+            <div className="relative group h-full bg-green-600 rounded-3xl p-7 sm:p-8 shadow-lg flex flex-col justify-between text-white cursor-pointer">
               <div>
                 <div className="flex items-center gap-3 mb-4 pr-10">
                   <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -197,15 +145,10 @@ export function MapSection() {
                   </Button>
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Our Location Card */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="relative group h-full bg-white rounded-3xl p-7 sm:p-8 shadow-lg border border-slate-200 flex flex-col justify-between cursor-pointer"
-            >
+            <div className="relative group h-full bg-white rounded-3xl p-7 sm:p-8 shadow-lg border border-slate-200 flex flex-col justify-between cursor-pointer">
               <div>
                 <div className="flex items-center gap-3 mb-4 pr-10">
                   <div className="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
@@ -258,187 +201,11 @@ export function MapSection() {
                   </Button>
                 </a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Centered Edit Modals */}
-      <Dialog open={activeModal !== null} onOpenChange={(open) => !open && setActiveModal(null)}>
-        <DialogContent className="sm:max-w-lg bg-white text-slate-900 border-slate-200 rounded-2xl p-6 shadow-2xl">
-          <DialogHeader className="border-b border-slate-100 pb-3">
-            <DialogTitle className="font-sans text-lg font-bold text-slate-900">
-              {activeModal === "socials" && "Edit Social Media Links"}
-              {activeModal === "whatsapp" && "Edit WhatsApp Contacts"}
-              {activeModal === "location" && "Edit Campus Location"}
-            </DialogTitle>
-          </DialogHeader>
-
-          <form onSubmit={saveDraft} className="space-y-4 mt-2">
-            {activeModal === "socials" && (
-              <div className="space-y-4">
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="yt-url">YouTube URL</Label>
-                    <label className="flex items-center gap-2 text-xs cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={draft.youtubeVisible}
-                        onChange={(e) => setDraft({ ...draft, youtubeVisible: e.target.checked })}
-                      />
-                      <span>Show</span>
-                    </label>
-                  </div>
-                  <Input
-                    id="yt-url"
-                    type="url"
-                    value={draft.youtubeUrl}
-                    onChange={(e) => setDraft({ ...draft, youtubeUrl: e.target.value })}
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="ig-url">Instagram URL</Label>
-                    <label className="flex items-center gap-2 text-xs cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={draft.instagramVisible}
-                        onChange={(e) => setDraft({ ...draft, instagramVisible: e.target.checked })}
-                      />
-                      <span>Show</span>
-                    </label>
-                  </div>
-                  <Input
-                    id="ig-url"
-                    type="url"
-                    value={draft.instagramUrl}
-                    onChange={(e) => setDraft({ ...draft, instagramUrl: e.target.value })}
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="fb-url">Facebook URL</Label>
-                    <label className="flex items-center gap-2 text-xs cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={draft.facebookVisible}
-                        onChange={(e) => setDraft({ ...draft, facebookVisible: e.target.checked })}
-                      />
-                      <span>Show</span>
-                    </label>
-                  </div>
-                  <Input
-                    id="fb-url"
-                    type="url"
-                    value={draft.facebookUrl}
-                    onChange={(e) => setDraft({ ...draft, facebookUrl: e.target.value })}
-                  />
-                </div>
-              </div>
-            )}
-
-            {activeModal === "whatsapp" && (
-              <div className="space-y-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="wa-1">School Office Contact 1</Label>
-                  <Input
-                    id="wa-1"
-                    value={draft.whatsappNumbers[0] || ""}
-                    onChange={(e) =>
-                      setDraft({
-                        ...draft,
-                        whatsappNumbers: [e.target.value, draft.whatsappNumbers[1] || ""],
-                      })
-                    }
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="wa-2">School Office Contact 2</Label>
-                  <Input
-                    id="wa-2"
-                    value={draft.whatsappNumbers[1] || ""}
-                    onChange={(e) =>
-                      setDraft({
-                        ...draft,
-                        whatsappNumbers: [draft.whatsappNumbers[0] || "", e.target.value],
-                      })
-                    }
-                    required
-                  />
-                </div>
-              </div>
-            )}
-
-            {activeModal === "location" && (
-              <div className="space-y-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="loc-name">School Name</Label>
-                  <Input
-                    id="loc-name"
-                    value={draft.schoolName}
-                    onChange={(e) => setDraft({ ...draft, schoolName: e.target.value })}
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="loc-addr">Address Lines (one per line)</Label>
-                  <Textarea
-                    id="loc-addr"
-                    value={draft.addressLines.join('\n')}
-                    onChange={(e) =>
-                      setDraft({
-                        ...draft,
-                        addressLines: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
-                      })
-                    }
-                    rows={3}
-                    className="resize-none bg-slate-50 border-slate-200 text-slate-900"
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="loc-lm">Key Landmarks (one per line)</Label>
-                  <Textarea
-                    id="loc-lm"
-                    value={draft.landmarks.join('\n')}
-                    onChange={(e) =>
-                      setDraft({
-                        ...draft,
-                        landmarks: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
-                      })
-                    }
-                    rows={3}
-                    className="resize-none bg-slate-50 border-slate-200 text-slate-900"
-                    required
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="loc-maps">Google Maps Navigation URL</Label>
-                  <Input
-                    id="loc-maps"
-                    type="url"
-                    value={draft.mapsUrl}
-                    onChange={(e) => setDraft({ ...draft, mapsUrl: e.target.value })}
-                    required
-                  />
-                </div>
-              </div>
-            )}
-
-            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-              <Button type="button" variant="outline" onClick={() => setActiveModal(null)} className="cursor-pointer">
-                Cancel
-              </Button>
-              <Button type="submit" disabled={isSaving} className="cursor-pointer">
-                {isSaving ? "Saving..." : "Save Changes"}
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

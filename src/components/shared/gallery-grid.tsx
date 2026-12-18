@@ -2,7 +2,6 @@
 
 import NextImage from "next/image"
 import { useState, useEffect, useMemo, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
 import { Image as ImageIcon, Video, X, Maximize2, Play, ChevronDown, ExternalLink, Loader2 } from "lucide-react"
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -32,6 +31,12 @@ type GalleryItem = {
     }
 }
 
+function optimizeCloudinaryImage(url: string): string {
+    if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url
+    if (url.includes("/upload/f_auto") || url.includes("/upload/q_")) return url
+    return url.replace("/upload/", "/upload/f_auto,q_auto:best/")
+}
+
 export function GalleryGrid() {
     const router = useRouter()
     const pathname = usePathname()
@@ -39,8 +44,7 @@ export function GalleryGrid() {
 
     const [activeCategory, setActiveCategory] = useState(searchParams.get("category") || "Images")
     const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null)
-    const [items, setItems] = useState<GalleryItem[]>(galleryData as GalleryItem[])
-    const [isLoading, setIsLoading] = useState(true)
+    const [items] = useState<GalleryItem[]>(galleryData as GalleryItem[])
 
     // Video Player State
     const [videoQuality, setVideoQuality] = useState("1080")
@@ -60,19 +64,14 @@ export function GalleryGrid() {
         return { images, videos }
     }, [items])
 
-    useEffect(() => {
-        fetchItems()
-    }, [])
-
-    // Reset video state when opening new item
-    useEffect(() => {
-        if (selectedItem) {
-            setVideoQuality("1080")
-            setSavedTime(0)
-            setIsBuffering(true)
-            setLoadingProgress(0)
-        }
-    }, [selectedItem])
+    // Open item and reset video player state synchronously on user click
+    const openItem = (item: GalleryItem) => {
+        setSelectedItem(item)
+        setVideoQuality("1080")
+        setSavedTime(0)
+        setIsBuffering(true)
+        setLoadingProgress(0)
+    }
 
     // Better buffering check interval
     useEffect(() => {
@@ -108,20 +107,6 @@ export function GalleryGrid() {
         setCurrentPage(1)
         setShowingMore(false)
         router.replace(`${pathname}?category=${category}&page=1`, { scroll: false })
-    }
-
-    const fetchItems = async () => {
-        try {
-            const res = await fetch('/api/admin/gallery', { cache: 'no-store' })
-            if (res.ok) {
-                const data = await res.json()
-                setItems(data)
-            }
-        } catch (e) {
-            console.error(e)
-        } finally {
-            setIsLoading(false)
-        }
     }
 
     // Filter and paginate items
@@ -169,10 +154,6 @@ export function GalleryGrid() {
         router.replace(`${pathname}?category=${activeCategory}&page=${page}`, { scroll: false })
     }
 
-    if (isLoading) {
-        return <div className="py-24 flex justify-center"><Loader2 className="animate-spin text-muted-foreground" /></div>
-    }
-
     return (
         <section className="py-24">
             <div className="container mx-auto px-4 lg:px-8">
@@ -188,7 +169,7 @@ export function GalleryGrid() {
                                     "px-8 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer",
                                     activeCategory === category
                                         ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-105"
-                                        : "bg-muted dark:bg-card/40 text-muted-foreground hover:bg-muted/80 dark:hover:bg-card/60 border border-border/40"
+                                        : "bg-muted text-muted-foreground hover:bg-muted/80 border border-border/40"
                                 )}
                             >
                                 {category}
@@ -205,41 +186,35 @@ export function GalleryGrid() {
                 </div>
 
                 {/* Gallery Grid */}
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={activeCategory}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.3 }}
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
-                    >
-                        {displayedItems.map((item, index) => (
-                            <motion.div
-                                key={item.id}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.3, delay: Math.min(index * 0.02, 0.5) }}
-                                className="group relative aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer"
-                                onClick={() => setSelectedItem(item)}
-                            >
+                <div
+                    key={activeCategory}
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+                >
+                    {displayedItems.map((item) => (
+                        <div
+                            key={item.id}
+                            className="group relative aspect-square rounded-2xl overflow-hidden bg-slate-100 cursor-pointer"
+                            onClick={() => openItem(item)}
+                        >
                                 {item.cloudinary_url ? (
                                     item.type === "image" ? (
                                         <NextImage
-                                            src={item.cloudinary_url}
+                                            src={optimizeCloudinaryImage(item.cloudinary_url)}
                                             alt={item.title}
                                             fill
-                                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                            quality={85}
+                                            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
                                             className="object-cover transition-transform duration-500 group-hover:scale-110"
                                         />
                                     ) : (
                                         <div className="relative w-full h-full">
                                             {/* Generate a thumbnail from Cloudinary video by changing extension to .jpg */}
                                             <NextImage
-                                                src={item.cloudinary_url.replace(/\.[^/.]+$/, ".jpg")}
+                                                src={optimizeCloudinaryImage(item.cloudinary_url).replace(/\.[^/.]+$/, ".jpg")}
                                                 alt={item.title}
                                                 fill
-                                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                                quality={85}
+                                                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
                                                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                                             />
                                             <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-opacity duration-300 group-hover:opacity-0">
@@ -250,7 +225,7 @@ export function GalleryGrid() {
                                         </div>
                                     )
                                 ) : (
-                                    <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-800/50 text-slate-400 gap-2">
+                                    <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400 gap-2">
                                         <ImageIcon className="w-8 h-8 opacity-20" />
                                         <span className="text-[10px] font-medium uppercase tracking-wider opacity-50">Coming Soon</span>
                                     </div>
@@ -272,10 +247,9 @@ export function GalleryGrid() {
                                         {item.type === "image" ? <ImageIcon className="w-4 h-4" /> : <Video className="w-4 h-4" />}
                                     </div>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
-                    </motion.div>
-                </AnimatePresence>
+                    </div>
 
                 {/* Show More Button (within current page) */}
                 {canShowMore && (
@@ -337,97 +311,84 @@ export function GalleryGrid() {
             </div>
 
             {/* Lightbox */}
-            <AnimatePresence>
-                {selectedItem && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] bg-black/95 overflow-y-auto"
-                        data-lenis-prevent
-                        onClick={() => setSelectedItem(null)}
-                    >
-                        <div className="min-h-full w-full flex items-center justify-center p-4 md:p-8">
-                            <button
-                                className="fixed top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors z-[110] cursor-pointer"
-                                onClick={(e) => {
-                                    e.stopPropagation()
-                                    setSelectedItem(null)
-                                }}
-                            >
-                                <X className="w-5 h-5" />
-                            </button>
+            {selectedItem && (
+                <div
+                    className="fixed inset-0 z-[100] bg-black/95 overflow-y-auto"
+                    data-lenis-prevent
+                    onClick={() => setSelectedItem(null)}
+                >
+                    <div className="min-h-full w-full flex items-center justify-center p-4 md:p-8">
+                        <button
+                            className="fixed top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors z-[110] cursor-pointer"
+                            onClick={(e) => {
+                                e.stopPropagation()
+                                setSelectedItem(null)
+                            }}
+                        >
+                            <X className="w-5 h-5" />
+                        </button>
 
-                            <motion.div
-                                initial={{ scale: 0.9, opacity: 0, y: 20 }}
-                                animate={{ scale: 1, opacity: 1, y: 0 }}
-                                exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                                transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                                className="relative w-full max-w-6xl my-auto"
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                {selectedItem.type === "image" ? (
-                                    // Image Lightbox - Simple centered view
-                                    <div className="flex flex-col items-center w-full h-[80vh] relative">
-                                        <NextImage
-                                            src={selectedItem.cloudinary_url}
-                                            alt={selectedItem.title}
-                                            fill
-                                            className="object-contain rounded-2xl shadow-2xl"
-                                        />
-                                        <div className="mt-6 text-center">
-                                            <h3 className="text-white text-xl font-semibold">{selectedItem.title}</h3>
-                                            {selectedItem.description && (
-                                                <p className="text-white/60 text-sm mt-2 max-w-2xl">{selectedItem.description}</p>
-                                            )}
-                                        </div>
+                        <div
+                            className="relative w-full max-w-6xl my-auto"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            {selectedItem.type === "image" ? (
+                                // Image Lightbox - Simple centered view
+                                <div className="flex flex-col items-center w-full h-[80vh] relative">
+                                    <NextImage
+                                        src={optimizeCloudinaryImage(selectedItem.cloudinary_url)}
+                                        alt={selectedItem.title}
+                                        fill
+                                        sizes="92vw"
+                                        quality={90}
+                                        className="object-contain rounded-2xl shadow-2xl"
+                                    />
+                                    <div className="mt-6 text-center">
+                                        <h3 className="text-white text-xl font-semibold">{selectedItem.title}</h3>
+                                        {selectedItem.description && (
+                                            <p className="text-white/60 text-sm mt-2 max-w-2xl">{selectedItem.description}</p>
+                                        )}
                                     </div>
-                                ) : (
-                                    // Video Lightbox - Premium Two-Column Layout
-                                    <div className="flex flex-col gap-4">
-                                        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-                                            {/* Left Column - Video Player */}
-                                            <div className="lg:col-span-3 bg-black/60 relative flex items-center justify-center h-[50vh] lg:h-[75vh] w-full max-w-full rounded-3xl overflow-hidden border border-white/10 group/video">
-                                                {(() => {
-                                                    const optimizedUrl = selectedItem.cloudinary_url.replace(
-                                                        '/video/upload/',
-                                                        `/video/upload/f_mp4,vc_h264,q_auto,h_${videoQuality},c_limit/`
-                                                    ).replace(/\.[^/.]+$/, '.mp4');
+                                </div>
+                            ) : (
+                                // Video Lightbox - Premium Two-Column Layout
+                                <div className="flex flex-col gap-4">
+                                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                                        {/* Left Column - Video Player */}
+                                        <div className="lg:col-span-3 bg-black/60 relative flex items-center justify-center h-[50vh] lg:h-[75vh] w-full max-w-full rounded-3xl overflow-hidden border border-white/10 group/video">
+                                            {(() => {
+                                                const optimizedUrl = selectedItem.cloudinary_url.replace(
+                                                    '/video/upload/',
+                                                    `/video/upload/f_mp4,vc_h264,q_auto:best,h_${videoQuality},c_limit/`
+                                                ).replace(/\.[^/.]+$/, '.mp4');
 
-                                                    return (
-                                                        <>
-                                                            {/* Loading Overlay with Progress */}
-                                                            <AnimatePresence>
-                                                                {isBuffering && (
-                                                                    <motion.div
-                                                                        initial={{ opacity: 0 }}
-                                                                        animate={{ opacity: 1 }}
-                                                                        exit={{ opacity: 0 }}
-                                                                        className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/80"
-                                                                    >
-                                                                        {/* Video Poster/Thumbnail Background while loading */}
-                                                                        <div className="absolute inset-0 opacity-20 bg-center bg-cover blur-md"
-                                                                            style={{
-                                                                                backgroundImage: `url(${selectedItem.cloudinary_url.replace(/\.[^/.]+$/, ".jpg")})`
-                                                                            }}
-                                                                        />
+                                                return (
+                                                    <>
+                                                        {/* Loading Overlay with Progress */}
+                                                        {isBuffering && (
+                                                            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/80">
+                                                                {/* Video Poster/Thumbnail Background while loading */}
+                                                                <div className="absolute inset-0 opacity-20 bg-center bg-cover blur-md"
+                                                                    style={{
+                                                                        backgroundImage: `url(${selectedItem.cloudinary_url.replace(/\.[^/.]+$/, ".jpg")})`
+                                                                    }}
+                                                                />
 
-                                                                        <div className="relative z-10 flex flex-col items-center gap-3">
-                                                                            <div className="relative">
-                                                                                <Loader2 className="w-10 h-10 text-primary animate-spin" />
-                                                                                <div className="absolute inset-0 flex items-center justify-center">
-                                                                                    <span className="text-[8px] font-bold text-white/50">
-                                                                                        {Math.round(loadingProgress)}%
-                                                                                    </span>
-                                                                                </div>
-                                                                            </div>
-                                                                            <span className="text-white/60 text-xs font-medium tracking-widest uppercase animate-pulse">
-                                                                                Buffering Video
+                                                                <div className="relative z-10 flex flex-col items-center gap-3">
+                                                                    <div className="relative">
+                                                                        <Loader2 className="w-10 h-10 text-primary animate-spin" />
+                                                                        <div className="absolute inset-0 flex items-center justify-center">
+                                                                            <span className="text-[8px] font-bold text-white/50">
+                                                                                {Math.round(loadingProgress)}%
                                                                             </span>
                                                                         </div>
-                                                                    </motion.div>
-                                                                )}
-                                                            </AnimatePresence>
+                                                                    </div>
+                                                                    <span className="text-white/60 text-xs font-medium tracking-widest uppercase animate-pulse">
+                                                                        Buffering Video
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        )}
 
                                                             <video
                                                                 ref={videoRef}
@@ -584,11 +545,10 @@ export function GalleryGrid() {
                                         )}
                                     </div>
                                 )}
-                            </motion.div>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    </div>
+                </div>
+            )}
         </section >
     )
 }

@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import {
   FileText,
   ClipboardCheck,
@@ -60,13 +57,9 @@ export function AdmissionProcess() {
 
             {/* Steps */}
             <div className="space-y-8">
-              {steps.map((step, index) => (
-                <motion.div
+              {steps.map((step) => (
+                <div
                   key={step.step}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
                   className="relative flex gap-6"
                 >
                   {/* Step Number */}
@@ -90,7 +83,7 @@ export function AdmissionProcess() {
                       {step.description}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

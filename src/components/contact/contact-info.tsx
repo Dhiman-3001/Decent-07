@@ -1,7 +1,5 @@
 "use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
 import { MapPin, Phone, Mail, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -71,13 +69,9 @@ export function ContactInfo() {
     <section className="pt-12 pb-20 bg-white relative">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {contactDetails.map((item, index) => (
-            <motion.div
+          {contactDetails.map((item) => (
+            <div
               key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
               className="relative group bg-white hover:bg-slate-50/80 transition-colors duration-300 rounded-2xl p-6 shadow-md shadow-slate-200/70 text-center border border-slate-300 hover:border-blue-400 cursor-pointer"
             >
               <div className={`w-14 h-14 mx-auto rounded-xl flex items-center justify-center mb-4 border ${item.bgClass} ${item.borderClass}`}>
@@ -102,7 +96,7 @@ export function ContactInfo() {
                   </Button>
                 </a>
               )}
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Baby, BookOpen, GraduationCap, Info } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
 import { cn } from "@/lib/utils"
@@ -76,14 +73,10 @@ export function AcademicSections() {
         />
 
         <div className="grid md:grid-cols-3 gap-6 mt-12">
-          {sections.map((section, index) => (
-            <motion.div
+          {sections.map((section) => (
+            <div
               key={section.id}
               id={section.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: index * 0.08 }}
               className="bg-white rounded-2xl border border-slate-200 shadow-md shadow-slate-200/50 overflow-hidden flex flex-col min-h-[380px] cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:border-blue-300 transition-all duration-200"
             >
               <div className="px-8 py-9 sm:px-9 sm:py-10 flex flex-col flex-1 justify-between space-y-6">
@@ -120,7 +113,7 @@ export function AcademicSections() {
                   </ul>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

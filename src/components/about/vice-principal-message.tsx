@@ -1,9 +1,6 @@
-"use client"
-
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
 import { Quote } from "lucide-react"
 import Image from "next/image"
+import facultyData from "@/data/faculty.json"
 
 interface FacultyMember {
     id: string
@@ -13,32 +10,14 @@ interface FacultyMember {
     cloudinary_url: string
 }
 
+function optimizeCloudinary(url: string): string {
+    if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url
+    if (url.includes("/upload/f_auto") || url.includes("/upload/q_")) return url
+    return url.replace("/upload/", "/upload/f_auto,q_auto:best/")
+}
+
 export function VicePrincipalMessage() {
-    const [member, setMember] = useState<FacultyMember | null>(null)
-    const [isLoading, setIsLoading] = useState(true)
-
-    useEffect(() => {
-        fetchVicePrincipal()
-    }, [])
-
-    const fetchVicePrincipal = async () => {
-        try {
-            const res = await fetch('/api/faculty', { cache: 'no-store' })
-            if (res.ok) {
-                const data: FacultyMember[] = await res.json()
-                const vp = data.find(m => m.id === 'vice-principal')
-                if (vp) setMember(vp)
-            }
-        } catch (error) {
-            console.error("Failed to load vice principal message:", error)
-        } finally {
-            setIsLoading(false)
-        }
-    }
-
-    if (isLoading) {
-        return <div className="py-24 flex justify-center"><div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" /></div>
-    }
+    const member = (facultyData as FacultyMember[]).find((m) => m.id === "vice-principal")
 
     if (!member) return null
 
@@ -62,12 +41,7 @@ export function VicePrincipalMessage() {
                         </div>
 
                         {/* Content (Left) */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="lg:col-span-3 order-2 lg:order-1"
-                        >
+                        <div className="lg:col-span-3 order-2 lg:order-1">
                             <div className="hidden lg:block">
                                 <span className="inline-block px-4 py-1.5 rounded-full bg-orange-500/10 text-orange-600 text-sm font-medium mb-4">
                                     Vice Principal&apos;s Message
@@ -103,25 +77,20 @@ export function VicePrincipalMessage() {
                                     {member.role}, <span className="text-orange-500">Decent Public School</span>
                                 </p>
                             </div>
-                        </motion.div>
+                        </div>
 
                         {/* Image (Right) */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="lg:col-span-2 order-1 lg:order-2"
-                        >
+                        <div className="lg:col-span-2 order-1 lg:order-2">
                             <div className="relative">
-                                <div className="aspect-[3/4] rounded-3xl bg-linear-to-br from-orange-50 to-white dark:from-card dark:to-card/80 overflow-hidden shadow-2xl border border-border/50 relative">
+                                <div className="aspect-[3/4] rounded-3xl bg-linear-to-br from-orange-50 to-white overflow-hidden shadow-2xl border border-border/50 relative">
                                     {member.cloudinary_url ? (
                                         <Image
-                                            src={member.cloudinary_url}
+                                            src={optimizeCloudinary(member.cloudinary_url)}
                                             alt={`${member.name} - ${member.role}`}
                                             fill
+                                            quality={90}
                                             className="object-cover object-top hover:scale-105 transition-transform duration-700"
-                                            priority
-                                            sizes="(max-width: 768px) 100vw, 400px"
+                                            sizes="(max-width: 768px) 92vw, 400px"
                                         />
                                     ) : (
                                         <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400 gap-2">
@@ -132,7 +101,7 @@ export function VicePrincipalMessage() {
                                 <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-orange-500/5 rounded-3xl -z-10 blur-2xl" />
                                 <div className="absolute -top-6 -left-6 w-32 h-32 bg-rose-500/5 rounded-3xl -z-10 blur-2xl" />
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
                 </div>
             </div>

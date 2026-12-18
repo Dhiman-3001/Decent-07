@@ -1,11 +1,6 @@
-"use client"
-
-import { useState, useEffect, useCallback } from "react"
-import { motion, Variants, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { SectionHeader } from "@/components/shared/section-header"
-import { Loader2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import facultyData from "@/data/faculty.json"
 
 interface FacultyMember {
     id: string
@@ -15,110 +10,20 @@ interface FacultyMember {
     cloudinary_url: string
 }
 
-const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: { staggerChildren: 0.12, delayChildren: 0.2 }
-    }
-}
-
-const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-        opacity: 1, y: 0,
-        transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
-    }
+function optimizeCloudinary(url: string): string {
+    if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url
+    if (url.includes("/upload/f_auto") || url.includes("/upload/q_")) return url
+    return url.replace("/upload/", "/upload/f_auto,q_auto:best/")
 }
 
 export function FacultySection() {
-    const [faculty, setFaculty] = useState<FacultyMember[]>([])
-    const [isLoading, setIsLoading] = useState(true)
+    const faculty = facultyData as FacultyMember[]
 
-    // Modal states
-    const [showAddModal, setShowAddModal] = useState(false)
-    const [editItem, setEditItem] = useState<FacultyMember | null>(null)
-    const [deleteConfirm, setDeleteConfirm] = useState<FacultyMember | null>(null)
-    const [isDeleting, setIsDeleting] = useState(false)
-
-    const fetchFaculty = useCallback(async () => {
-        try {
-            const res = await fetch('/api/faculty', { cache: 'no-store' })
-            if (res.ok) {
-                const data = await res.json()
-                if (data && Array.isArray(data)) setFaculty(data)
-            }
-        } catch (error) {
-            console.error("Failed to load faculty:", error)
-        } finally {
-            setIsLoading(false)
-        }
-    }, [])
-
-    useEffect(() => {
-        fetchFaculty()
-    }, [fetchFaculty])
-
-    const handleDelete = async () => {
-        if (!deleteConfirm) return
-
-        const target = deleteConfirm
-        setIsDeleting(true)
-        try {
-            const headers: Record<string, string> = {
-                'Content-Type': 'application/json',
-            }
-
-            const response = await fetch('/api/faculty/delete', {
-                method: 'DELETE',
-                headers,
-                body: JSON.stringify({
-                    id: target.id,
-                    cloudinary_url: target.cloudinary_url
-                })
-            })
-
-            if (response.ok) {
-                setFaculty((prev) => prev.filter((item) => item.id !== target.id))
-                setDeleteConfirm(null)
-            } else {
-                const data = await response.json()
-                alert(data.error || 'Failed to delete')
-            }
-        } catch (error) {
-            console.error('Delete error:', error)
-            alert('Failed to delete faculty member')
-        } finally {
-            setIsDeleting(false)
-        }
-    }
-
-    const handleEdit = (member: FacultyMember) => {
-        setEditItem(member)
-        setShowAddModal(true)
-    }
-
-    const handleModalSuccess = (savedItem?: FacultyMember) => {
-        if (savedItem) {
-            setFaculty((prev) => {
-                const exists = prev.some((m) => m.id === savedItem.id)
-                if (exists) {
-                    return prev.map((m) => (m.id === savedItem.id ? savedItem : m))
-                }
-                return [...prev, savedItem]
-            })
-        } else {
-            fetchFaculty()
-        }
-        setEditItem(null)
-    }
-
-    // Get image source - strictly Cloudinary only
+    // Get image source - strictly Cloudinary only with f_auto,q_auto:best
     const getImageSrc = (member: FacultyMember) => {
         if (member.cloudinary_url && member.cloudinary_url.length > 0) {
-            return member.cloudinary_url
+            return optimizeCloudinary(member.cloudinary_url)
         }
-        // No fallbacks to local code, use a generic placeholder or handled by component
         return ""
     }
 
@@ -129,10 +34,6 @@ export function FacultySection() {
     const leadFaculty = filteredFaculty.find(m => m.role === "Academic Coordinator")
     // Other faculty members shown side by side
     const otherFaculty = filteredFaculty.filter(m => m.role !== "Academic Coordinator")
-
-    if (isLoading) {
-        return <div className="py-24 flex justify-center"><Loader2 className="animate-spin text-muted-foreground" /></div>
-    }
 
     return (
         <section className="py-32 bg-slate-50/50 overflow-hidden text-blue-900 relative">
@@ -148,12 +49,7 @@ export function FacultySection() {
                 {/* Lead Faculty */}
                 {leadFaculty && (
                     <div className="mt-20 sm:mt-32 max-w-6xl mx-auto">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="group bg-white rounded-4xl sm:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_-15px_rgba(15,23,42,0.1)] border border-slate-100 ring-1 ring-slate-100/50 relative hover:scale-[1.02] transition-transform duration-200 cursor-pointer"
-                        >
+                        <div className="group bg-white rounded-4xl sm:rounded-[3rem] overflow-hidden shadow-[0_20px_60px_-15px_rgba(15,23,42,0.1)] border border-slate-100 ring-1 ring-slate-100/50 relative hover:scale-[1.02] transition-transform duration-200 cursor-pointer">
                             <div className="grid lg:grid-cols-5 items-stretch">
                                 <div className="lg:col-span-2 relative aspect-[4/3] lg:aspect-square">
                                     {getImageSrc(leadFaculty) ? (
@@ -194,22 +90,15 @@ export function FacultySection() {
                                     </div>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
                 )}
 
                 {/* Other Faculty Grid */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-100px" }}
-                    className="flex flex-wrap justify-center gap-x-4 sm:gap-x-10 gap-y-20 sm:gap-y-36 mt-28 sm:mt-40"
-                >
+                <div className="flex flex-wrap justify-center gap-x-4 sm:gap-x-10 gap-y-20 sm:gap-y-36 mt-28 sm:mt-40">
                     {otherFaculty.map((member, index) => (
-                        <motion.div
+                        <div
                             key={member.id}
-                            variants={itemVariants}
                             className="group relative w-[calc(50%-1rem)] sm:w-[calc(50%-2.5rem)] lg:w-[calc(33.33%-2.5rem)] xl:w-[calc(25%-2.5rem)] min-w-[150px] hover:scale-[1.02] transition-transform duration-200 cursor-pointer"
                         >
                             {/* Numbering */}
@@ -268,9 +157,9 @@ export function FacultySection() {
                                     </div>
                                 </div>
                             </div>
-                        </motion.div>
+                        </div>
                     ))}
-                </motion.div>
+                </div>
             </div>
 
         </section>

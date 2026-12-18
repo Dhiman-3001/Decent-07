@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import {
   Lightbulb,
   Users,
@@ -55,15 +52,10 @@ export function TeachingMethodology() {
         />
 
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6 mt-8 sm:mt-16">
-          {methods.map((method, index) => (
-            <motion.div
+          {methods.map((method) => (
+            <div
               key={method.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="bg-white rounded-xl sm:rounded-2xl p-2 sm:p-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 text-center border border-slate-100 flex flex-col h-full"
+              className="bg-white rounded-xl sm:rounded-2xl p-2 sm:p-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-center border border-slate-100 flex flex-col h-full"
             >
               <div className="w-8 h-8 sm:w-14 sm:h-14 mx-auto rounded-lg sm:rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 flex items-center justify-center mb-2 sm:mb-4 flex-shrink-0">
                 <method.icon className="w-4 h-4 sm:w-7 sm:h-7 text-white" />
@@ -74,7 +66,7 @@ export function TeachingMethodology() {
               <p className="text-[10px] sm:text-sm text-slate-600 leading-tight sm:leading-relaxed line-clamp-3 sm:line-clamp-none">
                 {method.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

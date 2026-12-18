@@ -1,15 +1,11 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
-import Image from "next/image"
-import { useRouter, usePathname } from "next/navigation"
-import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, Sun, Moon } from "lucide-react"
-import { useTheme } from "next-themes"
+import { usePathname } from "next/navigation"
+import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import dpsLogo from "../../../public/School-app/dps_logo.png"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -24,74 +20,92 @@ const navLinks = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const sentinelRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", handleScroll, { passive: true })
+    const sentinel = sentinelRef.current
+    if (!sentinel) return
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      { threshold: 0 }
+    )
+    observer.observe(sentinel)
+
+    return () => observer.disconnect()
   }, [])
 
   const displayedLinks = navLinks
+  const isLightHeader = scrolled || isOpen
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out will-change-transform",
-        scrolled ? "py-2" : "py-4 md:py-2"
-      )}
-    >
-      <nav className={cn(
-        "mx-auto transition-all duration-500 ease-in-out will-change-[max-width,background-color,border-color,padding,box-shadow]",
-        isOpen
-          ? "max-w-full rounded-2xl bg-background/95 border border-border/40 shadow-lg px-5"
-          : scrolled
-            ? "max-w-6xl rounded-full bg-background/80 border border-border/40 shadow-lg px-6"
-            : "max-w-full px-6 md:px-12 bg-transparent border-transparent shadow-none"
-      )}>
-        <div
-          className="flex items-center justify-between h-14 md:h-16 lg:cursor-auto cursor-pointer"
-          onClick={() => {
-            if (window.innerWidth < 1024) {
-              setIsOpen(!isOpen)
-            }
-          }}
-        >
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-3 group relative z-50"
-            onClick={(e) => e.stopPropagation()}
-            title="Go to Home"
+    <>
+      <div
+        ref={sentinelRef}
+        className="absolute top-0 left-0 h-5 w-px pointer-events-none"
+        aria-hidden="true"
+      />
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
+          isLightHeader ? "py-2 bg-transparent" : "py-4 md:py-2 bg-slate-900"
+        )}
+      >
+        <nav className={cn(
+          "mx-auto transition-all duration-300 ease-in-out",
+          isOpen
+            ? "max-w-full rounded-2xl bg-white/95 border border-slate-200 shadow-lg px-5"
+            : scrolled
+              ? "max-w-6xl rounded-full bg-white/95 border border-slate-200/80 shadow-lg px-6"
+              : "max-w-full px-6 md:px-12 bg-slate-900 border-transparent shadow-none"
+        )}>
+          <div
+            className="flex items-center justify-between h-14 md:h-16 lg:cursor-auto cursor-pointer"
+            onClick={() => {
+              if (window.matchMedia("(max-width: 1023px)").matches) {
+                setIsOpen((prev) => !prev)
+              }
+            }}
           >
-            <div className="relative">
-                <Image
-                  src={dpsLogo}
-                  alt="Decent Public School Logo"
-                  width={40}
-                  height={40}
-                  className="w-12 h-12 sm:w-10 sm:h-10 object-contain"
-                  priority
-                />
+            {/* Logo */}
+            <Link
+              href="/"
+              prefetch={false}
+              className="flex items-center gap-3 group relative z-50 min-h-[44px]"
+              onClick={(e) => e.stopPropagation()}
+              title="Go to Home"
+            >
+              <div className="relative">
+                <picture className="block w-12 h-12 sm:w-10 sm:h-10">
+                  <source
+                    type="image/webp"
+                    srcSet="/School-app/dps-logo-48.webp 48w, /School-app/dps-logo-96.webp 96w"
+                    sizes="(min-width: 640px) 40px, 48px"
+                  />
+                  <img
+                    src="/School-app/dps-logo-48.webp"
+                    alt="Decent Public School Logo"
+                    width={48}
+                    height={48}
+                    loading="eager"
+                    decoding="async"
+                    className="w-12 h-12 sm:w-10 sm:h-10 object-contain"
+                  />
+                </picture>
               </div>
             <div className="hidden sm:block leading-tight">
-              <h1 className="font-serif text-lg font-bold transition-colors duration-300 text-amber-500">
+              <span className={cn(
+                "block font-serif text-lg font-bold transition-colors duration-300",
+                isLightHeader ? "text-amber-700" : "text-amber-400"
+              )}>
                 Decent Public School
-              </h1>
+              </span>
               <p className={cn(
-                "text-[10px] uppercase tracking-wider font-medium transition-colors duration-300",
-                (scrolled || isOpen)
-                  ? "text-muted-foreground"
-                  : "text-white/70"
+                "text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300",
+                isLightHeader
+                  ? "text-slate-700"
+                  : "text-slate-200"
               )}>
                 Based on CBSE Board Pattern
               </p>
@@ -102,13 +116,20 @@ export function Navbar() {
           <div className="absolute left-1/2 -translate-x-1/2 sm:hidden text-center z-40 w-fit pointer-events-auto">
             <Link
               href="/"
+              prefetch={false}
               onClick={(e) => e.stopPropagation()}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center py-1"
             >
-              <h1 className="font-serif text-xl font-bold transition-colors duration-300 whitespace-nowrap text-amber-500">
+              <span className={cn(
+                "font-serif text-xl font-bold transition-colors duration-300 whitespace-nowrap",
+                isLightHeader ? "text-amber-700" : "text-amber-400"
+              )}>
                 Decent Public School
-              </h1>
-              <p className="text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300 whitespace-nowrap text-red-500">
+              </span>
+              <p className={cn(
+                "text-[10px] uppercase tracking-wider font-semibold transition-colors duration-300 whitespace-nowrap",
+                isLightHeader ? "text-red-700" : "text-rose-200"
+              )}>
                 Based on CBSE Board Pattern
               </p>
             </Link>
@@ -116,40 +137,35 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            {displayedLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300",
-                  pathname === link.href
-                    ? scrolled
-                      ? "text-primary font-semibold"
-                      : "text-white font-semibold"
-                    : scrolled
-                      ? "text-muted-foreground hover:text-foreground"
-                      : "text-white/75 hover:text-white"
-                )}
-              >
-                {pathname === link.href && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className={cn(
-                      "absolute inset-0 rounded-full -z-10",
-                      scrolled ? "bg-primary/10" : "bg-white/20"
-                    )}
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
-                {link.label}
-              </Link>
-            ))}
+            {displayedLinks.map((link) => {
+              const isActive = pathname === link.href
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  prefetch={false}
+                  className={cn(
+                    "relative px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200",
+                    isActive
+                      ? scrolled
+                        ? "bg-blue-50 text-blue-700 font-semibold"
+                        : "bg-white/20 text-white font-semibold"
+                      : scrolled
+                        ? "text-slate-800 hover:text-blue-700 hover:bg-slate-100/80"
+                        : "text-slate-100 hover:text-white hover:bg-white/10"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </div>
 
           {/* Actions */}
           <div className="flex items-center gap-2">
             <Link
               href="/admissions"
+              prefetch={false}
               className="hidden sm:block ml-2"
               onClick={(e) => e.stopPropagation()}
             >
@@ -162,17 +178,18 @@ export function Navbar() {
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden rounded-full ml-1"
+              className="lg:hidden rounded-full ml-1 min-w-[44px] min-h-[44px]"
               onClick={(e) => {
                 e.stopPropagation()
                 setIsOpen(!isOpen)
               }}
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? (
-                <X className={cn("h-5 w-5", (scrolled || isOpen) ? "text-slate-900" : "text-white")} />
+                <X className={cn("h-5 w-5", isLightHeader ? "text-slate-900" : "text-white")} />
               ) : (
-                <Menu className={cn("h-5 w-5", (scrolled || isOpen) ? "text-slate-900" : "text-white")} />
+                <Menu className={cn("h-5 w-5", isLightHeader ? "text-slate-900" : "text-white")} />
               )}
             </Button>
           </div>
@@ -181,17 +198,18 @@ export function Navbar() {
         {/* Mobile Navigation */}
         {isOpen && (
           <div className="lg:hidden overflow-hidden transition-all duration-150 ease-out">
-            <div className="py-4 space-y-1.5 border-t border-border/50 mt-2">
+            <div className="py-4 space-y-1.5 border-t border-slate-200 mt-2">
               {displayedLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={false}
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "block px-4 py-3 rounded-xl text-base font-medium transition-colors",
                     pathname === link.href
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                      ? "bg-blue-50 text-blue-700 font-semibold"
+                      : "text-slate-800 hover:text-blue-700 hover:bg-slate-100"
                   )}
                 >
                   {link.label}
@@ -200,6 +218,7 @@ export function Navbar() {
               <div className="pt-2 px-2">
                 <Link
                   href="/admissions"
+                  prefetch={false}
                   onClick={() => setIsOpen(false)}
                 >
                   <Button variant="gradient" className="w-full rounded-xl cursor-pointer">
@@ -211,6 +230,7 @@ export function Navbar() {
           </div>
         )}
       </nav>
-    </motion.header>
+    </header>
+    </>
   )
 }

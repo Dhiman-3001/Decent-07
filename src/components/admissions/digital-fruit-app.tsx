@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Download, Smartphone, Bell, Calendar, FileText, Award } from "lucide-react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
@@ -17,12 +14,7 @@ export function DigitalFruitApp() {
 
                     <div className="grid lg:grid-cols-[1.3fr_0.7fr] gap-12 items-center relative z-10 p-8 md:p-12">
                         {/* Left Content */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="space-y-6 order-2 lg:order-1"
-                        >
+                        <div className="space-y-6 order-2 lg:order-1">
                             <div>
                                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-400/10 text-blue-200 border border-blue-400/20 text-xs font-medium mb-4">
                                     <Smartphone className="w-3.5 h-3.5" />
@@ -70,16 +62,10 @@ export function DigitalFruitApp() {
                                     </Button>
                                 </a>
                             </div>
-                        </motion.div>
+                        </div>
 
                         {/* Right Visual */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                            className="relative flex items-center justify-center lg:justify-end py-8 lg:py-0 order-1 lg:order-2"
-                        >
+                        <div className="relative flex items-center justify-center lg:justify-end py-8 lg:py-0 order-1 lg:order-2">
                             {/* Decorative Elements */}
                             <div className="absolute inset-0 bg-blue-500/20 blur-[60px] rounded-full animate-pulse" />
 
@@ -101,14 +87,12 @@ export function DigitalFruitApp() {
                                 </div>
 
                                 {/* Floating Elements */}
-                                <motion.div
-                                    className="absolute -bottom-3 -left-7 w-12 h-12 bg-indigo-500 rounded-2xl flex items-center justify-center shadow-lg border border-white/20 z-20"
-                                >
+                                <div className="absolute -bottom-3 -left-7 w-12 h-12 bg-indigo-500 rounded-2xl flex items-center justify-center shadow-lg border border-white/20 z-20">
                                     <Calendar className="w-6 h-6 text-white" />
-                                </motion.div>
+                                </div>
 
                             </div>
-                        </motion.div>
+                        </div>
                     </div>
                 </div>
             </div>

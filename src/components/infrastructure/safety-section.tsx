@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Shield, Camera, UserCheck, AlertTriangle, Heart, Lock } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
 
@@ -39,7 +36,7 @@ const safetyFeatures = [
 
 export function SafetySection() {
   return (
-    <section className="py-24 bg-linear-to-b from-amber-50/30 via-orange-50/20 to-white dark:from-slate-900/30 dark:via-slate-900/20 dark:to-background border-y border-amber-200/30 dark:border-slate-800/40">
+    <section className="py-24 bg-linear-to-b from-amber-50/30 via-orange-50/20 to-white border-y border-amber-200/30">
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeader
           badge="Safety First"
@@ -48,25 +45,21 @@ export function SafetySection() {
         />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
-          {safetyFeatures.map((feature, index) => (
-            <motion.div
+          {safetyFeatures.map((feature) => (
+            <div
               key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              className="bg-white dark:bg-slate-900/50 border border-border/50 rounded-2xl p-6 shadow-lg text-center"
+              className="bg-white border border-border/50 rounded-2xl p-6 shadow-lg text-center"
             >
-              <div className="w-14 h-14 mx-auto rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-4">
-                <feature.icon className="w-7 h-7 text-green-600 dark:text-green-400" />
+              <div className="w-14 h-14 mx-auto rounded-xl bg-green-100 flex items-center justify-center mb-4">
+                <feature.icon className="w-7 h-7 text-green-600" />
               </div>
-              <h3 className="font-serif text-lg font-semibold text-blue-900 dark:text-white mb-2">
+              <h3 className="font-serif text-lg font-semibold text-blue-900 mb-2">
                 {feature.title}
               </h3>
               <p className="text-sm text-muted-foreground">
                 {feature.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

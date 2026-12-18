@@ -1,7 +1,3 @@
-"use client"
-
-import { useState } from "react"
-import { motion } from "framer-motion"
 import { CheckCircle, FileCheck } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
 
@@ -39,7 +35,7 @@ const defaultData: EligibilityData = {
 }
 
 export function EligibilityDocs() {
-  const [data] = useState<EligibilityData>(defaultData)
+  const data = defaultData
 
   return (
     <section className="py-24 bg-linear-to-b from-white via-blue-50 to-white relative">
@@ -53,12 +49,7 @@ export function EligibilityDocs() {
 
         <div className="grid lg:grid-cols-2 gap-8 mt-16">
           {/* Eligibility */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="bg-white border border-slate-200 rounded-2xl px-6 py-8 sm:p-10 shadow-lg shadow-slate-200/50"
-          >
+          <div className="bg-white border border-slate-200 rounded-2xl px-6 py-8 sm:p-10 shadow-lg shadow-slate-200/50">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
                 <CheckCircle className="w-6 h-6 text-blue-600" />
@@ -79,15 +70,10 @@ export function EligibilityDocs() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Documents */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="bg-white border border-slate-200 rounded-2xl px-6 py-8 sm:p-10 shadow-lg shadow-slate-200/50"
-          >
+          <div className="bg-white border border-slate-200 rounded-2xl px-6 py-8 sm:p-10 shadow-lg shadow-slate-200/50">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center">
                 <FileCheck className="w-6 h-6 text-indigo-600" />
@@ -105,7 +91,7 @@ export function EligibilityDocs() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

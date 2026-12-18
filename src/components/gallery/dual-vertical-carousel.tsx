@@ -5,7 +5,7 @@ import { useRef, useState, useCallback, useEffect } from "react"
 import { Image as ImageIcon, Video, Volume2, VolumeX } from "lucide-react"
 import galleryData from "@/data/gallery.json"
 
-type GalleryItem = {
+export type GalleryItem = {
     id: string
     type: "image" | "video"
     cloudinary_url: string
@@ -13,10 +13,6 @@ type GalleryItem = {
     category: string
     createdAt?: string
 }
-
-const allItems = galleryData as GalleryItem[]
-const imageSlides = allItems.filter((i) => i.type === "image").slice(0, 16)
-const videoSlides = allItems.filter((i) => i.type === "video").slice(0, 10)
 
 function optimizeCloudinaryUrl(url: string): string {
     if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url
@@ -36,6 +32,7 @@ interface VerticalTrackProps {
     ariaLabel: string
     intervalMs: number
     isVisible: boolean
+    shouldLoadMedia: boolean
 }
 
 function VerticalTrack({
@@ -46,23 +43,34 @@ function VerticalTrack({
     ariaLabel,
     intervalMs,
     isVisible,
+    shouldLoadMedia,
 }: VerticalTrackProps) {
     const trackRef = useRef<HTMLDivElement>(null)
+    const slideHeightRef = useRef(500)
     const [activeIndex, setActiveIndex] = useState(0)
     const [isMuted, setIsMuted] = useState(true)
     const [statusText, setStatusText] = useState("")
+
+    // Cache slide height asynchronously via ResizeObserver to avoid forced reflows
+    useEffect(() => {
+        const track = trackRef.current
+        if (!track) return
+        const observer = new ResizeObserver((entries) => {
+            const h = entries[0]?.contentRect.height
+            if (h && h > 0) slideHeightRef.current = h
+        })
+        observer.observe(track)
+        return () => observer.disconnect()
+    }, [])
 
     const scrollToSlide = useCallback(
         (index: number) => {
             const track = trackRef.current
             if (!track || items.length === 0) return
             const wrapped = (index + items.length) % items.length
-            const slide = track.children[wrapped] as HTMLElement | undefined
-            if (slide) {
-                track.scrollTo({ top: slide.offsetTop, behavior: "smooth" })
-                setActiveIndex(wrapped)
-                setStatusText(`Slide ${wrapped + 1} of ${items.length}`)
-            }
+            track.scrollTo({ top: wrapped * slideHeightRef.current, behavior: "smooth" })
+            setActiveIndex(wrapped)
+            setStatusText(`Slide ${wrapped + 1} of ${items.length}`)
         },
         [items.length]
     )
@@ -79,9 +87,8 @@ function VerticalTrack({
             setActiveIndex((prev) => {
                 const next = (prev + 1) % items.length
                 const track = trackRef.current
-                const slide = track?.children[next] as HTMLElement | undefined
-                if (track && slide) {
-                    track.scrollTo({ top: slide.offsetTop, behavior: "smooth" })
+                if (track) {
+                    track.scrollTo({ top: next * slideHeightRef.current, behavior: "smooth" })
                 }
                 return next
             })
@@ -99,7 +106,7 @@ function VerticalTrack({
         const handleScroll = () => {
             clearTimeout(timeoutId)
             timeoutId = setTimeout(() => {
-                const slideHeight = track.clientHeight
+                const slideHeight = slideHeightRef.current
                 if (slideHeight <= 0) return
                 const idx = Math.round(track.scrollTop / slideHeight)
                 const clamped = Math.max(0, Math.min(idx, items.length - 1))
@@ -146,18 +153,16 @@ function VerticalTrack({
                     <button
                         type="button"
                         onClick={() => scrollToSlide(activeIndex - 1)}
-                        aria-label={`Previous ${icon}`}
                         className="inline-flex h-9 px-3 items-center justify-center rounded-full border border-border bg-background text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary touch-manipulation"
                     >
-                        Prev
+                        Prev<span className="sr-only"> {icon}</span>
                     </button>
                     <button
                         type="button"
                         onClick={() => scrollToSlide(activeIndex + 1)}
-                        aria-label={`Next ${icon}`}
                         className="inline-flex h-9 px-3 items-center justify-center rounded-full border border-border bg-background text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary touch-manipulation"
                     >
-                        Next
+                        Next<span className="sr-only"> {icon}</span>
                     </button>
                 </div>
             </div>
@@ -172,49 +177,58 @@ function VerticalTrack({
                     className="w-full h-[420px] sm:h-[500px] overflow-y-auto snap-y snap-mandatory overscroll-y-contain scroll-smooth motion-reduce:scroll-auto focus-visible:outline-2 focus-visible:outline-primary"
                     style={{ scrollbarWidth: "none" }}
                 >
-                    {items.map((item, idx) => (
-                        <div
-                            key={item.id}
-                            role="group"
-                            aria-roledescription="slide"
-                            aria-label={`${idx + 1} of ${items.length}`}
-                            className="relative w-full h-[420px] sm:h-[500px] snap-center shrink-0 bg-neutral-950"
-                        >
-                            {item.type === "image" ? (
-                                <NextImage
-                                    src={optimizeCloudinaryUrl(item.cloudinary_url)}
-                                    alt={item.title}
-                                    fill
-                                    quality={95}
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                    loading={idx === 0 ? "eager" : "lazy"}
-                                    decoding="async"
-                                    className="object-cover"
-                                />
-                            ) : idx === activeIndex && isVisible ? (
-                                <video
-                                    key={item.id}
-                                    src={optimizeCloudinaryUrl(item.cloudinary_url)}
-                                    autoPlay
-                                    muted={isMuted}
-                                    playsInline
-                                    preload="metadata"
-                                    className="w-full h-full object-cover bg-black"
-                                />
-                            ) : (
-                                <NextImage
-                                    src={getVideoPosterUrl(item.cloudinary_url)}
-                                    alt={item.title}
-                                    fill
-                                    quality={95}
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="object-cover"
-                                />
-                            )}
-                        </div>
-                    ))}
+                    {items.map((item, idx) => {
+                        const shouldRenderMedia =
+                            shouldLoadMedia &&
+                            (Math.abs(idx - activeIndex) <= 1 ||
+                                (activeIndex === 0 && idx === items.length - 1) ||
+                                (activeIndex === items.length - 1 && idx === 0))
+
+                        return (
+                            <div
+                                key={item.id}
+                                role="group"
+                                aria-roledescription="slide"
+                                aria-label={`${idx + 1} of ${items.length}`}
+                                className="relative w-full h-[420px] sm:h-[500px] snap-center shrink-0 bg-neutral-950"
+                            >
+                                {!shouldRenderMedia ? null : item.type === "image" ? (
+                                    <NextImage
+                                        src={optimizeCloudinaryUrl(item.cloudinary_url)}
+                                        alt={item.title}
+                                        fill
+                                        quality={85}
+                                        sizes="(max-width: 1024px) 92vw, 45vw"
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="object-cover"
+                                    />
+                                ) : idx === activeIndex && isVisible ? (
+                                    <video
+                                        key={item.id}
+                                        src={optimizeCloudinaryUrl(item.cloudinary_url)}
+                                        poster={getVideoPosterUrl(item.cloudinary_url)}
+                                        autoPlay
+                                        muted={isMuted}
+                                        playsInline
+                                        preload="metadata"
+                                        className="w-full h-full object-cover bg-black"
+                                    />
+                                ) : (
+                                    <NextImage
+                                        src={getVideoPosterUrl(item.cloudinary_url)}
+                                        alt={item.title}
+                                        fill
+                                        quality={85}
+                                        sizes="(max-width: 1024px) 92vw, 45vw"
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="object-cover"
+                                    />
+                                )}
+                            </div>
+                        )
+                    })}
                 </div>
 
                 {/* Bottom-right mute toggle for video track */}
@@ -266,56 +280,61 @@ function VerticalTrack({
 }
 
 export function DualVerticalCarousel() {
-    const sectionRef = useRef<HTMLElement>(null)
+    const allItems = galleryData as GalleryItem[]
+    const imageSlides = allItems.filter((i) => i.type === "image").slice(0, 16)
+    const videoSlides = allItems.filter((i) => i.type === "video").slice(0, 10)
+    const gridRef = useRef<HTMLDivElement>(null)
     const [isVisible, setIsVisible] = useState(false)
+    const [shouldLoadMedia, setShouldLoadMedia] = useState(false)
 
     useEffect(() => {
-        const el = sectionRef.current
+        const el = gridRef.current
         if (!el) return
+
+        const preloadObserver = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setShouldLoadMedia(true)
+                    preloadObserver.disconnect()
+                }
+            },
+            { rootMargin: "450px 0px" }
+        )
+        preloadObserver.observe(el)
+
         const observer = new IntersectionObserver(
             ([entry]) => setIsVisible(entry.isIntersecting),
             { threshold: 0.15 }
         )
         observer.observe(el)
-        return () => observer.disconnect()
+        return () => {
+            preloadObserver.disconnect()
+            observer.disconnect()
+        }
     }, [])
 
     return (
-        <section ref={sectionRef} className="py-20 bg-background">
-            <div className="container mx-auto px-4 lg:px-8">
-                <div className="text-center max-w-2xl mx-auto mb-12">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-3">
-                        School Gallery
-                    </span>
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-3">
-                        Life at Decent Public School
-                    </h2>
-                    <p className="text-muted-foreground">
-                        Explore our vibrant campus life through recent photographs and event highlights.
-                    </p>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <VerticalTrack
-                        title="Campus Photographs"
-                        subtitle="16 recent moments"
-                        icon="image"
-                        items={imageSlides}
-                        ariaLabel="Campus photographs vertical carousel"
-                        intervalMs={2000}
-                        isVisible={isVisible}
-                    />
-                    <VerticalTrack
-                        title="Campus Videos"
-                        subtitle="10 event highlights"
-                        icon="video"
-                        items={videoSlides}
-                        ariaLabel="Campus videos vertical carousel"
-                        intervalMs={20000}
-                        isVisible={isVisible}
-                    />
-                </div>
-            </div>
-        </section>
+        <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <VerticalTrack
+                title="Campus Photographs"
+                subtitle="16 recent moments"
+                icon="image"
+                items={imageSlides}
+                ariaLabel="Campus photographs vertical carousel"
+                intervalMs={2000}
+                isVisible={isVisible}
+                shouldLoadMedia={shouldLoadMedia}
+            />
+            <VerticalTrack
+                title="Campus Videos"
+                subtitle="10 event highlights"
+                icon="video"
+                items={videoSlides}
+                ariaLabel="Campus videos vertical carousel"
+                intervalMs={20000}
+                isVisible={isVisible}
+                shouldLoadMedia={shouldLoadMedia}
+            />
+        </div>
     )
 }

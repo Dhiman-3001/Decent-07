@@ -1,23 +1,26 @@
 import { HeroSection } from "@/components/home/hero-section"
 import { ScrollingBanner } from "@/components/home/scrolling-banner"
-import { AdmissionOfferPopup } from "@/components/home/admission-offer-popup"
+import { AdmissionOfferPopupLoader } from "@/components/home/admission-offer-popup-loader"
 import { WhyChooseUs } from "@/components/home/why-choose-us"
-import { DualVerticalCarousel } from "@/components/gallery/dual-vertical-carousel"
+import { DualVerticalCarouselSection } from "@/components/gallery/dual-vertical-carousel-section"
 import { Testimonials } from "@/components/home/testimonials"
 import { CareSection } from "@/components/home/care-section"
 import { CTASection } from "@/components/home/cta-section"
+import { getAcademicSession } from "@/lib/academic-session.server"
 
-export default function HomePage() {
+export default async function HomePage() {
+  const session = await getAcademicSession()
+
   return (
     <>
-      <ScrollingBanner />
-      <HeroSection />
-      <AdmissionOfferPopup />
+      <ScrollingBanner sessionLabel={session.sessionLabel} />
+      <HeroSection sessionLabel={session.sessionLabel} />
+      <AdmissionOfferPopupLoader sessionLabel={session.sessionLabel} />
       <WhyChooseUs />
-      <DualVerticalCarousel />
+      <DualVerticalCarouselSection />
       <Testimonials />
       <CareSection />
-      <CTASection />
+      <CTASection sessionLabel={session.sessionLabel} />
     </>
   )
 }

@@ -1,8 +1,4 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { Phone, MessageCircle, MapPin } from "lucide-react"
-import { Button } from "@/components/ui/button"
 
 
 export function AdmissionCTA() {
@@ -10,12 +6,7 @@ export function AdmissionCTA() {
     <section className="py-24">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-linear-to-br from-blue-600 via-indigo-600 to-violet-600 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden"
-          >
+          <div className="bg-linear-to-br from-blue-600 via-indigo-600 to-violet-600 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
             {/* Background Pattern */}
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-size-[24px_24px]" />
 
@@ -55,7 +46,7 @@ export function AdmissionCTA() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

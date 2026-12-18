@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
 import { Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -20,7 +19,7 @@ export function ContactForm() {
   }
 
   return (
-    <section className="py-24 bg-linear-to-br from-orange-50 via-rose-50 to-amber-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <section className="py-24 bg-linear-to-br from-orange-50 via-rose-50 to-amber-50">
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeader
           badge="Send a Message"
@@ -28,15 +27,10 @@ export function ContactForm() {
           description="Fill out the form below and we'll get back to you within 24 hours."
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-2xl mx-auto mt-12"
-        >
+        <div className="max-w-2xl mx-auto mt-12">
           <form
             onSubmit={handleSubmit}
-            className="bg-white dark:bg-slate-900/50 border border-border/50 rounded-2xl p-8 shadow-lg space-y-6"
+            className="bg-white border border-border/50 rounded-2xl p-8 shadow-lg space-y-6"
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
@@ -121,7 +115,7 @@ export function ContactForm() {
               )}
             </Button>
           </form>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

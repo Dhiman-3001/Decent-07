@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { CheckCircle, Award } from "lucide-react"
 import { SectionHeader } from "@/components/shared/section-header"
 
@@ -27,40 +24,26 @@ export function CurriculumOverview() {
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mt-14">
           {/* Left Content (Larger & Organized) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-7 space-y-6"
-          >
+          <div className="lg:col-span-7 space-y-6">
             <p className="text-slate-700 text-base md:text-lg leading-relaxed">
               Our CBSE curriculum is thoughtfully designed to provide a strong academic foundation while encouraging creativity and critical thinking. We follow the latest NCERT guidelines and continuously update our teaching methods to meet evolving educational standards.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-3.5">
-              {highlights.map((item, index) => (
-                <motion.div
+              {highlights.map((item) => (
+                <div
                   key={item}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.04 }}
                   className="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5"
                 >
                   <CheckCircle className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
                   <span className="text-sm font-medium text-slate-800">{item}</span>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Compact Card (Smaller & Balanced) */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <div className="rounded-2xl bg-linear-to-br from-slate-900 via-slate-800 to-indigo-900 shadow-xl border border-slate-700/60 p-7 sm:p-9 text-white space-y-6">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-xl bg-gradient-premium flex items-center justify-center shadow-md">
@@ -91,7 +74,7 @@ export function CurriculumOverview() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

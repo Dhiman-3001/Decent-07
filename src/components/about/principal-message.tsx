@@ -1,9 +1,6 @@
-"use client"
-
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
 import { Quote } from "lucide-react"
 import Image from "next/image"
+import facultyData from "@/data/faculty.json"
 
 interface FacultyMember {
   id: string
@@ -13,32 +10,14 @@ interface FacultyMember {
   cloudinary_url: string
 }
 
+function optimizeCloudinary(url: string): string {
+  if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) return url
+  if (url.includes("/upload/f_auto") || url.includes("/upload/q_")) return url
+  return url.replace("/upload/", "/upload/f_auto,q_auto:best/")
+}
+
 export function PrincipalMessage() {
-  const [member, setMember] = useState<FacultyMember | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    fetchPrincipal()
-  }, [])
-
-  const fetchPrincipal = async () => {
-    try {
-      const res = await fetch('/api/faculty', { cache: 'no-store' })
-      if (res.ok) {
-        const data: FacultyMember[] = await res.json()
-        const principal = data.find(m => m.id === 'principal')
-        if (principal) setMember(principal)
-      }
-    } catch (error) {
-      console.error("Failed to load principal message:", error)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  if (isLoading) {
-    return <div className="py-24 flex justify-center"><div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" /></div>
-  }
+  const member = (facultyData as FacultyMember[]).find((m) => m.id === "principal")
 
   if (!member) return null
 
@@ -62,21 +41,17 @@ export function PrincipalMessage() {
             </div>
 
             {/* Image */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-2"
-            >
+            <div className="lg:col-span-2">
               <div className="relative">
                 <div className="aspect-[3/4] rounded-3xl bg-linear-to-br from-indigo-100 to-white overflow-hidden shadow-2xl border border-border/50 relative">
                   {member.cloudinary_url ? (
                     <Image
-                      src={member.cloudinary_url}
+                      src={optimizeCloudinary(member.cloudinary_url)}
                       alt={`${member.name} - ${member.role}`}
                       fill
+                      sizes="(max-width: 768px) 92vw, 400px"
+                      quality={90}
                       className="object-cover object-top hover:scale-105 transition-transform duration-700"
-                      priority
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 text-slate-400 gap-2">
@@ -87,15 +62,10 @@ export function PrincipalMessage() {
                 <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/5 rounded-3xl -z-10 blur-2xl" />
                 <div className="absolute -top-6 -left-6 w-32 h-32 bg-secondary/5 rounded-3xl -z-10 blur-2xl" />
               </div>
-            </motion.div>
+            </div>
 
             {/* Content */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-3"
-            >
+            <div className="lg:col-span-3">
               <div className="hidden lg:block">
                 <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
                   Principal&apos;s Message
@@ -130,7 +100,7 @@ export function PrincipalMessage() {
                   {member.role}, <span className="text-orange-500">Decent Public School</span>
                 </p>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

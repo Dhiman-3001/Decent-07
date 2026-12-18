@@ -1,11 +1,9 @@
-"use client"
-
 import Link from "next/link"
 import { Gift, CheckCircle2, ArrowRight } from "lucide-react"
-import { useAcademicSession } from "@/components/providers/session-provider"
+import { getDefaultAcademicSession } from "@/lib/session-utils"
 
-export function AdmissionOffer() {
-  const { session } = useAcademicSession()
+export function AdmissionOffer({ sessionLabel }: { sessionLabel?: string }) {
+  const label = sessionLabel || getDefaultAcademicSession().sessionLabel
 
   return (
     <section
@@ -18,14 +16,14 @@ export function AdmissionOffer() {
             <div className="space-y-4 max-w-3xl">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">
                 <Gift className="w-3.5 h-3.5" aria-hidden="true" />
-                Special Admission Offer {session.sessionLabel}
+                Special Admission Offer {label}
               </div>
 
               <h2
                 id="admission-offer-heading"
                 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900"
               >
-                Newcomer Admission Benefit ({session.sessionLabel})
+                Newcomer Admission Benefit ({label})
               </h2>
 
               <p className="text-slate-600 text-base leading-relaxed">
@@ -33,7 +31,7 @@ export function AdmissionOffer() {
                 <strong className="text-slate-900">Class Nursery to Class IX (9th)</strong>.
                 For all newcomers taking admission in{" "}
                 <strong className="text-slate-900">Class Nursery to Class VIII (8th)</strong>{" "}
-                for the {session.sessionLabel} session,{" "}
+                for the {label} session,{" "}
                 <strong className="text-slate-900">paying admission fee includes:</strong>
               </p>
 
@@ -52,17 +50,17 @@ export function AdmissionOffer() {
                 </li>
               </ul>
 
-              <p className="text-xs text-slate-500 pt-1">
-                *Offer subject to terms and conditions. Applicable only to new admissions from Class Nursery to Class VIII for the {session.sessionLabel} academic session.
+              <p className="text-xs text-slate-600 pt-1">
+                *Offer subject to terms and conditions. Applicable only to new admissions from Class Nursery to Class VIII for the {label} academic session.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <Link
                 href="/admissions"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 hover:bg-blue-800 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                Apply for {session.sessionLabel}
+                Apply for {label}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
