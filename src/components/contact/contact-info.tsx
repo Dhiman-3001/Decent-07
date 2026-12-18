@@ -66,7 +66,7 @@ export function ContactInfo() {
   ]
 
   return (
-    <section className="pt-12 pb-20 bg-white relative">
+    <section id="support" className="pt-12 pb-20 bg-white relative scroll-mt-24">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {contactDetails.map((item) => (

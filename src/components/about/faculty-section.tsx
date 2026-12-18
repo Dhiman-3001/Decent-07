@@ -36,7 +36,7 @@ export function FacultySection() {
     const otherFaculty = filteredFaculty.filter(m => m.role !== "Academic Coordinator")
 
     return (
-        <section className="py-32 bg-slate-50/50 overflow-hidden text-blue-900 relative">
+        <section id="faculty" className="py-32 bg-slate-50/50 overflow-hidden text-blue-900 relative scroll-mt-24">
             <div className="container mx-auto px-4 lg:px-8">
                 <div className="flex items-center justify-between mb-8">
                     <SectionHeader

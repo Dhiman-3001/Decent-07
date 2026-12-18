@@ -38,7 +38,7 @@ export function EligibilityDocs() {
   const data = defaultData
 
   return (
-    <section className="py-24 bg-linear-to-b from-white via-blue-50 to-white relative">
+    <section id="eligibility" className="py-24 bg-linear-to-b from-white via-blue-50 to-white relative scroll-mt-24">
 
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeader

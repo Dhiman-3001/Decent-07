@@ -13,18 +13,22 @@ import {
 
 const quickLinks = [
   { href: "/about", label: "About Us" },
+  { href: "/about#faculty", label: "Our Educators" },
   { href: "/academics", label: "Academics" },
   { href: "/admissions", label: "Admissions" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/events", label: "Events & News" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/contact", label: "Contact & Support" },
 ]
 
 const academicLinks = [
+  { href: "/admissions#process", label: "Admission Procedure" },
+  { href: "/admissions#fee-offer", label: "Fee & Scholarship Offer" },
+  { href: "/admissions#eligibility", label: "Eligibility & Documents" },
+  { href: "/academics#curriculum", label: "CBSE Based Curriculum" },
   { href: "/academics#primary", label: "Primary Section" },
   { href: "/academics#middle", label: "Middle School" },
   { href: "/academics#secondary", label: "Secondary School" },
-  { href: "/academics#curriculum", label: "CBSE Based Curriculum" },
 ]
 
 export function Footer() {
@@ -118,10 +122,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Academics */}
+          {/* Admissions & Academics */}
           <div className="col-span-1">
             <h4 className="font-serif text-lg font-semibold text-white mb-4">
-              Academics
+              Admissions &amp; Academics
             </h4>
             <ul className="space-y-1">
               {academicLinks.map((link) => (

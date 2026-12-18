@@ -7,8 +7,9 @@ export function AdmissionOffer({ sessionLabel }: { sessionLabel?: string }) {
 
   return (
     <section
+      id="fee-offer"
       aria-labelledby="admission-offer-heading"
-      className="py-10 md:py-14 bg-amber-50/70 border-y border-amber-200/80"
+      className="py-10 md:py-14 bg-amber-50/70 border-y border-amber-200/80 scroll-mt-24"
     >
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         <div className="rounded-2xl bg-white border border-amber-200 shadow-sm p-6 md:p-8 lg:p-10">

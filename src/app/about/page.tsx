@@ -4,18 +4,27 @@ import { VisionMission } from "@/components/about/vision-mission"
 import { PrincipalMessage } from "@/components/about/principal-message"
 import { VicePrincipalMessage } from "@/components/about/vice-principal-message"
 import { CoreValues } from "@/components/about/core-values"
-
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about Decent Public School's philosophy, vision, mission, and commitment to providing quality education (CBSE based) in Guwahati, Assam.",
-}
-
 import { FacultySection } from "@/components/about/faculty-section"
+import { buildBreadcrumbJsonLd, buildPageMetadata, serializeJsonLd } from "@/lib/seo"
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us & Educators",
+  description:
+    "Learn about Decent Public School's philosophy, vision, leadership messages, and dedicated educators in Japorigog, Guwahati, Assam.",
+  path: "/about",
+})
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "About Us & Educators", path: "/about" },
+  ])
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
       <AboutHero />
       <VisionMission />
       <PrincipalMessage />

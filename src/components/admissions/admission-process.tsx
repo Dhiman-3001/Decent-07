@@ -42,7 +42,7 @@ const steps = [
 
 export function AdmissionProcess() {
   return (
-    <section className="py-24 bg-linear-to-b from-white via-blue-50/50 to-white">
+    <section id="process" className="py-24 bg-linear-to-b from-white via-blue-50/50 to-white scroll-mt-24">
       <div className="container mx-auto px-4 lg:px-8">
         <SectionHeader
           badge="How to Apply"

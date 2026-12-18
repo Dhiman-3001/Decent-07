@@ -25,7 +25,7 @@ export function PrincipalMessage() {
   const messageParagraphs = member.quote.split('\n').filter((p: string) => p.trim() !== '')
 
   return (
-    <section className="py-24 bg-linear-to-b from-white via-blue-200 to-white relative">
+    <section id="principal" className="py-24 bg-linear-to-b from-white via-blue-200 to-white relative scroll-mt-24">
 
       <div className="container mx-auto px-4 lg:px-8">
         <div className="max-w-5xl mx-auto">

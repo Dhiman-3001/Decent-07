@@ -14,6 +14,47 @@ const nextConfig: NextConfig = {
   // Security: Disable source maps in production
   productionBrowserSourceMaps: false,
 
+  // Friendly URL redirects to canonical school sections
+  async redirects() {
+    return [
+      {
+        source: "/admission-procedure",
+        destination: "/admissions#process",
+        permanent: true,
+      },
+      {
+        source: "/fee-structure",
+        destination: "/admissions#fee-offer",
+        permanent: true,
+      },
+      {
+        source: "/fees",
+        destination: "/admissions#fee-offer",
+        permanent: true,
+      },
+      {
+        source: "/support",
+        destination: "/contact#support",
+        permanent: true,
+      },
+      {
+        source: "/educators",
+        destination: "/about#faculty",
+        permanent: true,
+      },
+      {
+        source: "/faculty",
+        destination: "/about#faculty",
+        permanent: true,
+      },
+      {
+        source: "/curriculum",
+        destination: "/academics#curriculum",
+        permanent: true,
+      },
+    ];
+  },
+
   // Security headers
   async headers() {
     return [
